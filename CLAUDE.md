@@ -114,7 +114,9 @@ Detail belongs in the private ops repo, not here.
   date. Don't bump it for site-wide sweeps such as the subscriber count. Pages without
   JSON-LD fall back to their last commit date (Integration Plan §39).
 - **Bump the service worker cache version** (`sw.js`) on significant changes,
-  or returning visitors keep the old assets.
+  or returning visitors keep the old assets. `/dl25/` (Robert's private,
+  offline mock-test marker, Integration Plan §47) has its own `dl25/sw.js`:
+  bump its `VERSION` when `dl25/index.html` changes.
 - **48-hour booking notice lives in two systems** — `LEAD_HOURS` in
   `.github/workflows/blog-sync.yml` and Cal.com's own "Minimum Notice". Change
   one, change the other.

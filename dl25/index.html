@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>DL25 Mock Test Marker</title>
+<meta name="theme-color" content="#2C3E50">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{
+  --red:#BD2026; --slate:#2C3E50; --slate-hi:#374f65; --ink:#2C3E50; --ink-mid:#536878;
+  --bg:#f3f6f9; --card:#fff; --line:#d5dde5; --green:#1e7a46; --amber:#9a5b00;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--slate);color:#fff;padding:env(safe-area-inset-top) 0 0}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 16px;max-width:1280px;margin:0 auto}
+.bar h1{font-size:1rem;margin:0;font-weight:700;flex:1}
+.totals{display:flex;gap:8px;font-weight:700;font-size:.95rem}
+.pill{background:rgba(255,255,255,.14);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.pill.bad{background:var(--red)}
+.pill.ok{background:var(--green)}
+nav.tabs{display:flex;max-width:1280px;margin:0 auto;padding:0 8px;overflow-x:auto}
+nav.tabs button{background:none;border:0;color:rgba(255,255,255,.8);padding:10px 14px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:#fff;border-bottom-color:var(--red);font-weight:700}
+.offline{background:var(--amber);color:#fff;text-align:center;font-size:.85rem;padding:4px;display:none}
+body.is-offline .offline{display:block}
+main{max-width:1280px;margin:0 auto;padding:16px}
+section.panel[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.card h2{font-size:1.05rem;margin:0 0 12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--ink-mid);font-weight:600}
+label.f input,label.f select,textarea{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;font-size:1rem;color:var(--ink);font-weight:400}
+textarea{width:100%;min-height:110px;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.chk{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fff;cursor:pointer;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--slate)}
+.fieldset-title{font-size:.85rem;color:var(--ink-mid);font-weight:600;margin:4px 0 6px}
+/* marking */
+.cols{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:900px){.cols{grid-template-columns:repeat(3,1fr)}}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 10px 4px;margin-bottom:16px}
+.grp h3{font-size:.95rem;margin:2px 4px 8px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.grp h3 .chk{padding:4px 8px;min-height:36px;font-size:.8rem;font-weight:600}
+.row{display:flex;align-items:center;gap:6px;padding:6px 4px;border-top:1px solid #eef2f5}
+.row .lbl{flex:1;font-size:.95rem;line-height:1.2}
+.row.has .lbl{font-weight:700}
+.b{min-width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 8px}
+.b:active{transform:scale(.96)}
+.b.minus{min-width:36px;color:var(--ink-mid)}
+.b.dr{border-color:var(--slate);color:var(--slate)}
+.b.dr.on{background:var(--slate);color:#fff}
+.b.s.on{background:#e37b00;border-color:#e37b00;color:#fff}
+.b.x.on{background:var(--red);border-color:var(--red);color:#fff}
+.b:focus-visible,nav.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #6aa6ff;outline-offset:2px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.btn{border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;background:var(--slate);color:#fff;min-height:44px}
+.btn.sec{background:#fff;color:var(--slate);border:1.5px solid var(--slate)}
+.btn.red{background:var(--red)}
+.btn.green{background:var(--green)}
+/* result */
+.verdict{font-size:2.2rem;font-weight:900;letter-spacing:.04em}
+.verdict.pass{color:var(--green)} .verdict.fail{color:var(--red)} .verdict.none{color:var(--ink-mid)}
+.sumtbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.sumtbl td,.sumtbl th{padding:8px;border-bottom:1px solid #eef2f5;text-align:left}
+.sumtbl th{color:var(--ink-mid);font-size:.8rem}
+.tag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:.8rem;font-weight:800;color:#fff;margin-left:4px}
+.tag.s{background:#e37b00}.tag.x{background:var(--red)}
+#preview{max-width:100%;border:1px solid var(--line);border-radius:12px;display:block;margin-top:12px}
+.hist{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #eef2f5;flex-wrap:wrap}
+.hist .who{flex:1;min-width:180px}
+.hist small{color:var(--ink-mid)}
+.state{font-size:.8rem;font-weight:800;border-radius:999px;padding:3px 10px}
+.state.sent{background:#dff3e7;color:var(--green)}.state.unsent{background:#fdebd2;color:var(--amber)}
+.muted{color:var(--ink-mid);font-size:.9rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="offline" role="status">Offline: everything is saved on this device.</div>
+  <div class="bar">
+    <h1>DL25 mock test</h1>
+    <div class="totals" aria-live="polite">
+      <span class="pill" id="tD">0 / 15</span>
+      <span class="pill" id="tS">S 0</span>
+      <span class="pill" id="tX">D 0</span>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="details" aria-selected="false">Details</button>
+    <button role="tab" data-tab="marking" aria-selected="true">Marking</button>
+    <button role="tab" data-tab="result" aria-selected="false">Result</button>
+    <button role="tab" data-tab="history" aria-selected="false">Past tests</button>
+  </nav>
+</header>
+
+<main>
+<!-- DETAILS -->
+<section class="panel" id="p-details" hidden>
+  <div class="card">
+    <h2>Candidate</h2>
+    <div class="grid">
+      <label class="f">Candidate<input data-k="candidate" autocomplete="off"></label>
+      <label class="f">Test category<input data-k="category"></label>
+      <label class="f" style="grid-column:1/-1">Address<input data-k="address" autocomplete="off"></label>
+      <label class="f">App ref<input data-k="appRef"></label>
+      <label class="f">Driver no.<input data-k="driverNo" autocapitalize="characters"></label>
+      <label class="f">Date<input type="date" data-k="date"></label>
+      <label class="f">Time<input type="time" data-k="time"></label>
+    </div>
+    <p class="fieldset-title">Test results preference</p>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" data-k="prefPost"> Post</label>
+      <label class="chk"><input type="checkbox" data-k="prefEmail"> Email</label>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <label class="f">Email address<input type="email" data-k="email" autocomplete="off"></label>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Vehicle</h2>
+    <div class="grid">
+      <label class="f">Instructor reg number<input data-k="instructorReg"></label>
+      <label class="f">Vehicle reg<input data-k="vehicleReg" maxlength="8" autocapitalize="characters"></label>
+    </div>
+    <p class="fieldset-title">Transmission</p>
+    <div class="checks">
+      <label class="chk"><input type="radio" name="trans" data-k="transmission" value="Manual"> Manual</label>
+      <label class="chk"><input type="radio" name="trans" data-k="transmission" value="Automatic"> Automatic</label>
+    </div>
+    <p class="fieldset-title">Accompanied by</p>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" data-k="accIns"> Ins</label>
+      <label class="chk"><input type="checkbox" data-k="accSup"> Sup</label>
+      <label class="chk"><input type="checkbox" data-k="accInt"> Int</label>
+      <label class="chk"><input type="checkbox" data-k="accOther"> Other</label>
+    </div>
+    <p class="fieldset-title">Vehicle details</p>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" data-k="schoolCar"> School car</label>
+      <label class="chk"><input type="checkbox" data-k="dualControl"> Dual control</label>
+    </div>
+  </div>
+</section>
+
+<!-- MARKING -->
+<section class="panel" id="p-marking">
+  <div class="tools">
+    <button class="btn sec" id="undo" type="button">↶ Undo last</button>
+    <span class="muted" style="align-self:center">Tap <b>+</b> for a driving fault, <b>−</b> to remove one, <b>S</b> serious, <b>D</b> dangerous.</span>
+  </div>
+  <div class="cols" id="cols"></div>
+</section>
+
+<!-- RESULT -->
+<section class="panel" id="p-result" hidden>
+  <div class="card">
+    <h2>Test result</h2>
+    <div class="verdict" id="verdict">PASS</div>
+    <p class="muted" id="why"></p>
+    <label class="f" style="max-width:280px">Result
+      <select id="override">
+        <option value="">Automatic (from faults)</option>
+        <option value="pass">Pass</option>
+        <option value="fail">Fail</option>
+        <option value="none">None (not completed)</option>
+      </select>
+    </label>
+    <table class="sumtbl" style="margin-top:14px">
+      <thead><tr><th>Section</th><th>Item</th><th>Faults</th></tr></thead>
+      <tbody id="sumBody"></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Pass details</h2>
+    <p class="fieldset-title">Licence received</p>
+    <div class="checks">
+      <label class="chk"><input type="radio" name="lic" data-k="licence" value="Yes"> Yes</label>
+      <label class="chk"><input type="radio" name="lic" data-k="licence" value="No"> No</label>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <label class="f">Pass certificate number<input data-k="passCert" maxlength="8"></label>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Debrief notes</h2>
+    <textarea data-k="notes" placeholder="What went well, what to work on…"></textarea>
+  </div>
+  <div class="card">
+    <h2>Send to the pupil</h2>
+    <div class="tools">
+      <button class="btn" id="shareImg" type="button">Share image</button>
+      <button class="btn sec" id="sharePdf" type="button">Share PDF</button>
+      <button class="btn green" id="markSent" type="button">Mark as sent</button>
+    </div>
+    <p class="muted" id="sentState"></p>
+    <canvas id="preview" aria-label="Result card preview"></canvas>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="panel" id="p-history" hidden>
+  <div class="card">
+    <div class="tools"><button class="btn red" id="newTest" type="button">+ New test</button></div>
+    <h2>Saved on this device</h2>
+    <div id="histList"></div>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+/* ---------- sheet structure (DL25 page 1) ---------- */
+const COLS = [
+  [
+    {g:'Eyesight test', items:[['eyesight','Eyesight test',{sOnly:true}]]},
+    {g:'Manoeuvres', types:true, items:[['man_control','Control'],['man_obs','Observation']]},
+    {g:'Show me / Tell me', done:'smtmDone', items:[['smtm','Show me / Tell me']]},
+    {g:'Controlled stop', done:'csDone', items:[['cstop','Controlled stop']]},
+    {g:'Control', items:[['accel','Accelerator'],['clutch','Clutch'],['gears','Gears'],['footbrake','Footbrake'],['parkbrake','Parking brake'],['steering','Steering'],['precautions','Precautions'],['ancillary','Ancillary controls']]},
+  ],
+  [
+    {g:'Move off', items:[['mo_safety','Safety'],['mo_control','Control']]},
+    {g:'Use of mirrors', items:[['mir_signal','Signalling'],['mir_dir','Change direction'],['mir_speed','Change speed']]},
+    {g:'Signals', items:[['sig_nec','Necessary'],['sig_cor','Correctly'],['sig_timed','Timed']]},
+    {g:'Junctions', items:[['jn_speed','Approach speed'],['jn_obs','Observation'],['jn_right','Turning right'],['jn_left','Turning left'],['jn_cut','Cutting corners']]},
+    {g:'Judgement', items:[['jd_over','Overtaking'],['jd_meet','Meeting'],['jd_cross','Crossing']]},
+  ],
+  [
+    {g:'Positioning', items:[['pos_normal','Normal driving'],['pos_lane','Lane discipline']]},
+    {g:'Other', items:[['ped','Pedestrian crossings'],['stop','Position / normal stop'],['aware','Awareness planning'],['clear','Clearance'],['follow','Following distance'],['usespeed','Use of speed']]},
+    {g:'Progress', items:[['pr_speed','Appropriate speed'],['pr_hes','Undue hesitation']]},
+    {g:'Response to signs / signals', items:[['rs_signs','Traffic signs'],['rs_marks','Road markings'],['rs_lights','Traffic lights'],['rs_ctrl','Traffic controllers'],['rs_users','Other road users']]},
+  ],
+];
+const MAN_TYPES = [['manRR','Reverse / Right'],['manRPR','Reverse park (road)'],['manRPC','Reverse park (car park)'],['manFP','Forward park']];
+const ITEMS = []; COLS.flat().forEach(g => g.items.forEach(([k,l,o]) => ITEMS.push({k,l,g:g.g,sOnly:!!(o&&o.sOnly)})));
+
+/* ---------- storage ---------- */
+const KEY='d4-dl25-tests', CUR='d4-dl25-current';
+const load = (k,d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
+const save = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+let tests = load(KEY, []);
+const pad = n => String(n).padStart(2,'0');
+function blank(){
+  const d = new Date();
+  return { id: 't'+Date.now(), created: d.toISOString(), sent:false,
+    f:{ category:'B', date:`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, time:`${pad(d.getHours())}:${pad(d.getMinutes())}` },
+    faults:{}, override:'', undo:[] };
+}
+let T = tests.find(t => t.id === load(CUR,null)) || null;
+if (!T) { T = blank(); tests.unshift(T); }
+function persist(){ T.updated = new Date().toISOString(); const i = tests.findIndex(t=>t.id===T.id); if(i<0) tests.unshift(T); else tests[i]=T; save(KEY,tests); save(CUR,T.id); }
+
+/* ---------- maths ---------- */
+const fx = k => T.faults[k] || (T.faults[k] = {d:0,s:false,x:false});
+function totals(){
+  let d=0,s=0,x=0;
+  for (const it of ITEMS){ const v=T.faults[it.k]; if(!v) continue; d+=v.d; if(v.s) s++; if(v.x) x++; }
+  return {d,s,x};
+}
+function result(){
+  const t = totals();
+  const auto = (t.s||t.x||t.d>15) ? 'fail' : 'pass';
+  const r = T.override || auto;
+  let why = [];
+  if (t.d>15) why.push(`${t.d} driving faults (more than 15)`);
+  if (t.s) why.push(`${t.s} serious fault${t.s>1?'s':''}`);
+  if (t.x) why.push(`${t.x} dangerous fault${t.x>1?'s':''}`);
+  if (!why.length) why.push(`${t.d} driving fault${t.d===1?'':'s'}, no serious or dangerous faults`);
+  return {r, t, why: (T.override ? 'Set by hand. ' : '') + why.join(', ') + '.'};
+}
+const LABEL = {pass:'PASS', fail:'FAIL', none:'NONE'};
+
+/* ---------- build marking UI ---------- */
+const $ = s => document.querySelector(s);
+const colsEl = $('#cols');
+COLS.forEach(col => {
+  const c = document.createElement('div');
+  col.forEach(g => {
+    const box = document.createElement('div'); box.className='grp';
+    let h = `<h3><span>${g.g}</span>`;
+    if (g.done) h += `<label class="chk"><input type="checkbox" data-k="${g.done}"> Carried out</label>`;
+    h += `</h3>`;
+    if (g.g==='Eyesight test') h += `<div class="checks" style="margin:0 4px 8px">${['AS','NS','NS2','HS/DS'].map((n,i)=>`<label class="chk"><input type="checkbox" data-k="box${i}"> ${n==='NS2'?'NS':n}</label>`).join('')}</div>`;
+    if (g.types) h += `<div class="checks" style="margin:0 4px 8px">${MAN_TYPES.map(([k,l])=>`<label class="chk"><input type="checkbox" data-k="${k}"> ${l}</label>`).join('')}</div>`;
+    g.items.forEach(([k,l,o]) => {
+      const sOnly = o && o.sOnly;
+      h += `<div class="row" data-row="${k}"><span class="lbl">${sOnly?'Eyesight fail':l}</span>` +
+        (sOnly ? '' : `<button class="b minus" type="button" data-act="minus" data-k="${k}" aria-label="Remove a driving fault: ${l}">−</button>
+        <button class="b dr" type="button" data-act="plus" data-k="${k}" aria-label="Add driving fault: ${l}">+</button>`) +
+        `<button class="b s" type="button" data-act="s" data-k="${k}" aria-label="Serious fault: ${l}" aria-pressed="false">S</button>` +
+        (sOnly ? '' : `<button class="b x" type="button" data-act="x" data-k="${k}" aria-label="Dangerous fault: ${l}" aria-pressed="false">D</button>`) +
+        `</div>`;
+    });
+    box.innerHTML = h; c.appendChild(box);
+  });
+  if (col === COLS[2]) {
+    const extra = document.createElement('div'); extra.className='grp';
+    extra.innerHTML = `<h3><span>ETA</span><label class="chk"><input type="checkbox" data-k="eta"> Given</label></h3>
+      <div class="checks" style="margin:0 4px 10px"><label class="chk"><input type="checkbox" data-k="etaP"> Physical</label><label class="chk"><input type="checkbox" data-k="etaV"> Verbal</label></div>
+      <h3><span>ECO</span><label class="chk"><input type="checkbox" data-k="eco"> Marked</label></h3>
+      <div class="checks" style="margin:0 4px 10px"><label class="chk"><input type="checkbox" data-k="ecoC"> Control</label><label class="chk"><input type="checkbox" data-k="ecoP"> Planning</label></div>`;
+    c.appendChild(extra);
+  }
+  colsEl.appendChild(c);
+});
+
+colsEl.addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  const k = b.dataset.k, v = fx(k), before = JSON.stringify(v);
+  if (b.dataset.act==='plus') v.d++;
+  else if (b.dataset.act==='minus') { if (!v.d) return; v.d--; }
+  else if (b.dataset.act==='s') v.s = !v.s;
+  else v.x = !v.x;
+  T.undo.push([k, before]); if (T.undo.length>100) T.undo.shift();
+  if (navigator.vibrate) navigator.vibrate(15);
+  persist(); render();
+});
+$('#undo').onclick = () => { const u = T.undo.pop(); if (!u) return; T.faults[u[0]] = JSON.parse(u[1]); persist(); render(); };
+
+/* ---------- form fields ---------- */
+function bindFields(){
+  document.querySelectorAll('[data-k]:not(button)').forEach(el => {
+    const k = el.dataset.k, v = T.f[k];
+    if (el.type==='checkbox') el.checked = !!v;
+    else if (el.type==='radio') el.checked = v===el.value;
+    else el.value = v ?? '';
+  });
+  $('#override').value = T.override || '';
+}
+document.addEventListener('input', e => {
+  const el = e.target; if (!el.dataset || !el.dataset.k || el.tagName==='BUTTON') return;
+  T.f[el.dataset.k] = el.type==='checkbox' ? el.checked : el.value;
+  persist(); renderTotals(); if (!$('#p-result').hidden) renderResult();
+});
+$('#override').onchange = e => { T.override = e.target.value; persist(); render(); };
+
+/* ---------- render ---------- */
+function renderTotals(){
+  const {r,t} = result();
+  $('#tD').textContent = `${t.d} / 15`; $('#tD').className = 'pill' + (t.d>15?' bad':'');
+  $('#tS').textContent = `S ${t.s}`; $('#tS').className = 'pill' + (t.s?' bad':'');
+  $('#tX').textContent = `D ${t.x}`; $('#tX').className = 'pill' + (t.x?' bad':'');
+}
+function render(){
+  ITEMS.forEach(it => {
+    const v = T.faults[it.k] || {d:0,s:false,x:false};
+    const row = colsEl.querySelector(`[data-row="${it.k}"]`);
+    row.classList.toggle('has', !!(v.d||v.s||v.x));
+    const p = row.querySelector('[data-act="plus"]');
+    if (p) { p.textContent = v.d ? '+ ' + v.d : '+'; p.classList.toggle('on', v.d>0); }
+    const s = row.querySelector('[data-act="s"]'); s.classList.toggle('on', v.s); s.setAttribute('aria-pressed', v.s);
+    const x = row.querySelector('[data-act="x"]'); if (x) { x.classList.toggle('on', v.x); x.setAttribute('aria-pressed', v.x); }
+  });
+  renderTotals();
+  if (!$('#p-result').hidden) renderResult();
+}
+function faultList(){
+  return ITEMS.map(it => ({it, v:T.faults[it.k]})).filter(o => o.v && (o.v.d||o.v.s||o.v.x));
+}
+function renderResult(){
+  const {r,why} = result();
+  $('#verdict').textContent = LABEL[r]; $('#verdict').className = 'verdict ' + r;
+  $('#why').textContent = why;
+  const rows = faultList();
+  $('#sumBody').innerHTML = rows.length ? rows.map(({it,v}) =>
+    `<tr><td>${it.g}</td><td>${it.l}</td><td>${v.d?v.d+' driving':''}${v.s?'<span class="tag s">S</span>':''}${v.x?'<span class="tag x">D</span>':''}</td></tr>`).join('')
+    : '<tr><td colspan="3" class="muted">No faults recorded.</td></tr>';
+  $('#sentState').textContent = T.sent ? `Marked as sent ${new Date(T.sentAt).toLocaleString('en-GB')}.` : 'Not sent yet.';
+  drawCard($('#preview'));
+}
+
+/* ---------- canvas helpers ---------- */
+const FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+function wrap(ctx, text, maxW){
+  const out=[]; String(text||'').split(/\n/).forEach(par => {
+    let line=''; par.split(/\s+/).forEach(w => { const t=line?line+' '+w:w; if (ctx.measureText(t).width>maxW && line){ out.push(line); line=w; } else line=t; });
+    out.push(line);
+  }); return out;
+}
+const fmtDate = s => { if(!s) return ''; const [y,m,d]=s.split('-'); return `${d}/${m}/${y}`; };
+const COLORS = {pass:'#1e7a46', fail:'#BD2026', none:'#536878'};
+
+/* shareable branded card */
+function drawCard(cv){
+  const W=1080, P=64, ctx0=cv.getContext('2d');
+  const {r,t,why} = result(), rows = faultList(), f=T.f;
+  ctx0.font = `30px ${FONT}`;
+  const noteLines = f.notes ? wrap(ctx0, f.notes, W-2*P) : [];
+  const H = 520 + Math.max(rows.length,1)*54 + (f.eta||f.etaP||f.etaV||f.eco||f.ecoC||f.ecoP ? 70:0) + (noteLines.length ? 90+noteLines.length*42 : 0) + 110;
+  cv.width=W; cv.height=H; const c=cv.getContext('2d');
+  c.fillStyle='#f3f6f9'; c.fillRect(0,0,W,H);
+  c.fillStyle='#2C3E50'; c.fillRect(0,0,W,170);
+  c.fillStyle='#BD2026'; c.fillRect(0,170,W,8);
+  c.fillStyle='#fff'; c.font=`800 46px ${FONT}`; c.fillText('D4Driving', P, 82);
+  c.font=`28px ${FONT}`; c.fillStyle='rgba(255,255,255,.85)'; c.fillText('Mock driving test result', P, 128);
+  c.textAlign='right'; c.fillText([fmtDate(f.date), f.time].filter(Boolean).join('  ·  '), W-P, 82);
+  c.fillText(`Category ${f.category||'B'}${f.transmission?' · '+f.transmission:''}`, W-P, 128); c.textAlign='left';
+  let y=250;
+  c.fillStyle='#2C3E50'; c.font=`700 40px ${FONT}`; c.fillText(f.candidate || 'Candidate', P, y);
+  y+=80; c.fillStyle=COLORS[r]; c.font=`900 92px ${FONT}`; c.fillText(LABEL[r], P, y);
+  // totals chips
+  const chips=[[`${t.d}`,'Driving'],[`${t.s}`,'Serious'],[`${t.x}`,'Dangerous']]; let cx=W-P-3*150-20;
+  chips.forEach(([n,l],i)=>{ const x=cx+i*160; c.fillStyle='#fff'; c.strokeStyle='#d5dde5'; c.lineWidth=2; rr(c,x,y-92,140,110,16); c.fill(); c.stroke();
+    c.fillStyle = (i===0 ? (t.d>15?'#BD2026':'#2C3E50') : (+n?'#BD2026':'#2C3E50')); c.textAlign='center'; c.font=`800 46px ${FONT}`; c.fillText(n,x+70,y-34);
+    c.fillStyle='#536878'; c.font=`22px ${FONT}`; c.fillText(l,x+70,y); c.textAlign='left'; });
+  y+=50; c.fillStyle='#536878'; c.font=`26px ${FONT}`; wrap(c, why, W-2*P).forEach(l=>{ c.fillText(l,P,y); y+=34; });
+  y+=24; c.fillStyle='#2C3E50'; c.font=`700 32px ${FONT}`; c.fillText('Faults', P, y); y+=20;
+  if (!rows.length){ y+=44; c.font=`28px ${FONT}`; c.fillStyle='#536878'; c.fillText('No faults recorded.', P, y); y+=10; }
+  rows.forEach(({it,v}) => {
+    y+=54; c.strokeStyle='#e3e9ef'; c.lineWidth=1; c.beginPath(); c.moveTo(P,y-38); c.lineTo(W-P,y-38); c.stroke();
+    c.fillStyle='#536878'; c.font=`24px ${FONT}`; c.fillText(it.g==='Other'?'':it.g, P, y);
+    c.fillStyle='#2C3E50'; c.font=`600 28px ${FONT}`; c.fillText(it.l, P+330, y);
+    let x=W-P; c.textAlign='right'; c.font=`800 26px ${FONT}`;
+    if (v.x){ badge(c,x,y,'D','#BD2026'); x-=62; }
+    if (v.s){ badge(c,x,y,'S','#e37b00'); x-=62; }
+    if (v.d){ c.fillStyle='#2C3E50'; c.fillText(`${v.d} driving`, x, y); }
+    c.textAlign='left';
+  });
+  const extra=[]; if (f.eta||f.etaP||f.etaV) extra.push('ETA: '+[f.etaP&&'physical',f.etaV&&'verbal'].filter(Boolean).join(' & ')||'ETA');
+  if (f.eco||f.ecoC||f.ecoP) extra.push('ECO: '+[f.ecoC&&'control',f.ecoP&&'planning'].filter(Boolean).join(' & '));
+  if (extra.length){ y+=70; c.fillStyle='#2C3E50'; c.font=`600 28px ${FONT}`; c.fillText(extra.join('     '), P, y); }
+  if (noteLines.length){ y+=80; c.font=`700 32px ${FONT}`; c.fillText('Instructor notes', P, y); y+=10; c.font=`30px ${FONT}`; c.fillStyle='#2C3E50';
+    noteLines.forEach(l=>{ y+=42; c.fillText(l,P,y); }); }
+  c.fillStyle='#536878'; c.font=`22px ${FONT}`; c.fillText('D4Driving School of Motoring · d4driving.co.uk · Mock test, not an official DVSA result', P, H-40);
+}
+function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+function badge(c,xRight,y,txt,col){ c.fillStyle=col; c.beginPath(); c.arc(xRight-22,y-9,22,0,Math.PI*2); c.fill(); c.fillStyle='#fff'; c.textAlign='center'; c.fillText(txt,xRight-22,y); c.textAlign='right'; }
+
+/* DL25-style A4 sheet for the PDF */
+function drawSheet(){
+  const W=1240,H=1754,P=50, cv=document.createElement('canvas'); cv.width=W; cv.height=H; const c=cv.getContext('2d');
+  const f=T.f, {r,t}=result();
+  c.fillStyle='#fff'; c.fillRect(0,0,W,H); c.fillStyle='#2C3E50';
+  c.font=`800 30px ${FONT}`; c.fillText('D4Driving', P, 60);
+  c.font=`22px ${FONT}`; c.fillStyle='#536878'; c.fillText('Mock driving test report (DL25 layout), not an official DVSA document', P+165, 60);
+  // details box
+  c.strokeStyle='#2C3E50'; c.lineWidth=2.5; c.strokeRect(P,80,W-2*P,250);
+  const field=(lbl,val,x,y,w)=>{ c.fillStyle='#2C3E50'; c.font=`700 19px ${FONT}`; c.fillText(lbl,x,y); const lw=c.measureText(lbl).width+12;
+    c.strokeStyle='#9aa8b5'; c.lineWidth=1; c.beginPath(); c.moveTo(x+lw,y+5); c.lineTo(x+w,y+5); c.stroke(); c.font=`20px ${FONT}`; c.fillText(val||'',x+lw+4,y-2); };
+  const tick=(lbl,on,x,y)=>{ c.strokeStyle='#2C3E50'; c.lineWidth=1.5; rr(c,x,y-18,22,22,5); c.stroke(); if(on){ c.font=`800 20px ${FONT}`; c.fillText('✓',x+3,y); } c.font=`18px ${FONT}`; c.fillText(lbl,x+30,y); return x+38+c.measureText(lbl).width+18; };
+  field('Candidate',f.candidate,P+16,120,700); field('Test category',f.category,P+740,120,1110-P);
+  field('Address',f.address,P+16,160,1110);
+  field('App ref',f.appRef,P+16,200,700); field('Date',fmtDate(f.date),P+740,200,1110-P);
+  field('Driver no.',f.driverNo,P+16,240,700); field('Time',f.time,P+740,240,1110-P);
+  c.font=`700 19px ${FONT}`; c.fillText('Results preference',P+16,290); let x=tick('Post',f.prefPost,P+210,290); x=tick('Email',f.prefEmail,x,290); field('',f.email,x,290,1110-x+P);
+  // vehicle box
+  c.strokeStyle='#2C3E50'; c.lineWidth=2.5; c.strokeRect(P,345,W-2*P,110);
+  field('Instructor reg',f.instructorReg,P+16,385,420); field('Vehicle reg',f.vehicleReg,P+470,385,300);
+  x=tick('School car',f.schoolCar,P+800,385); tick('Dual control',f.dualControl,x,385);
+  c.font=`700 19px ${FONT}`; c.fillText('Transmission',P+16,435); x=tick('Manual',f.transmission==='Manual',P+160,435); x=tick('Automatic',f.transmission==='Automatic',x,435);
+  c.font=`700 19px ${FONT}`; c.fillText('Accompanied by',x+20,435); x=tick('Ins',f.accIns,x+190,435); x=tick('Sup',f.accSup,x,435); x=tick('Int',f.accInt,x,435); tick('Other',f.accOther,x,435);
+  // fault grid
+  const top=480, cw=(W-2*P-40)/3;
+  c.strokeStyle='#2C3E50'; c.lineWidth=2.5; c.strokeRect(P,top-10,W-2*P,H-top-150);
+  COLS.forEach((col,ci) => {
+    let y=top+30, x0=P+12+ci*(cw+8);
+    col.forEach(g => {
+      c.fillStyle='#2C3E50'; c.font=`800 20px ${FONT}`;
+      if (g.g!=='Other') c.fillText(g.g,x0,y);
+      if (g.done){ tick('',f[g.done],x0+cw-40,y); }
+      y+= g.g==='Other'?6:12;
+      if (g.g==='Eyesight test'){ let xx=x0; ['AS','NS','NS','HS/DS'].forEach((n,i)=>{ xx=tick(n,f['box'+i],xx,y+24); }); y+=36; }
+      if (g.types){ y+=4; MAN_TYPES.forEach(([k,l],i)=>{ tick(l.replace('Reverse park','Rev. park').replace('(car park)','(car pk)'),f[k],x0+(i%2)*(cw/2),y+20+Math.floor(i/2)*30); }); y+=66; }
+      g.items.forEach(([k,l,o]) => {
+        const v=T.faults[k]||{d:0}; c.strokeStyle='#c5cfd8'; c.lineWidth=1.2; rr(c,x0,y,cw-4,40,10); c.stroke();
+        c.fillStyle='#2C3E50'; c.font=`${(v.d||v.s||v.x)?'700 ':''}18px ${FONT}`; c.fillText(o&&o.sOnly?'Eyesight':l,x0+56,y+26);
+        if (v.d){ c.fillStyle='#2C3E50'; c.beginPath(); c.arc(x0+24,y+20,14,0,7); c.fill(); c.fillStyle='#fff'; c.textAlign='center'; c.font=`800 17px ${FONT}`; c.fillText(v.d,x0+24,y+26); c.textAlign='left'; }
+        else { c.fillStyle='#e6ebf0'; c.beginPath(); c.arc(x0+24,y+20,14,0,7); c.fill(); }
+        const circ=(lbl,on,cx,col)=>{ c.beginPath(); c.arc(cx,y+20,14,0,7); if(on){c.fillStyle=col;c.fill();} else {c.strokeStyle='#9aa8b5';c.stroke();} c.fillStyle=on?'#fff':'#9aa8b5'; c.textAlign='center'; c.font=`800 15px ${FONT}`; c.fillText(lbl,cx,y+25); c.textAlign='left'; };
+        if (o&&o.sOnly) circ('S',v.s,x0+cw-26,'#e37b00'); else { circ('S',v.s,x0+cw-60,'#e37b00'); circ('D',v.x,x0+cw-26,'#BD2026'); }
+        y+=48;
+      });
+      y+=22;
+    });
+    if (ci===2){
+      c.fillStyle='#2C3E50'; c.font=`800 20px ${FONT}`; c.fillText('Total faults',x0,y+10);
+      rr(c,x0,y+22,90,64,10); c.strokeStyle='#2C3E50'; c.lineWidth=2; c.stroke(); c.font=`800 32px ${FONT}`; c.textAlign='center'; c.fillText(t.d,x0+45,y+66); c.textAlign='left';
+      let xx=x0+110; [['Pass','pass'],['Fail','fail'],['None','none']].forEach(([l,k])=>{ c.font=`700 18px ${FONT}`; c.fillStyle='#2C3E50'; c.fillText(l,xx,y+40); rr(c,xx,y+50,36,36,6); c.stroke(); if(r===k){ c.fillStyle=COLORS[k]; c.fill(); c.fillStyle='#fff'; c.font=`800 24px ${FONT}`; c.fillText('✓',xx+8,y+77);} xx+=80; });
+      y+=120; c.fillStyle='#2C3E50'; c.font=`600 18px ${FONT}`; c.fillText(`Serious: ${t.s}    Dangerous: ${t.x}`,x0,y);
+    }
+  });
+  // ETA / ECO row
+  let yb=H-200; c.fillStyle='#2C3E50'; c.font=`800 20px ${FONT}`;
+  x=tick('ETA',f.eta,P+16,yb); x=tick('Physical',f.etaP,x,yb); x=tick('Verbal',f.etaV,x,yb);
+  x=tick('ECO',f.eco,x+60,yb); x=tick('Control',f.ecoC,x,yb); tick('Planning',f.ecoP,x,yb);
+  // licence row
+  c.strokeStyle='#2C3E50'; c.lineWidth=2.5; c.strokeRect(P,H-130,W-2*P,80);
+  c.font=`700 19px ${FONT}`; c.fillText('Licence received',P+16,H-82); x=tick('Yes',f.licence==='Yes',P+190,H-82); x=tick('No',f.licence==='No',x,H-82);
+  field('Pass certificate no.',f.passCert,x+30,H-82,520);
+  c.fillStyle='#536878'; c.font=`16px ${FONT}`; c.fillText('Layout based on the DVSA DL25 form (© Crown copyright). Produced by D4Driving for practice only.',P,H-20);
+  return cv;
+}
+
+/* minimal JPEG-in-PDF writer, no library needed */
+async function sheetPdf(){
+  const cv = drawSheet();
+  const blob = await new Promise(res => cv.toBlob(res,'image/jpeg',0.9));
+  const img = new Uint8Array(await blob.arrayBuffer());
+  const enc = new TextEncoder(), chunks=[], offs=[]; let len=0;
+  const put = x => { const b = typeof x==='string' ? enc.encode(x) : x; chunks.push(b); len+=b.length; };
+  const content = 'q 595.28 0 0 841.89 0 0 cm /Im1 Do Q';
+  put('%PDF-1.4\n');
+  offs[1]=len; put('1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n');
+  offs[2]=len; put('2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n');
+  offs[3]=len; put('3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</Im1 4 0 R>>>>/Contents 5 0 R>>endobj\n');
+  offs[4]=len; put(`4 0 obj<</Type/XObject/Subtype/Image/Width ${cv.width}/Height ${cv.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.length}>>stream\n`); put(img); put('\nendstream endobj\n');
+  offs[5]=len; put(`5 0 obj<</Length ${content.length}>>stream\n${content}\nendstream endobj\n`);
+  const xref=len; let x='xref\n0 6\n0000000000 65535 f \n'; for (let i=1;i<=5;i++) x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+  put(x+`trailer<</Size 6/Root 1 0 R>>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(chunks,{type:'application/pdf'});
+}
+
+/* ---------- sharing ---------- */
+const fname = ext => `D4Driving-mock-test-${(T.f.candidate||'pupil').trim().replace(/[^a-z0-9]+/gi,'-')}-${T.f.date||''}.${ext}`;
+async function shareBlob(blob, name){
+  const file = new File([blob], name, {type: blob.type});
+  if (navigator.canShare && navigator.canShare({files:[file]})) {
+    try { await navigator.share({files:[file], title:'Mock test result'}); return; }
+    catch (e) { if (e.name==='AbortError') return; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+$('#shareImg').onclick = async () => { const cv=document.createElement('canvas'); drawCard(cv); shareBlob(await new Promise(r=>cv.toBlob(r,'image/png')), fname('png')); };
+$('#sharePdf').onclick = async () => shareBlob(await sheetPdf(), fname('pdf'));
+$('#markSent').onclick = () => { T.sent = !T.sent; T.sentAt = new Date().toISOString(); persist(); renderResult(); $('#markSent').textContent = T.sent ? 'Mark as not sent' : 'Mark as sent'; };
+
+/* ---------- history ---------- */
+function renderHistory(){
+  const el = $('#histList');
+  el.innerHTML = tests.length ? '' : '<p class="muted">No tests yet.</p>';
+  tests.forEach(t => {
+    const prev = T; T = t; const {r,t:tt} = result(); T = prev;
+    const d = document.createElement('div'); d.className='hist';
+    d.innerHTML = `<div class="who"><b>${esc(t.f.candidate)||'Unnamed'}</b>${t.id===T.id?' <small>(open)</small>':''}<br><small>${fmtDate(t.f.date)} ${t.f.time||''} · <b style="color:${COLORS[r]}">${LABEL[r]}</b> · ${tt.d} D, ${tt.s} S, ${tt.x} D</small></div>
+      <span class="state ${t.sent?'sent':'unsent'}">${t.sent?'Sent':'Not sent yet'}</span>
+      <button class="btn sec" type="button" data-open="${t.id}">Open</button>
+      <button class="btn sec" type="button" data-del="${t.id}" aria-label="Delete test for ${esc(t.f.candidate)||'unnamed pupil'}">Delete</button>`;
+    el.appendChild(d);
+  });
+}
+const esc = s => String(s||'').replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+$('#histList').addEventListener('click', e => {
+  const o = e.target.dataset.open, d = e.target.dataset.del;
+  if (o){ T = tests.find(t=>t.id===o); save(CUR,T.id); bindFields(); render(); show('marking'); }
+  if (d && confirm('Delete this test from this device? This cannot be undone.')){
+    tests = tests.filter(t=>t.id!==d); save(KEY,tests);
+    if (T.id===d){ T = blank(); persist(); bindFields(); render(); }
+    renderHistory();
+  }
+});
+$('#newTest').onclick = () => { T = blank(); persist(); bindFields(); render(); show('details'); };
+
+/* ---------- tabs ---------- */
+function show(tab){
+  document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab===tab));
+  document.querySelectorAll('section.panel').forEach(p => p.hidden = p.id !== 'p-'+tab);
+  if (tab==='result'){ renderResult(); $('#markSent').textContent = T.sent ? 'Mark as not sent' : 'Mark as sent'; }
+  if (tab==='history') renderHistory();
+  window.scrollTo(0,0);
+}
+document.querySelector('nav.tabs').addEventListener('click', e => { const b=e.target.closest('button'); if (b) show(b.dataset.tab); });
+
+/* ---------- offline ---------- */
+const net = () => document.body.classList.toggle('is-offline', !navigator.onLine);
+addEventListener('online', net); addEventListener('offline', net); net();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {scope:'./'}).catch(()=>{});
+
+window.DL25 = { drawSheet, sheetPdf }; // for checking the PDF layout from the console
+persist(); bindFields(); render();
+})();
+</script>
+</body>
+</html>
