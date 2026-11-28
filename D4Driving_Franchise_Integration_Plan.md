@@ -1327,6 +1327,17 @@ Rakesh ended his franchise agreement, so the site now shows Robert only.
   Article body text and `routes.html` (no Boston routes yet) were left alone on purpose.
 - Service worker cache v44.
 
+## 47. DL25 Mock Test Marker (`/dl25/`) — ✅ 28 November 2026
+
+A private app for marking mock tests on page 1 of the DVSA DL25 sheet, used by Robert on his phone or tablet in the car.
+
+- **Files:** `dl25/index.html` (the whole app, no libraries), `dl25/sw.js` (its own service worker, scope `/dl25/`), `dl25/manifest.webmanifest` (lets it be added to the home screen).
+- **Marking:** all the page 1 fields and fault rows. Each row has +/− driving faults and S and D on/off buttons, plus undo. The result is automatic (more than 15 driving faults, or any S or D, is a fail) and can be overridden to Pass, Fail or None.
+- **Sending:** a branded PNG result card and a DL25-style A4 PDF, both drawn on a canvas. The PDF is a JPEG wrapped by a small writer built into the page. Both go through the share menu (`navigator.share`) and download where sharing isn't available. Each is labelled "mock test, not an official DVSA result".
+- **Offline:** network first, cache when offline. **Bump `VERSION` in `dl25/sw.js` whenever `dl25/index.html` changes.**
+- **Privacy:** tests are kept only in the device's `localStorage` (`d4-dl25-tests`), never on a server or in the repo. Each test is marked Sent or Not sent yet. Clearing the browser data deletes them, and they don't sync between devices.
+- **Hidden:** `noindex`, `Disallow: /dl25/` in `robots.txt`, not linked anywhere. The sitemap only scans the root, so the page is left out automatically.
+
 ## Pending Tasks
 
 | Item | Owner | Notes |
