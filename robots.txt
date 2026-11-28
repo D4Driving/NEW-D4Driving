@@ -6,5 +6,6 @@ Disallow: /theory_quiz_promo.html
 Disallow: /mock-test-consent.html
 Disallow: /admin.html
 Disallow: /brain.html
+Disallow: /dl25/
 
 Sitemap: https://d4driving.co.uk/sitemap.xml
