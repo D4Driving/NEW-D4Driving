@@ -4,10 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Practice Driving Routes | D4Driving Peterborough</title>
-<meta name="description" content="Interactive practice driving routes for learners in Peterborough, Grantham and Kettering. Follow real test-area roads with turn-by-turn waypoints and GPX download.">
+<meta name="description" content="Interactive practice driving routes for learners in Peterborough, Grantham and Kettering. Play each test-area route turn by turn, then download the GPX.">
 <meta property="og:title" content="Practice Driving Routes | D4Driving">
-<meta property="og:description" content="Interactive practice driving routes for learners. Real test-area roads with turn-by-turn waypoints and GPX download.">
+<meta property="og:description" content="Interactive practice driving routes for learners. Play real test-area roads turn by turn, with waypoints and GPX download.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://d4driving.co.uk/routes.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Practice Driving Routes | D4Driving">
+<meta name="twitter:description" content="Play real test-area roads turn by turn, with waypoints and GPX download.">
 <link rel="canonical" href="https://d4driving.co.uk/routes.html">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -276,17 +280,35 @@ a    { color: inherit; text-decoration: none; }
 }
 
 .map-controls {
-  position: absolute; bottom: 16px; left: 16px; z-index: 800;
-  display: flex; gap: 8px;
+  position: absolute; bottom: 16px; left: 16px; right: 16px; z-index: 800;
+  display: flex; flex-wrap: wrap; gap: 8px;
+  pointer-events: none;            /* the gaps must not block dragging the map */
 }
+.map-controls > * { pointer-events: auto; }
 .map-btn {
-  padding: 8px 16px; border-radius: 10px;
+  padding: 8px 16px; border-radius: 10px; min-height: 44px;
   font-family: var(--font); font-size: 13px; font-weight: 700;
   cursor: pointer; border: none; display: flex; align-items: center; gap: 6px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   transition: transform .15s;
 }
 .map-btn:hover { transform: translateY(-1px); }
+.map-btn:focus-visible { outline: 3px solid var(--slate); outline-offset: 2px; }
+.map-btn[hidden] { display: none; }
+.map-btn-icon { min-width: 44px; justify-content: center; padding: 8px 12px; }
+.map-btn-icon + .map-btn-icon { margin-left: -2px; }
+
+/* Animated playback: turn counter, top right (Leaflet's zoom buttons are top left) */
+.anim-counter {
+  position: absolute; top: 12px; right: 12px; z-index: 800;
+  max-width: calc(100% - 80px);
+  background: var(--slate); color: #fff;
+  font-family: var(--font); font-size: 13px; font-weight: 700; line-height: 1.35;
+  padding: 8px 12px; border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.anim-counter[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .map-btn { transition: none; } }
 .map-btn-red   { background: var(--red);   color: #fff; }
 .map-btn-white { background: #fff; color: var(--slate); }
 
@@ -779,6 +801,7 @@ footer {
 
 <!-- Leaflet JS -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/route-anim.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -912,6 +935,9 @@ const wptMarkers = {};     // waypoint markers per area
 const catalogue = {};      // centre slug -> [ teaser rows from routes_public ]
 const centres = {};        // centre slug -> { name, pricing, status }
 const routeCache = {};     // route id -> full route, or { locked: true }
+const anims = {};          // area -> RouteAnim instance while playback is active
+const animData = {};       // area -> { track, waypoints } of the route on the map
+const animUi = {};         // area -> playback control elements
 let currentArea = 'peterborough';
 let currentRouteKey = null;
 let currentGpxData = null;
@@ -1031,6 +1057,45 @@ function buildTabs(area) {
   });
 }
 
+// ─── MAP TILES ─────────────────────────────────────────────────────────────
+// MapTiler streets. This key is public by design: it is restricted in the
+// MapTiler dashboard to d4driving.co.uk, so it is refused anywhere else
+// (including localhost). Never put the unrestricted "Route Player – local" key
+// here. If MapTiler refuses or fails, use OpenStreetMap so the map is never
+// blank — which is also what you will see when testing on localhost.
+//
+// A refused key does NOT raise Leaflet's `tileerror`: MapTiler answers 403 with
+// a valid PNG that says "Invalid key", which Leaflet happily displays. So the
+// key is checked once (tiles.json, same origin rules) before choosing a layer.
+const MAPTILER_KEY = 'beOdHADA6wqDzPT3AJ08';
+let mapTilerOk = null;   // one shared check for every area map
+function addBaseLayer(map) {
+  const osm = () => L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© <a href="https://openstreetmap.org/copyright">OpenStreetMap</a>',
+    maxZoom: 19,
+  });
+  mapTilerOk ||= fetch('https://api.maptiler.com/maps/streets-v2/tiles.json?key=' + MAPTILER_KEY)
+    .then(r => r.ok).catch(() => false);
+  mapTilerOk.then(ok => {
+    if (!ok) { osm().addTo(map); return; }
+    addMapTiler(map, osm);
+  });
+}
+function addMapTiler(map, osm) {
+  const mt = L.tileLayer('https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=' + MAPTILER_KEY, {
+    tileSize: 512, zoomOffset: -1, maxZoom: 19,
+    attribution: '<a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">© MapTiler</a> ' +
+                 '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>',
+  }).addTo(map);
+  let errors = 0, swapped = false;
+  mt.on('tileerror', () => {
+    if (swapped || ++errors < 3) return;
+    swapped = true;
+    map.removeLayer(mt);
+    osm().addTo(map);
+  });
+}
+
 // ─── MAP INIT ──────────────────────────────────────────────────────────────
 function initMap(area) {
   if (maps[area]) return;
@@ -1038,10 +1103,7 @@ function initMap(area) {
   const el = document.getElementById(id);
   if (!el) return;
   maps[area] = L.map(id, { zoomControl: true });
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '© <a href="https://openstreetmap.org">OpenStreetMap</a>',
-    maxZoom: 19,
-  }).addTo(maps[area]);
+  addBaseLayer(maps[area]);
   wptMarkers[area] = [];
 }
 
@@ -1071,6 +1133,7 @@ async function loadRoute(area, routeKey) {
           waypoints: wpts.map((w, i) => ({
             lat: w.lat, lon: w.lon,
             name: w.name || (i === 0 ? 'Start' : `Waypoint ${i}`),
+            named: !!w.name,   // the playback counter says "Turn N" for unnamed ones
           })),
         };
       }
@@ -1128,6 +1191,8 @@ function showLock(area, on, meta) {
 function renderLocked(area, meta) {
   const s = sfx(area);
   const m = maps[area];
+  stopAnim(area);
+  setPlayAvailable(area, false);
   if (m) {
     if (routeLayers[area]) { m.removeLayer(routeLayers[area]); routeLayers[area] = null; }
     (wptMarkers[area] || []).forEach(mk => m.removeLayer(mk));
@@ -1163,6 +1228,8 @@ function renderLocked(area, meta) {
 // ─── RENDER MAP ────────────────────────────────────────────────────────────
 function renderMap(area, track, waypoints) {
   const m = maps[area];
+  stopAnim(area);
+  setPlayAvailable(area, track.length > 1 && waypoints.length > 1);
   if (routeLayers[area]) m.removeLayer(routeLayers[area]);
   (wptMarkers[area] || []).forEach(mk => m.removeLayer(mk));
   wptMarkers[area] = [];
@@ -1171,6 +1238,7 @@ function renderMap(area, track, waypoints) {
     color: '#BD2026', weight: 5, opacity: 0.85,
     lineCap: 'round', lineJoin: 'round',
   }).addTo(m);
+  animData[area] = { track, waypoints };
 
   const startIcon = L.divIcon({
     html: `<div style="background:#22c55e;width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.3);"></div>`,
@@ -1268,6 +1336,7 @@ document.querySelectorAll('.area-tab').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.area-tab').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
+    stopAnim(currentArea);   // never leave playback running in a hidden panel
     currentArea = btn.dataset.area;
     document.querySelectorAll('.area-panel').forEach(p => p.style.display = 'none');
     document.getElementById('panel-' + currentArea).style.display = '';
@@ -1303,7 +1372,112 @@ document.querySelectorAll('.area-tab').forEach(btn => {
     if (rl) maps[area].fitBounds(rl.getBounds(), { padding: [40,40] });
   });
   document.getElementById('btn-gpx' + s)?.addEventListener('click', downloadGpx);
+  buildAnimControls(area);
 });
+
+// ─── ANIMATED PLAYBACK ─────────────────────────────────────────────────────
+// ▶ Play route draws the route turn by turn (route-anim.js). It only animates
+// the track this page already loaded under RLS, so locked routes cannot play:
+// renderLocked hides the button and there is no track to animate anyway.
+// Playback starts only when the button is pressed (Robert, 28 Nov 2026).
+// (State objects anims / animData / animUi are declared in STATE at the top.)
+function buildAnimControls(area) {
+  const map = document.getElementById('map' + sfx(area));
+  const bar = map?.closest('.map-wrap')?.querySelector('.map-controls');
+  if (!bar) return;
+  const mk = (cls, html, label) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'map-btn ' + cls;
+    b.innerHTML = html;
+    if (label) b.setAttribute('aria-label', label);
+    return b;
+  };
+  const ui = animUi[area] = {
+    play:  mk('map-btn-red', '▶ Play route'),
+    pause: mk('map-btn-red', '⏸ Pause'),
+    prev:  mk('map-btn-white map-btn-icon', '⏮', 'Previous turn'),
+    next:  mk('map-btn-white map-btn-icon', '⏭', 'Next turn'),
+    exit:  mk('map-btn-white map-btn-icon', '✕', 'Exit playback and show the whole route'),
+    fit:   document.getElementById('btn-fit' + sfx(area)),
+    gpx:   document.getElementById('btn-gpx' + sfx(area)),
+    counter: document.createElement('div'),
+  };
+  ui.counter.className = 'anim-counter';
+  ui.counter.setAttribute('role', 'status');
+  ui.counter.setAttribute('aria-live', 'polite');
+  ui.counter.hidden = true;
+  bar.parentElement.appendChild(ui.counter);
+
+  bar.prepend(ui.play);
+  [ui.pause, ui.prev, ui.next, ui.exit].forEach(b => { b.hidden = true; bar.appendChild(b); });
+
+  ui.play.addEventListener('click', () => startAnim(area));
+  ui.pause.addEventListener('click', () => {
+    const a = anims[area]; if (!a) return;
+    if (a.playing) a.pause();
+    else if (a.step >= a.total) a.restart();
+    else a.play();
+  });
+  ui.prev.addEventListener('click', () => anims[area]?.prev());
+  ui.next.addEventListener('click', () => anims[area]?.next());
+  ui.exit.addEventListener('click', () => { stopAnim(area); ui.play.focus(); });
+}
+
+function setPlayAvailable(area, on) {
+  const ui = animUi[area];
+  if (ui) ui.play.hidden = !on;
+}
+
+function showAnimUi(area, active) {
+  const ui = animUi[area]; if (!ui) return;
+  ui.play.hidden = active;
+  if (ui.fit) ui.fit.hidden = active;
+  if (ui.gpx) ui.gpx.hidden = active;
+  [ui.pause, ui.prev, ui.next, ui.exit].forEach(b => { b.hidden = !active; });
+  ui.counter.hidden = !active;
+}
+
+function animLabel(area, done, total) {
+  const wps = animData[area]?.waypoints || [];
+  if (done === 0) {
+    const n = wps[0]?.named ? wps[0].name : '';
+    return !n ? 'Start' : /^start\b/i.test(n) ? n : 'Start: ' + n;
+  }
+  const wp = wps[done];
+  // Some names already carry their own number ("3. Queensgate Rdbt …"); the
+  // counter supplies the number, so drop it rather than show it twice.
+  const name = wp?.named ? wp.name.replace(/^\s*\d+[.)]\s*/, '') : '';
+  if (done >= total) return /finish/i.test(name) ? name : 'Finish' + (name ? ': ' + name : '');
+  return 'Turn ' + done + ' of ' + (total - 1) + (name ? ': ' + name : '');
+}
+
+function startAnim(area) {
+  const d = animData[area];
+  if (!d || anims[area]) return;
+  const ui = animUi[area];
+  routeLayers[area]?.setStyle({ opacity: 0.25 });
+  anims[area] = RouteAnim.create(maps[area], d.track, d.waypoints, {
+    onStep: (done, total) => { ui.counter.textContent = animLabel(area, done, total); },
+    onState: st => {
+      ui.pause.innerHTML = st === 'playing' ? '⏸ Pause' : st === 'finished' ? '↺ Replay' : '▶ Resume';
+    },
+  });
+  showAnimUi(area, true);
+  ui.pause.focus();
+  anims[area].play();
+}
+
+// Safe to call any time: on Exit, on every route change and on area switch.
+function stopAnim(area) {
+  const a = anims[area];
+  if (!a) return;
+  a.destroy();
+  delete anims[area];
+  showAnimUi(area, false);
+  const rl = routeLayers[area];
+  if (rl) { rl.setStyle({ opacity: 0.85 }); maps[area].fitBounds(rl.getBounds(), { padding: [40,40] }); }
+}
 
 // ─── NAV ───────────────────────────────────────────────────────────────────
 const nav = document.getElementById('nav');
