@@ -5,7 +5,7 @@
    so long-standing visitors carry hundreds of them. The activate handler
    deletes every cache whose name is not this one, so the bump is what clears it.
    (v4 purged cached Supabase API responses for a similar cache-first fault.) */
-const CACHE = 'd4driving-v45';
+const CACHE = 'd4driving-v46';
 
 /* Assets to cache on install */
 const PRECACHE = [
@@ -62,6 +62,12 @@ self.addEventListener('fetch', event => {
      Returning without respondWith lets the browser fetch normally, which
      honours the `cache: 'no-store'` routes.html already sends. */
   if (event.request.url.includes('.supabase.co/')) return;
+
+  /* Map tiles (routes.html) — never cached here. MapTiler tiles are CORS
+     responses, so the cache-first rule below would store every tile ever
+     viewed, forever. The browser's own HTTP cache handles tiles well enough. */
+  if (event.request.url.includes('api.maptiler.com/') ||
+      event.request.url.includes('tile.openstreetmap.org/')) return;
 
   /* For navigation (HTML pages) — network first */
   if (event.request.mode === 'navigate') {
