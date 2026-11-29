@@ -2,6 +2,12 @@
 
 This file is auto-maintained by a daily routine as a backstop to the main plan doc (`D4Driving_Franchise_Integration_Plan.md`). It exists so no day's real work goes undocumented if it's ever missed during a working session — not a replacement for the plan doc.
 
+## 2026-11-29
+- Added a private mock-test marking app for Robert's own use on his phone or tablet in the car, at a hidden address (`/dl25/`). It marks page 1 of the DVSA DL25 sheet — candidate and vehicle details, every fault row with driving/serious/dangerous marks and an undo button — and works out a pass or fail automatically (more than 15 driving faults, or any serious/dangerous mark, is a fail), which Robert can override. It can share a branded result image or a DL25-style PDF, both built in the browser with no outside libraries. It works without a signal (its own offline cache) and keeps tests only on the device itself, never sent to a server or stored in this repo.
+- _Commits: d1aa6ef, 270cf87, 05d7b8e_
+- _Plan doc status: already documented — Integration Plan §47, added in the same session, covers the app in full._
+- _CLAUDE.md status: accurate — the same session added a gotcha under "Bump the service worker cache version" naming `dl25/sw.js` and its own `VERSION`. Nothing else in today's commits lands or contradicts the "In flight" table, "Where things live", "Standing rules" or "Gotchas" sections._
+
 ## 2026-11-26
 - Launched a Black Friday offer for new learners: a new page (`black-friday.html`) with three block-lesson deals — 10 hours for £350, 15 hours for £500, 20 hours for £650, each with its own Stripe "buy now" link — limited to 10 places and running 27–30 November 2026. A banner on the homepage promotes the offer and both the banner and the page's buy buttons switch themselves on and off automatically by date, so no one needs to remember to remove them afterwards.
 - Bumped the site's offline cache version (service worker v45) so returning visitors see the new banner instead of a cached copy of the old homepage.
