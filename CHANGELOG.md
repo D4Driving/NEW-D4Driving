@@ -2,6 +2,13 @@
 
 This file is auto-maintained by a daily routine as a backstop to the main plan doc (`D4Driving_Franchise_Integration_Plan.md`). It exists so no day's real work goes undocumented if it's ever missed during a working session — not a replacement for the plan doc.
 
+## 2026-11-30
+- Added a "Play route" button to every test route on `routes.html`: the map draws the route turn by turn, zooms into each turn and names it in a live counter (e.g. "Turn 3 of 14: Queensgate Rdbt – straight, 2nd exit"), so pupils can watch a route rather than just see it drawn on the map. It only plays routes the visitor is actually allowed to see — a locked, paid route still shows no track and no Play button. Map tiles now come from MapTiler (with an automatic fallback to OpenStreetMap if the map key is ever refused), and the site's offline cache was bumped (v46) so returning visitors get the update.
+- Removed "Hazard Perception (coming soon)" from the homepage's Extras menu — it's no longer listed as an upcoming feature. The offline cache was bumped again for this.
+- _Commits: db8f84a, f57bc2b, f468afc_
+- _Plan doc status: already documented — Integration Plan §48 (added in the same commits) covers the route playback feature in full, including the MapTiler key restriction and the locked-route protection. The Extras menu removal is a small content tidy with no section of its own, consistent with how similarly small removals have been handled before._
+- _CLAUDE.md status: accurate as written, but worth a look next session — CLAUDE.md's "Gotchas" section documents one third-party integration that uses a locked/restricted API key (the Cal.com availability proxy via Cloudflare Worker); today's route-playback feature adds a second one, a MapTiler key restricted to d4driving.co.uk with an OpenStreetMap fallback, that isn't mentioned there yet. Nothing today lands or contradicts the "In flight" table: no positive evidence that `lesson-credit-ledger` or `new-learner-booking` reached main._
+
 ## 2026-11-29
 - Added a private mock-test marking app for Robert's own use on his phone or tablet in the car, at a hidden address (`/dl25/`). It marks page 1 of the DVSA DL25 sheet — candidate and vehicle details, every fault row with driving/serious/dangerous marks and an undo button — and works out a pass or fail automatically (more than 15 driving faults, or any serious/dangerous mark, is a fail), which Robert can override. It can share a branded result image or a DL25-style PDF, both built in the browser with no outside libraries. It works without a signal (its own offline cache) and keeps tests only on the device itself, never sent to a server or stored in this repo.
 - _Commits: d1aa6ef, 270cf87, 05d7b8e_
