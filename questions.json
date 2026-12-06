@@ -10,7 +10,8 @@
    "A general hazard ahead"
   ],
   "correct": 3,
-  "explanation": "A red triangle with an exclamation mark is a general hazard warning sign, often used with a plate below indicating the specific hazard."
+  "explanation": "A red triangle with an exclamation mark is a general hazard warning sign, often used with a plate below indicating the specific hazard.",
+  "image": "/theory-signs/562.webp"
  },
  {
   "id": 2,
@@ -23,7 +24,8 @@
    "Give way to traffic on the major road"
   ],
   "correct": 3,
-  "explanation": "An inverted red triangle means give way to traffic on the major road ahead. You must give way to all traffic on the road you are joining."
+  "explanation": "An inverted red triangle means give way to traffic on the major road ahead. You must give way to all traffic on the road you are joining.",
+  "image": "/theory-signs/602.webp"
  },
  {
   "id": 3,
@@ -36,7 +38,8 @@
    "Stop only if traffic is approaching"
   ],
   "correct": 1,
-  "explanation": "A STOP sign requires you to stop completely even if the road appears clear, then give way before proceeding. It is the only sign that legally requires a full stop."
+  "explanation": "A STOP sign requires you to stop completely even if the road appears clear, then give way before proceeding. It is the only sign that legally requires a full stop.",
+  "image": "/theory-signs/601.1.webp"
  },
  {
   "id": 4,
@@ -49,7 +52,8 @@
    "End of speed restriction"
   ],
   "correct": 0,
-  "explanation": "A circular sign with a red border and a number indicates the maximum speed limit for that road in miles per hour."
+  "explanation": "A circular sign with a red border and a number indicates the maximum speed limit for that road in miles per hour.",
+  "image": "/theory-signs/670V30.webp"
  },
  {
   "id": 5,
@@ -62,7 +66,8 @@
    "No speed limit applies"
   ],
   "correct": 0,
-  "explanation": "A white circle with a diagonal black stripe means the national speed limit applies — 70 mph on motorways and dual carriageways, 60 mph on single carriageways."
+  "explanation": "A white circle with a diagonal black stripe means the national speed limit applies — 70 mph on motorways and dual carriageways, 60 mph on single carriageways.",
+  "image": "/theory-signs/671.webp"
  },
  {
   "id": 6,
@@ -75,7 +80,8 @@
    "No waiting"
   ],
   "correct": 1,
-  "explanation": "A red circle with a horizontal white bar means no entry for vehicular traffic. You must not enter the road displaying this sign."
+  "explanation": "A red circle with a horizontal white bar means no entry for vehicular traffic. You must not enter the road displaying this sign.",
+  "image": "/theory-signs/616.webp"
  },
  {
   "id": 7,
@@ -88,7 +94,8 @@
    "Ahead only — you must go straight on"
   ],
   "correct": 3,
-  "explanation": "A blue circle with a white upward arrow is a mandatory 'ahead only' sign. You must continue straight ahead."
+  "explanation": "A blue circle with a white upward arrow is a mandatory 'ahead only' sign. You must continue straight ahead.",
+  "image": "/theory-signs/606-ahead.webp"
  },
  {
   "id": 8,
@@ -101,7 +108,8 @@
    "Mini-roundabout ahead"
   ],
   "correct": 1,
-  "explanation": "A blue circle with three curved arrows is the roundabout sign. Give way to traffic already on the roundabout coming from your right."
+  "explanation": "A blue circle with three curved arrows is the roundabout sign. Give way to traffic already on the roundabout coming from your right.",
+  "image": "/theory-signs/611.1.webp"
  },
  {
   "id": 9,
@@ -114,7 +122,8 @@
    "Slippery road ahead"
   ],
   "correct": 3,
-  "explanation": "A red triangle with a skidding car warns that the road ahead is likely to be slippery. Reduce speed and brake gently."
+  "explanation": "A red triangle with a skidding car warns that the road ahead is likely to be slippery. Reduce speed and brake gently.",
+  "image": "/theory-signs/557.webp"
  },
  {
   "id": 10,
@@ -127,7 +136,8 @@
    "Traffic signals ahead"
   ],
   "correct": 3,
-  "explanation": "A red triangle with a traffic light symbol warns that there are traffic signals ahead, which may not be immediately visible."
+  "explanation": "A red triangle with a traffic light symbol warns that there are traffic signals ahead, which may not be immediately visible.",
+  "image": "/theory-signs/543.webp"
  },
  {
   "id": 11,
@@ -140,7 +150,8 @@
    "Road humps for traffic calming"
   ],
   "correct": 0,
-  "explanation": "A red triangle with bumps in the road surface warns of an uneven road ahead. Reduce speed to maintain control."
+  "explanation": "A red triangle with bumps in the road surface warns of an uneven road ahead. Reduce speed to maintain control.",
+  "image": "/theory-signs/556.webp"
  },
  {
   "id": 12,
@@ -153,7 +164,8 @@
    "Construction vehicles turning"
   ],
   "correct": 2,
-  "explanation": "A red triangle with a roadworks figure warns that roadworks are ahead. Reduce speed and follow any instructions given."
+  "explanation": "A red triangle with a roadworks figure warns that roadworks are ahead. Reduce speed and follow any instructions given.",
+  "image": "/theory-signs/7001.webp"
  },
  {
   "id": 13,
@@ -166,7 +178,8 @@
    "Two-way traffic ahead after a one-way section"
   ],
   "correct": 3,
-  "explanation": "This sign warns that two-way traffic operates ahead, usually after a one-way section. Be prepared to meet oncoming vehicles."
+  "explanation": "This sign warns that two-way traffic operates ahead, usually after a one-way section. Be prepared to meet oncoming vehicles.",
+  "image": "/theory-signs/521.webp"
  },
  {
   "id": 14,
@@ -179,7 +192,8 @@
    "School crossing patrol ahead"
   ],
   "correct": 0,
-  "explanation": "The school warning sign warns that children may be crossing or walking near the road. Take extra care and reduce speed."
+  "explanation": "The school warning sign warns that children may be crossing or walking near the road. Take extra care and reduce speed.",
+  "image": "/theory-signs/545.webp"
  },
  {
   "id": 15,
@@ -192,7 +206,8 @@
    "A level crossing with barriers ahead"
   ],
   "correct": 0,
-  "explanation": "The steam train symbol warns of a level crossing without a barrier or gate. A crossing with barriers or gates is shown by a gate symbol instead."
+  "explanation": "The steam train symbol warns of a level crossing without a barrier or gate. A crossing with barriers or gates is shown by a gate symbol instead.",
+  "image": "/theory-signs/771.webp"
  },
  {
   "id": 16,
@@ -205,7 +220,8 @@
    "Level crossing without lights or barriers"
   ],
   "correct": 3,
-  "explanation": "A red triangle with an X on rails warns of a level crossing without barriers or lights. You must look and listen carefully before crossing."
+  "explanation": "A red triangle with an X on rails warns of a level crossing without barriers or lights. You must look and listen carefully before crossing.",
+  "image": "/theory-signs/774.webp"
  },
  {
   "id": 17,
@@ -218,7 +234,8 @@
    "Loose chippings on road surface"
   ],
   "correct": 2,
-  "explanation": "A red triangle with falling rocks warns that rocks may fall onto the road ahead. Stay alert for debris and reduce speed."
+  "explanation": "A red triangle with falling rocks warns that rocks may fall onto the road ahead. Stay alert for debris and reduce speed.",
+  "image": "/theory-signs/559.webp"
  },
  {
   "id": 18,
@@ -231,7 +248,8 @@
    "No animals allowed on road"
   ],
   "correct": 2,
-  "explanation": "A red triangle with an animal warns that farm or wild animals may be on or near the road. Slow down and be prepared to stop."
+  "explanation": "A red triangle with an animal warns that farm or wild animals may be on or near the road. Slow down and be prepared to stop.",
+  "image": "/theory-signs/548.webp"
  },
  {
   "id": 19,
@@ -244,7 +262,8 @@
    "Passing place"
   ],
   "correct": 2,
-  "explanation": "A red circle showing two cars side by side means no overtaking. You must not overtake while this sign is in force."
+  "explanation": "A red circle showing two cars side by side means no overtaking. You must not overtake while this sign is in force.",
+  "image": "/theory-signs/632.webp"
  },
  {
   "id": 20,
@@ -257,7 +276,8 @@
    "Petrol station ahead"
   ],
   "correct": 1,
-  "explanation": "A blue rectangle with a white P indicates a parking place or car park. Blue rectangular signs provide positive instructions or information."
+  "explanation": "A blue rectangle with a white P indicates a parking place or car park. Blue rectangular signs provide positive instructions or information.",
+  "image": "/theory-signs/801.webp"
  },
  {
   "id": 21,
@@ -283,7 +303,8 @@
    "Speed reductions of 30, 20, 10 mph"
   ],
   "correct": 1,
-  "explanation": "Countdown markers on motorways represent 300, 200, and 100 yards to the junction slip road respectively."
+  "explanation": "Countdown markers on motorways represent 300, 200, and 100 yards to the junction slip road respectively.",
+  "image": "/theory-signs/823.webp"
  },
  {
   "id": 23,
@@ -296,7 +317,8 @@
    "No cyclists or pedestrians"
   ],
   "correct": 1,
-  "explanation": "A blue circle with a bicycle and pedestrian figure indicates a shared route for both cyclists and pedestrians — a shared-use path."
+  "explanation": "A blue circle with a bicycle and pedestrian figure indicates a shared route for both cyclists and pedestrians — a shared-use path.",
+  "image": "/theory-signs/956.webp"
  },
  {
   "id": 24,
@@ -309,7 +331,8 @@
    "Low bridge ahead"
   ],
   "correct": 0,
-  "explanation": "A red triangle with arrows pointing inward from both sides warns that the road narrows ahead from both sides."
+  "explanation": "A red triangle with arrows pointing inward from both sides warns that the road narrows ahead from both sides.",
+  "image": "/theory-signs/516.webp"
  },
  {
   "id": 25,
@@ -322,7 +345,8 @@
    "Maximum speed limit of 20 mph"
   ],
   "correct": 3,
-  "explanation": "A red circle with the number 20 indicates a 20 mph maximum speed limit zone, common in residential areas and near schools."
+  "explanation": "A red circle with the number 20 indicates a 20 mph maximum speed limit zone, common in residential areas and near schools.",
+  "image": "/theory-signs/670V20.webp"
  },
  {
   "id": 26,
@@ -335,20 +359,22 @@
    "You must turn left"
   ],
   "correct": 3,
-  "explanation": "A blue circle with a white directional arrow is a mandatory instruction. A left-turn arrow means you must turn left at that point."
+  "explanation": "A blue circle with a white directional arrow is a mandatory instruction. A left-turn arrow means you must turn left at that point.",
+  "image": "/theory-signs/609.webp"
  },
  {
   "id": 27,
   "topic": "Road and traffic signs",
-  "question": "What does a yellow and black sign showing a measurement (e.g. 4.5m) above a bridge tell you?",
+  "question": "A red triangle shows a height such as 4.4 m between two arrowheads. What does it tell you?",
   "options": [
    "Recommended height for safe passage",
    "Weight limit for the bridge",
    "Height of the bridge above sea level",
-   "Maximum height of vehicles allowed to pass"
+   "The maximum headroom for vehicles, for example under a bridge"
   ],
   "correct": 3,
-  "explanation": "A yellow and black sign showing a measurement is a height restriction sign. Vehicles taller than the stated figure must not proceed."
+  "explanation": "A yellow and black sign showing a measurement is a height restriction sign. Vehicles taller than the stated figure must not proceed.",
+  "image": "/theory-signs/530A.webp"
  },
  {
   "id": 28,
@@ -361,7 +387,8 @@
    "A school nearby"
   ],
   "correct": 1,
-  "explanation": "This sign warns of a zebra crossing ahead. Be ready to slow down and give way to people waiting to cross or already crossing."
+  "explanation": "This sign warns of a zebra crossing ahead. Be ready to slow down and give way to people waiting to cross or already crossing.",
+  "image": "/theory-signs/544.webp"
  },
  {
   "id": 29,
@@ -387,7 +414,8 @@
    "Sharp bend ahead to the right"
   ],
   "correct": 3,
-  "explanation": "A red triangle with a bent arrow warns of a sharp bend ahead. The direction of the bend is shown by the shape of the arrow."
+  "explanation": "A red triangle with a bent arrow warns of a sharp bend ahead. The direction of the bend is shown by the shape of the arrow.",
+  "image": "/theory-signs/512.webp"
  },
  {
   "id": 31,
@@ -400,7 +428,8 @@
    "Motorway service area"
   ],
   "correct": 0,
-  "explanation": "Brown rectangular signs indicate tourist attractions or places of interest. The symbol on the sign identifies the type of attraction."
+  "explanation": "Brown rectangular signs indicate tourist attractions or places of interest. The symbol on the sign identifies the type of attraction.",
+  "image": "/theory-signs/2209.webp"
  },
  {
   "id": 32,
@@ -413,7 +442,8 @@
    "Equestrian centre nearby"
   ],
   "correct": 1,
-  "explanation": "A red triangle with a horse and rider warns that horse riders may be on the road ahead. Pass wide and slow — horses can be easily startled."
+  "explanation": "A red triangle with a horse and rider warns that horse riders may be on the road ahead. Pass wide and slow — horses can be easily startled.",
+  "image": "/theory-signs/550.1.webp"
  },
  {
   "id": 33,
@@ -426,7 +456,8 @@
    "One-way system ahead"
   ],
   "correct": 2,
-  "explanation": "A red circle with a U-turn symbol and diagonal line means no U-turns are permitted on that stretch of road."
+  "explanation": "A red circle with a U-turn symbol and diagonal line means no U-turns are permitted on that stretch of road.",
+  "image": "/theory-signs/614.webp"
  },
  {
   "id": 34,
@@ -439,7 +470,8 @@
    "Double bend ahead"
   ],
   "correct": 1,
-  "explanation": "A red triangle with two or more winding arrows warns of a winding road ahead for some distance. Reduce speed and drive with care."
+  "explanation": "A red triangle with two or more winding arrows warns of a winding road ahead for some distance. Reduce speed and drive with care.",
+  "image": "/theory-signs/513.webp"
  },
  {
   "id": 35,
@@ -6809,7 +6841,8 @@
    "No goods vehicles over the maximum weight shown, often 7.5 tonnes"
   ],
   "correct": 3,
-  "explanation": "Plates underneath may show the weight limit."
+  "explanation": "Plates underneath may show the weight limit.",
+  "image": "/theory-signs/622.1A.webp"
  },
  {
   "id": 525,
@@ -6822,7 +6855,8 @@
    "Parking for motorcycles"
   ],
   "correct": 1,
-  "explanation": "This sign bans all motor vehicles."
+  "explanation": "This sign bans all motor vehicles.",
+  "image": "/theory-signs/619.webp"
  },
  {
   "id": 526,
@@ -6835,7 +6869,8 @@
    "Cycles only"
   ],
   "correct": 2,
-  "explanation": "A red-bordered circle with a bicycle prohibits cycling."
+  "explanation": "A red-bordered circle with a bicycle prohibits cycling.",
+  "image": "/theory-signs/951.webp"
  },
  {
   "id": 527,
@@ -6848,7 +6883,8 @@
    "Cycle parking"
   ],
   "correct": 1,
-  "explanation": "Blue circles give positive instructions."
+  "explanation": "Blue circles give positive instructions.",
+  "image": "/theory-signs/955.webp"
  },
  {
   "id": 528,
@@ -6861,7 +6897,8 @@
    "Left lane closed"
   ],
   "correct": 1,
-  "explanation": "The red diagonal line means the movement is not allowed."
+  "explanation": "The red diagonal line means the movement is not allowed.",
+  "image": "/theory-signs/613.webp"
  },
  {
   "id": 529,
@@ -6874,7 +6911,8 @@
    "No entry"
   ],
   "correct": 0,
-  "explanation": "Pass on the left side of an obstruction or island."
+  "explanation": "Pass on the left side of an obstruction or island.",
+  "image": "/theory-signs/610.webp"
  },
  {
   "id": 530,
@@ -6900,7 +6938,8 @@
    "Road closed"
   ],
   "correct": 1,
-  "explanation": "A red cross on blue means no stopping at all."
+  "explanation": "A red cross on blue means no stopping at all.",
+  "image": "/theory-signs/642.webp"
  },
  {
   "id": 532,
@@ -6913,7 +6952,8 @@
    "Speed limit 10 mph"
   ],
   "correct": 2,
-  "explanation": "The direction of the slope shows whether it is downwards or upwards."
+  "explanation": "The direction of the slope shows whether it is downwards or upwards.",
+  "image": "/theory-signs/523.1.webp"
  },
  {
   "id": 533,
@@ -6926,7 +6966,8 @@
    "Lane closed on left"
   ],
   "correct": 1,
-  "explanation": "Be ready to give way or merge."
+  "explanation": "Be ready to give way or merge.",
+  "image": "/theory-signs/517.webp"
  },
  {
   "id": 534,
@@ -6939,7 +6980,8 @@
    "Two-way traffic"
   ],
   "correct": 0,
-  "explanation": "The road becomes single carriageway ahead."
+  "explanation": "The road becomes single carriageway ahead.",
+  "image": "/theory-signs/520.webp"
  },
  {
   "id": 535,
@@ -6965,7 +7007,8 @@
    "A hospital"
   ],
   "correct": 2,
-  "explanation": "Give way rules depend on markings at the junction."
+  "explanation": "Give way rules depend on markings at the junction.",
+  "image": "/theory-signs/504.1.webp"
  },
  {
   "id": 537,
@@ -6978,7 +7021,8 @@
    "Bus lane"
   ],
   "correct": 2,
-  "explanation": "Watch out for trams crossing your path."
+  "explanation": "Watch out for trams crossing your path.",
+  "image": "/theory-signs/772.webp"
  },
  {
   "id": 538,
@@ -6991,7 +7035,8 @@
    "Flight path ends"
   ],
   "correct": 2,
-  "explanation": "Noise may startle you and animals."
+  "explanation": "Noise may startle you and animals.",
+  "image": "/theory-signs/558.webp"
  },
  {
   "id": 539,
@@ -7004,7 +7049,8 @@
    "Wild animals likely in the road"
   ],
   "correct": 3,
-  "explanation": "Be especially careful at dawn and dusk."
+  "explanation": "Be especially careful at dawn and dusk.",
+  "image": "/theory-signs/551.webp"
  },
  {
   "id": 540,
@@ -7017,7 +7063,8 @@
    "Slippery road"
   ],
   "correct": 1,
-  "explanation": "Some areas warn of toads crossing at certain times of year."
+  "explanation": "Some areas warn of toads crossing at certain times of year.",
+  "image": "/theory-signs/551.1.webp"
  },
  {
   "id": 541,
@@ -7030,7 +7077,8 @@
    "Ferry terminal"
   ],
   "correct": 0,
-  "explanation": "The road leads to water."
+  "explanation": "The road leads to water.",
+  "image": "/theory-signs/555.webp"
  },
  {
   "id": 542,
@@ -7056,7 +7104,8 @@
    "Weight limit"
   ],
   "correct": 1,
-  "explanation": "Check your vehicle height, especially if you have a roof box."
+  "explanation": "Check your vehicle height, especially if you have a roof box.",
+  "image": "/theory-signs/531.1M.webp"
  },
  {
   "id": 544,
@@ -7121,7 +7170,8 @@
    "No entry"
   ],
   "correct": 0,
-  "explanation": "Traffic can travel only in the direction shown."
+  "explanation": "Traffic can travel only in the direction shown.",
+  "image": "/theory-signs/652.webp"
  },
  {
   "id": 549,
@@ -7134,7 +7184,8 @@
    "No overtaking"
   ],
   "correct": 3,
-  "explanation": "It prohibits overtaking."
+  "explanation": "It prohibits overtaking.",
+  "image": "/theory-signs/632.webp"
  },
  {
   "id": 550,
@@ -7147,7 +7198,8 @@
    "Start of a 20 mph zone"
   ],
   "correct": 3,
-  "explanation": "The limit applies throughout the zone until you see an 'end' sign."
+  "explanation": "The limit applies throughout the zone until you see an 'end' sign.",
+  "image": "/theory-signs/674.webp"
  },
  {
   "id": 551,
@@ -7160,7 +7212,8 @@
    "Hotel"
   ],
   "correct": 0,
-  "explanation": "Hospitals are shown with a white 'H' on blue."
+  "explanation": "Hospitals are shown with a white 'H' on blue.",
+  "image": "/theory-signs/827.1.webp"
  },
  {
   "id": 552,
@@ -7173,7 +7226,8 @@
    "Give way to traffic on the major road"
   ],
   "correct": 3,
-  "explanation": "You must give way to traffic on the major road."
+  "explanation": "You must give way to traffic on the major road.",
+  "image": "/theory-signs/602.webp"
  },
  {
   "id": 553,
@@ -7186,7 +7240,8 @@
    "Motorway rules no longer apply; check the speed limit"
   ],
   "correct": 3,
-  "explanation": "After this point, normal road rules apply."
+  "explanation": "After this point, normal road rules apply.",
+  "image": "/theory-signs/2931.webp"
  },
  {
   "id": 554,
@@ -7204,20 +7259,21 @@
  {
   "id": 555,
   "topic": "Road and traffic signs",
-  "question": "What does a sign showing a car driving into water warn of?",
+  "question": "A red triangle contains the word 'Ford'. What does it warn of?",
   "options": [
-   "A car wash",
+   "A car dealership ahead",
    "A swimming pool",
-   "A ford or flooding risk",
-   "A quayside"
+   "Water flowing across the road ahead",
+   "A quayside or river bank"
   ],
   "correct": 2,
-  "explanation": "Check depth, drive slowly, and test brakes after."
+  "explanation": "Check the depth, drive through slowly in a low gear, then test your brakes.",
+  "image": "/theory-signs/554.webp"
  },
  {
   "id": 556,
   "topic": "Road and traffic signs",
-  "question": "What does a white rectangular sign with a red border and a picture of a camera mean?",
+  "question": "What does a white rectangular sign with a black camera symbol mean?",
   "options": [
    "Tourist photo spot",
    "CCTV car park",
@@ -7225,7 +7281,8 @@
    "Do not take photos"
   ],
   "correct": 2,
-  "explanation": "Keep to the speed limit."
+  "explanation": "Keep to the speed limit.",
+  "image": "/theory-signs/879.webp"
  },
  {
   "id": 557,
@@ -7316,7 +7373,8 @@
    "No overtaking"
   ],
   "correct": 1,
-  "explanation": "Clearways allow no stopping, even to pick up passengers."
+  "explanation": "Clearways allow no stopping, even to pick up passengers.",
+  "image": "/theory-signs/642.webp"
  },
  {
   "id": 564,
@@ -7342,7 +7400,8 @@
    "Road narrows"
   ],
   "correct": 2,
-  "explanation": "Some level crossings and humps can ground low vehicles."
+  "explanation": "Some level crossings and humps can ground low vehicles.",
+  "image": "/theory-signs/782.webp"
  },
  {
   "id": 566,

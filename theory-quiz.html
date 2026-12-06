@@ -81,6 +81,8 @@ td,th{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}
 .progress{height:6px;background:#eef2f5;border-radius:99px;margin-bottom:16px}
 .progress i{display:block;height:100%;width:100%;background:var(--red);border-radius:99px;transform-origin:left;transition:transform .2s}
 .qtext{font-size:19px;font-weight:700;margin:8px 0 16px}
+.sign{display:block;max-width:180px;max-height:150px;width:auto;height:auto;margin:4px 0 14px}
+.ritem .sign{max-width:90px;max-height:75px;margin:6px 0}
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;color:var(--slate);min-height:48px;width:100%}
 .opt:hover{border-color:var(--slate)}
@@ -175,7 +177,7 @@ footer{font-size:13px;color:var(--ink-mid);margin-top:8px}
       <p>Learn to drive with Robert at D4Driving in Peterborough, in manual or automatic.</p>
       <a class="btn" href="/#booking">See lessons and availability →</a>
     </div>
-    <footer><p style="margin-top:14px">These are D4Driving's own practice questions, written to the topics of the DVSA theory test. They are not the official DVSA revision questions, and they will not appear word for word in your test.</p></footer>
+    <footer><p style="margin-top:14px">These are D4Driving's own practice questions, written to the topics of the DVSA theory test. They are not the official DVSA revision questions, and they will not appear word for word in your test. Road sign images are Crown copyright, from the <a href="https://www.gov.uk/guidance/traffic-sign-images" rel="noopener" target="_blank">Department for Transport</a>, reused under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener" target="_blank">Open Government Licence v3.0</a>.</p></footer>
   </main>
 
   <!-- TEST -->
@@ -186,6 +188,7 @@ footer{font-size:13px;color:var(--ink-mid);margin-top:8px}
     </div>
     <div class="progress"><i id="progress-fill"></i></div>
     <p class="note" id="qcount" aria-live="polite"></p>
+    <img class="sign" id="qimg" alt="" hidden>
     <h2 class="qtext" id="qtext" tabindex="-1"></h2>
     <div class="opts" id="opts" role="group" aria-labelledby="qtext"></div>
     <div id="feedback" class="feedback" hidden aria-live="polite"></div>
@@ -279,6 +282,8 @@ footer{font-size:13px;color:var(--ink-mid);margin-top:8px}
     $('qcount').textContent = `Question ${S.i + 1} of ${n}` + (mock ? ` · ${Object.keys(S.ans).length} answered · ${S.flags.size} flagged` : '');
     $('progress-fill').style.transform = 'scaleX(' + ((S.i + 1) / n) + ')';
     $('qtext').textContent = q.question;
+    const im = $('qimg'); im.hidden = true; im.onload = null; im.removeAttribute('src');
+    if (q.image) { im.alt = 'Road sign for this question'; im.onload = () => { im.hidden = false; }; im.src = q.image; }
     const box = $('opts'); box.innerHTML = '';
     const locked = !mock && S.locked[S.i];
     q.options.forEach((o, k) => {
@@ -363,11 +368,12 @@ footer{font-size:13px;color:var(--ink-mid);margin-top:8px}
       d.className = 'ritem ' + (ok ? 'ok' : 'no'); d.dataset.ok = ok;
       const yours = S.ans[k] === undefined ? 'Not answered' : 'ABCD'[S.ans[k]] + '. ' + q.options[S.ans[k]];
       d.innerHTML = `<b></b><p></p><p></p><p class="note"></p>`;
+      if (q.image) { const im = new Image(); im.className = 'sign'; im.src = q.image; im.alt = 'Road sign'; im.loading = 'lazy'; d.insertBefore(im, d.children[1]); }
       d.children[0].textContent = `${k + 1}. ${q.question}`;
-      d.children[1].textContent = (ok ? '✓ ' : '✗ Your answer: ') + (ok ? '' : yours);
-      d.children[2].textContent = 'Correct answer: ' + 'ABCD'[q.correct] + '. ' + q.options[q.correct];
-      d.children[3].textContent = q.explanation;
-      if (ok) d.children[1].textContent = '✓ Correct';
+      const c = d.querySelectorAll('p'); c[0].textContent = (ok ? '✓ ' : '✗ Your answer: ') + (ok ? '' : yours);
+      c[1].textContent = 'Correct answer: ' + 'ABCD'[q.correct] + '. ' + q.options[q.correct];
+      c[2].textContent = q.explanation;
+      if (ok) c[0].textContent = '✓ Correct';
       rv.appendChild(d);
     });
     $('r-wrong-only').setAttribute('aria-pressed', 'false');

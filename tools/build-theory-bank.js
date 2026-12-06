@@ -47,9 +47,19 @@ for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.txt')).sort()) {
   });
 }
 
+// Attach sign images (tools/theory-bank/sign-images.json: question start -> /theory-signs/<name>.webp)
+const signs = JSON.parse(fs.readFileSync(path.join(dir, 'sign-images.json'), 'utf8'));
+for (const [start, name] of Object.entries(signs)) {
+  if (start.startsWith('_')) continue;
+  const hits = out.filter(q => q.question.startsWith(start));
+  if (hits.length !== 1) errors.push(`sign-images.json: "${start}" matches ${hits.length} questions`);
+  else if (!fs.existsSync(path.join(__dirname, '..', 'theory-signs', name + '.webp'))) errors.push(`missing theory-signs/${name}.webp`);
+  else hits[0].image = '/theory-signs/' + name + '.webp';
+}
+
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 fs.writeFileSync(path.join(__dirname, '..', 'questions.json'), JSON.stringify(out, null, 1) + '\n');
 const counts = {};
 out.forEach(q => (counts[q.topic] = (counts[q.topic] || 0) + 1));
-console.log(out.length + ' questions');
+console.log(out.length + ' questions, ' + out.filter(q => q.image).length + ' with sign images');
 TOPICS.forEach(t => console.log(String(counts[t] || 0).padStart(4), t));
