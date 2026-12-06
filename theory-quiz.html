@@ -79,7 +79,7 @@ td,th{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}
 .timer{font-weight:800;font-variant-numeric:tabular-nums;background:var(--slate);color:#fff;border-radius:10px;padding:6px 12px}
 .timer.low{background:var(--red)}
 .progress{height:6px;background:#eef2f5;border-radius:99px;margin-bottom:16px}
-.progress i{display:block;height:100%;background:var(--red);border-radius:99px;transition:width .2s}
+.progress i{display:block;height:100%;width:100%;background:var(--red);border-radius:99px;transform-origin:left;transition:transform .2s}
 .qtext{font-size:19px;font-weight:700;margin:8px 0 16px}
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;color:var(--slate);min-height:48px;width:100%}
@@ -102,8 +102,8 @@ td,th{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}
 .score{font-size:54px;font-weight:800}
 .pass{color:var(--ok)}.fail{color:var(--bad)}
 .review{margin-top:16px}
-.ritem{border-left:4px solid var(--line);padding:10px 12px;margin-bottom:10px;background:#f9fafb;border-radius:0 10px 10px 0}
-.ritem.ok{border-color:var(--ok)}.ritem.no{border-color:var(--bad)}
+.ritem{border:1px solid var(--line);padding:10px 12px;margin-bottom:10px;background:#f9fafb;border-radius:10px}
+.ritem.ok{background:var(--ok-bg)}.ritem.no{background:var(--bad-bg)}
 .ritem p{font-size:14px;margin-top:4px}
 .note{font-size:13px;color:var(--ink-mid)}
 .cta{background:var(--slate);color:#fff;border-radius:16px;padding:22px}
@@ -276,7 +276,7 @@ footer{font-size:13px;color:var(--ink-mid);margin-top:8px}
     const q = S.qs[S.i], n = S.qs.length, mock = S.mode === 'mock';
     $('topic-tag').textContent = mock ? 'Mock test' : q.topic;
     $('qcount').textContent = `Question ${S.i + 1} of ${n}` + (mock ? ` · ${Object.keys(S.ans).length} answered · ${S.flags.size} flagged` : '');
-    $('progress-fill').style.width = ((S.i + 1) / n * 100) + '%';
+    $('progress-fill').style.transform = 'scaleX(' + ((S.i + 1) / n) + ')';
     $('qtext').textContent = q.question;
     const box = $('opts'); box.innerHTML = '';
     const locked = !mock && S.locked[S.i];
