@@ -720,7 +720,7 @@
   ],
   "correct": 0,
   "explanation": "Double yellow lines mean no parking at any time. They do not prohibit brief stopping to pick up or set down passengers.",
-  "image": "/theory-signs/marking-double-yellow.svg"
+  "image": "/theory-signs/marking-double-yellow.webp"
  },
  {
   "id": 54,
@@ -7312,7 +7312,8 @@
    "No parking"
   ],
   "correct": 2,
-  "explanation": "Hazard warning lines show there is a hazard ahead."
+  "explanation": "Hazard warning lines show there is a hazard ahead.",
+  "image": "/theory-signs/marking-hazard-line.webp"
  },
  {
   "id": 559,
@@ -7325,7 +7326,8 @@
    "Pedestrian crossing area; no parking or overtaking the lead vehicle"
   ],
   "correct": 3,
-  "explanation": "You must not park on zigzags or overtake the moving vehicle nearest the crossing."
+  "explanation": "You must not park on zigzags or overtake the moving vehicle nearest the crossing.",
+  "image": "/theory-signs/marking-zebra-zigzags.webp"
  },
  {
   "id": 560,
@@ -7431,7 +7433,8 @@
    "Bus lane"
   ],
   "correct": 2,
-  "explanation": "Arrows tell you to return to your side of the road."
+  "explanation": "Arrows tell you to return to your side of the road.",
+  "image": "/theory-signs/marking-deflection-arrow.webp"
  },
  {
   "id": 568,
