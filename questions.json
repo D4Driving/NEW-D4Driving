@@ -653,7 +653,8 @@
    "No right turns permitted"
   ],
   "correct": 0,
-  "explanation": "You must not enter a yellow box junction unless your exit road is clear. The exception is turning right when you are held up only by oncoming traffic."
+  "explanation": "You must not enter a yellow box junction unless your exit road is clear. The exception is turning right when you are held up only by oncoming traffic.",
+  "image": "/theory-signs/marking-box-junction.jpg"
  },
  {
   "id": 49,
@@ -718,7 +719,8 @@
    "No stopping at any time — clearway"
   ],
   "correct": 0,
-  "explanation": "Double yellow lines mean no parking at any time. They do not prohibit brief stopping to pick up or set down passengers."
+  "explanation": "Double yellow lines mean no parking at any time. They do not prohibit brief stopping to pick up or set down passengers.",
+  "image": "/theory-signs/marking-double-yellow.svg"
  },
  {
   "id": 54,
@@ -796,7 +798,8 @@
    "Hard shoulder begins"
   ],
   "correct": 2,
-  "explanation": "A solid white edge line marks the boundary of the carriageway. It helps drivers keep their position, especially in poor visibility."
+  "explanation": "A solid white edge line marks the boundary of the carriageway. It helps drivers keep their position, especially in poor visibility.",
+  "image": "/theory-signs/marking-edge-line.jpg"
  },
  {
   "id": 60,
@@ -1030,7 +1033,8 @@
    "You are approaching a speed bump"
   ],
   "correct": 0,
-  "explanation": "A give way triangle on the road surface warns you that you are approaching a junction where you must give way to traffic on the major road ahead."
+  "explanation": "A give way triangle on the road surface warns you that you are approaching a junction where you must give way to traffic on the major road ahead.",
+  "image": "/theory-signs/marking-give-way-triangle.jpg"
  },
  {
   "id": 78,

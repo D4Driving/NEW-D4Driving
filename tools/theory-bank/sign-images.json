@@ -1,5 +1,5 @@
 {
-  "_note": "Question text (start of it) -> image in /theory-signs/. Images: DfT traffic sign images, Crown copyright, reused under the Open Government Licence v3.0. Source: https://www.gov.uk/guidance/traffic-sign-images. Regenerate with tools/make-sign-images.py.",
+  "_note": "Question text (start of it) -> image in /theory-signs/. Images: DfT traffic sign images, Crown copyright, reused under the Open Government Licence v3.0. Source: https://www.gov.uk/guidance/traffic-sign-images. Regenerate with tools/make-sign-images.py. Road markings (marking-*): Know Your Traffic Signs and the Highway Code on GOV.UK, Crown copyright, OGL v3.0, copied as published.",
   "A red triangular sign with an exclamation mark": "562",
   "What does an inverted red triangle": "602",
   "A red octagonal sign with the word STOP": "601.1",
@@ -58,5 +58,9 @@
   "What does a white rectangular sign with a black camera symbol": "879",
   "What does a sign showing a red triangle with a curved arrow and a lorry": "782",
   "What does a sign with a white car and a red car side by side": "632",
-  "A sign shows 'Clearway' and a red cross on blue": "642"
+  "A sign shows 'Clearway' and a red cross on blue": "642",
+  "What does a yellow box junction mean": "marking-box-junction.jpg",
+  "What do double yellow lines at the edge": "marking-double-yellow.svg",
+  "What does a solid white line along the edge": "marking-edge-line.jpg",
+  "You see a 'Give Way' triangle painted": "marking-give-way-triangle.jpg"
 }

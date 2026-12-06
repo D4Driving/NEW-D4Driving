@@ -53,8 +53,8 @@ for (const [start, name] of Object.entries(signs)) {
   if (start.startsWith('_')) continue;
   const hits = out.filter(q => q.question.startsWith(start));
   if (hits.length !== 1) errors.push(`sign-images.json: "${start}" matches ${hits.length} questions`);
-  else if (!fs.existsSync(path.join(__dirname, '..', 'theory-signs', name + '.webp'))) errors.push(`missing theory-signs/${name}.webp`);
-  else hits[0].image = '/theory-signs/' + name + '.webp';
+  else if (!fs.existsSync(path.join(__dirname, '..', 'theory-signs', /[.](svg|jpg|webp)$/.test(name) ? name : name + '.webp'))) errors.push(`missing theory-signs/${name}`);
+  else hits[0].image = '/theory-signs/' + (/[.](svg|jpg|webp)$/.test(name) ? name : name + '.webp');
 }
 
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
