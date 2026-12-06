@@ -1351,6 +1351,17 @@ Each route map has a **▶ Play route** button. The line draws itself turn by tu
 - SEO: meta and OG descriptions mention playback. Added `og:url` and Twitter card tags. No new page and no sitemap change.
 - **Not yet built:** a teaser animation (first few turns) for paid routes. Robert approved it for when the packs launch. It needs a server-side teaser track designed together with the `routes_public` hardening below.
 
+## 49. Mock Theory Test on `theory-quiz.html` — ✅ 6 December 2026
+
+The 20-question quiz became a full mock theory test, at Robert's request: free, no sign-up, progress saved on the student's device.
+
+- **Modes:** a mock test in the official format (50 questions, 57-minute timer, pass mark 43, flag, jump to any question, change answers, review at the end); practice by topic with the answer and explanation after each question; "Weak spots", which brings back every question answered wrong until it is answered right. Hazard perception is a "coming soon" card linking to DVSA's three free clips. Robert will decide on clips later.
+- **Question bank:** 701 of D4Driving's own questions across the 14 DVSA topics, written from the Highway Code and GOV.UK guidance. They are **not** the official DVSA revision questions: those are sold under a commercial licence, and the page says so in its footer. The 150 old questions were kept, remapped to the 14 topics, and 12 wrong or out-of-date answers were fixed (2022 Highway Code zebra and junction priority, hill parking, phone law, tyre checks).
+- **Edit the source, not the JSON:** `tools/theory-bank/*.txt` (one question per line: `question | correct | wrong | wrong | wrong | explanation`), then `node tools/build-theory-bank.js`, which checks the format, duplicates and topics and writes `questions.json`.
+- **Mock test spread:** each mock draws from every topic in proportion to the bank, so it roughly matches the real test's mix. The real test's three video case-study questions are not included, and the page says so.
+- **Progress:** `localStorage` key `d4-theory-v1` stores right and wrong counts per question id and the last 50 mock scores. **Question ids are positions in the build**, so adding questions in the middle of a file shifts later ids and scrambles saved progress. Add new questions in a new file (`06-…txt`) or at the end of the last one.
+- Homepage promo updated (700+ questions, 57-minute mock). Service worker cache v48. SEO: new title, meta, OG and Twitter tags, WebApplication schema with `dateModified`, one h1.
+
 ## Pending Tasks
 
 | Item | Owner | Notes |
@@ -1366,6 +1377,7 @@ Each route map has a **▶ Play route** button. The line draws itself turn by tu
 | **Test route packs — payment** | Robert + Claude | The entitlement model and the admin page are built (§34), but nothing is on sale, so every published route is free. Needs a Stripe Payment Link per centre and a webhook writing an `entitlements` row keyed by the buyer's email. Robert creates the links and holds the signing secret. Commercial model in the private ops repo |
 | **Route playback teaser for paid routes** | Claude | Approved by Robert (28 Nov 2026) for when packs launch: the first few turns of a locked route animate (§48). Needs a server-side teaser track (RPC or view, first N waypoints only); design it with the `routes_public` hardening, never by adding `track` to that view |
 | **Harden `routes_public` before the first pack sells** | Claude | Supabase's advisor flags the teaser view as a critical `SECURITY DEFINER` finding (§34). Harmless today — every published route is free — but one careless column added to that view would un-gate all paid content at once. Fix: grant `anon` only the teaser columns on `routes` and filter the definer view to `is_free = true`, then re-verify the anon / signed-in / entitled / admin access matrix by request |
+| **Hazard perception clips** | Robert | The mock test has a "coming soon" card (§49). Options: film his own dashcam clips with scoring windows (recommended), or license DVSA's. The player can be built once the clips exist |
 | **Test route content** | Robert | Six routes are still unpublished. Grantham's only route needs waypoint names and a description before that centre can go live at all; Kettering's Pytchley route needs waypoint names and a walkthrough video |
 
 ---
