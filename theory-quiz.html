@@ -188,7 +188,7 @@ footer{font-size:13px;color:var(--ink-mid);margin-top:8px}
     </div>
     <div class="progress"><i id="progress-fill"></i></div>
     <p class="note" id="qcount" aria-live="polite"></p>
-    <img class="sign" id="qimg" alt="" hidden>
+    <div id="qimg-box"></div>
     <h2 class="qtext" id="qtext" tabindex="-1"></h2>
     <div class="opts" id="opts" role="group" aria-labelledby="qtext"></div>
     <div id="feedback" class="feedback" hidden aria-live="polite"></div>
@@ -282,8 +282,8 @@ footer{font-size:13px;color:var(--ink-mid);margin-top:8px}
     $('qcount').textContent = `Question ${S.i + 1} of ${n}` + (mock ? ` · ${Object.keys(S.ans).length} answered · ${S.flags.size} flagged` : '');
     $('progress-fill').style.transform = 'scaleX(' + ((S.i + 1) / n) + ')';
     $('qtext').textContent = q.question;
-    const im = $('qimg'); im.hidden = true; im.onload = null; im.removeAttribute('src');
-    if (q.image) { im.alt = 'Road sign for this question'; im.onload = () => { im.hidden = false; }; im.src = q.image; }
+    const box0 = $('qimg-box'); box0.innerHTML = '';
+    if (q.image) { const im = new Image(); im.className = 'sign'; im.alt = 'Road sign for this question'; im.hidden = true; im.onload = () => { im.hidden = false; }; im.src = q.image; box0.appendChild(im); }
     const box = $('opts'); box.innerHTML = '';
     const locked = !mock && S.locked[S.i];
     q.options.forEach((o, k) => {
