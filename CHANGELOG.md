@@ -2,6 +2,12 @@
 
 This file is auto-maintained by a daily routine as a backstop to the main plan doc (`D4Driving_Franchise_Integration_Plan.md`). It exists so no day's real work goes undocumented if it's ever missed during a working session — not a replacement for the plan doc.
 
+## 2026-12-10
+- Added a Christmas driving-lesson deal page and a matching homepage banner, replacing the Black Friday one. Four block offers for new learners or as a gift — 5 hours £190, 10 hours £349, 15 hours £499, 20 hours £649, paid through Stripe — with 20 places in total, running until midnight on Boxing Day. The new page has its own product and FAQ schema, meta tags and a canonical link, and is in the sitemap. The site's offline cache was bumped (service worker v52) so returning visitors see the new banner.
+- _Commits: d01c329_
+- _Plan doc status: ⚠ NOT yet in D4Driving_Franchise_Integration_Plan.md — needs folding in (the plan doc's last numbered section is §49; this launch has none yet)._
+- _CLAUDE.md status: accurate — nothing in CLAUDE.md is contradicted, and nothing lands on the "In flight" table today. One thing worth noting next session: the old `black-friday.html` page is still on disk and still in use as a template/precedent but is no longer linked from the homepage banner (which now points to `christmas.html`); it isn't flagged as a forwarding page or removed, so it's just an orphaned promo page for now, not a CLAUDE.md inaccuracy._
+
 ## 2026-12-06
 - Turned the 20-question theory quiz into a full mock theory test, free with no sign-up: an official-format mock (50 questions, 57-minute timer, pass mark 43, flag and jump between questions, full review at the end), practice by topic with the answer explained after each question, and a "weak spots" mode that brings back every question answered wrong until it's answered right. The question bank grew to 701 of D4Driving's own questions across all 14 official topics, and 12 wrong or outdated answers in the old questions were fixed along the way.
 - Added a hazard perception card: pupils are asked to WhatsApp Robert their name and email, and he sends them a Driving Test Success Anytime link with 3 months' free access, while a dedicated hazard perception player isn't built yet.
