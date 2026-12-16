@@ -69,12 +69,13 @@ Detail belongs in the private ops repo, not here.
   for weeks until someone presses **Scrape Again** at
   developers.facebook.com/tools/debug. Robert did this for the homepage on 3 Oct
   2026, when it was still showing the Yaris.
-- **Robert is the only instructor (since 9 Nov 2026).** Rakesh, the franchisee,
-  left. Don't mention him, his VW Golf or "our instructors" anywhere public.
-  `rakesh.d4driving.html` is a forwarding page to the homepage. The Terms and
-  Privacy "Franchisee Instructor" clauses stay on purpose (Robert's call): they
-  cover former pupils' data and any future franchisee. Robert's Cal.com IS
-  authoritative for his availability.
+- **Instructors (16 Dec 2026): Robert, plus Stuart Janiak (PDI, trainee).** Robert
+  sponsors Stuart. Page `stuart-janiak.html` plus a homepage section under Robert's.
+  Stuart's bio is Robert's text VERBATIM (keep "Bahrani", "license", "OCT 2026");
+  add no facts about Stuart Robert hasn't given. No prices on his page; bookings go
+  through Robert's 07872 347686. Rakesh (former franchisee) left 9 Nov 2026: never
+  mention him; `rakesh.d4driving.html` forwards to the homepage. Terms/Privacy
+  franchisee clauses stay. Robert's Cal.com is authoritative for his availability.
 - **The headline stats live in several places; update them all together.**
   - **YouTube subscribers:** currently **37,000+** (25 Oct 2026; was 36,000+). It
     appears twice in each remaining article (the author bio and the YouTube box),
