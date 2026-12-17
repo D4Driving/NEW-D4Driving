@@ -2,6 +2,12 @@
 
 This file is auto-maintained by a daily routine as a backstop to the main plan doc (`D4Driving_Franchise_Integration_Plan.md`). It exists so no day's real work goes undocumented if it's ever missed during a working session — not a replacement for the plan doc.
 
+## 2026-12-16
+- Added a second instructor to the site: Stuart Janiak, a trainee (PDI) that Robert sponsors. New page `stuart-janiak.html`, plus a new homepage section underneath Robert's, both laid out like Robert's existing instructor page. Stuart's bio is Robert's own text, used word for word; his page has no prices, and booking enquiries go through Robert's phone number rather than a separate contact route. The new page was added to the sitemap and the site's offline cache was bumped (service worker v53) so returning visitors see the update.
+- _Commits: bfda248_
+- _Plan doc status: ⚠ NOT yet in D4Driving_Franchise_Integration_Plan.md — the plan doc's last entry is §49 (mock theory test); this instructor-roster change needs its own numbered section._
+- _CLAUDE.md status: accurate — the same commit updated CLAUDE.md's "Instructors" gotcha itself, replacing the old "Robert is the only instructor" line with the new Stuart Janiak entry. Nothing today lands on or contradicts the "In flight" table._
+
 ## 2026-12-10
 - Added a Christmas driving-lesson deal page and a matching homepage banner, replacing the Black Friday one. Four block offers for new learners or as a gift — 5 hours £190, 10 hours £349, 15 hours £499, 20 hours £649, paid through Stripe — with 20 places in total, running until midnight on Boxing Day. The new page has its own product and FAQ schema, meta tags and a canonical link, and is in the sitemap. The site's offline cache was bumped (service worker v52) so returning visitors see the new banner.
 - _Commits: d01c329_
