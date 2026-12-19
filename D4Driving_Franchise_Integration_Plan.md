@@ -1364,6 +1364,17 @@ The 20-question quiz became a full mock theory test, at Robert's request: free, 
 - **Road marking images (6 Dec 2026):** all 7 marking questions show a picture (box junction, double yellow lines, edge line, give way triangle, zebra zigzags, hazard warning line, deflection arrow). They come from GOV.UK's Highway Code (JPG) and Know Your Traffic Signs (SVG), Crown copyright under the OGL. The KYTS drawings are tall, thin road strips, so they were rendered, cropped to the road and, apart from the arrow, turned to landscape, then saved as `theory-signs/marking-*.webp`. A `.sign[src*=\"marking-\"]` CSS rule shows them larger than the signs. The full download (408 images plus an index) is in `D:\CLAUDE PROJECTS\ROAD MARKINGS` on Robert's PC. Cache v51.
 - Homepage promo updated (700+ questions, 57-minute mock). Service worker cache v48. SEO: new title, meta, OG and Twitter tags, WebApplication schema with `dateModified`, one h1.
 
+## 50. Gift Cards Tab in `admin.html` — ✅ 19 December 2026
+
+Replaces the offline maker and spreadsheet (`certificate.html` stays in the ops repo as a backup).
+
+- **Tables:** `gift_cards` (the list) and `admin_templates` (the certificate design). Both admin-only through RLS `is_admin()`, with no anon grants. The design is in the database because this repo is public and a copy would let anyone print a convincing fake.
+- **Functions:** `gift_card_use` and `gift_card_transfer`, both SECURITY INVOKER, so each step is all-or-nothing and RLS still applies.
+- **PDF:** made in the browser with html2canvas and jsPDF, pinned with integrity hashes and loaded only when a PDF is made. Nothing is emailed automatically.
+- **Source:** ops repo `supabase/gift-cards/`. Privacy policy is now version 1.2.
+
+---
+
 ## Pending Tasks
 
 | Item | Owner | Notes |

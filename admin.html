@@ -226,6 +226,18 @@ tr.revoked td:last-child { text-decoration: none; opacity: 1; }
   .wl-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
   .wl-actions > * { flex: 1 1 120px; }
 }
+/* ─── GIFT CARDS ─── */
+.gc-make { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 24px; align-items: start; }
+.gc-make > * { min-width: 0; }
+@media (max-width: 880px) { .gc-make { grid-template-columns: minmax(0, 1fr); } }
+.gc-preview { overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.gc-preview iframe { border: 0; width: 1123px; height: 794px; transform-origin: top left; display: block; }
+.gc-code { font-family: Consolas, 'Courier New', monospace; font-weight: 700; letter-spacing: 1px; }
+.gc-ready { margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: var(--sage-lo); font-size: 14px; line-height: 1.5; }
+.gc-ready[hidden], .gc-form[hidden] { display: none; }
+.gc-form { margin-top: 12px; padding: 14px; border-radius: 12px; background: var(--slate-lo); }
+.wl-person.gc-old { background: var(--bg2); }
+.gc-note { white-space: pre-line; }
 </style>
 </head>
 <body>
@@ -261,6 +273,7 @@ tr.revoked td:last-child { text-decoration: none; opacity: 1; }
     <button class="tab" data-panel="members">Members</button>
     <button class="tab" data-panel="centres">Test centres</button>
     <button class="tab" data-panel="waitlist">Waiting list<span class="count" id="wl-count"></span></button>
+    <button class="tab" data-panel="gifts">Gift cards</button>
   </div>
 
   <!-- ─── ROUTES ─── -->
@@ -406,6 +419,69 @@ tr.revoked td:last-child { text-decoration: none; opacity: 1; }
       </p>
     </div>
   </div>
+  <!-- ─── GIFT CARDS ───
+       The certificate design is NOT in this file: the site is public, and a public
+       copy would let anyone print a convincing fake. It loads from the admin-only
+       admin_templates table after sign-in. Keep it that way. -->
+  <div class="page panel" id="panel-gifts" style="display:none;">
+    <div class="msg" id="gc-msg" role="status"></div>
+    <div class="card">
+      <h2>Make a gift card</h2>
+      <p class="hint">
+        Copy the details from the Stripe payment. Saving adds the card to your list and makes the PDF.
+        Nothing is sent to the customer until you send it.
+      </p>
+      <div class="gc-make">
+        <form id="gc-form">
+          <label class="f"><span>Gift card bought</span>
+            <select class="inp" id="gc-kind">
+              <option value="1h">1-hour lesson</option>
+              <option value="2h">2-hour lesson</option>
+              <option value="5h">5-hour block</option>
+              <option value="10h">10-hour block</option>
+              <option value="15h">15-hour block</option>
+              <option value="20h">20-hour block</option>
+              <option value="any">Any amount</option>
+            </select></label>
+          <label class="f" id="gc-amount-f" style="display:none;"><span>Amount paid (£)</span>
+            <input class="inp" id="gc-amount" type="number" inputmode="decimal" min="1" max="1000" step="0.01" value="100"></label>
+          <label class="f"><span>Recipient's name</span>
+            <input class="inp" id="gc-to" maxlength="120" required></label>
+          <label class="f"><span>Email to send it to (optional)</span>
+            <input class="inp" id="gc-email" type="email" maxlength="254"></label>
+          <label class="f"><span>From (buyer, optional)</span>
+            <input class="inp" id="gc-from" maxlength="120"></label>
+          <label class="f"><span>Personal message (optional)</span>
+            <textarea class="inp" id="gc-text" maxlength="255"></textarea></label>
+          <div class="row2">
+            <label class="f"><span>Date bought</span><input class="inp" id="gc-bought" type="date" required></label>
+            <label class="f"><span>Valid until</span><input class="inp" id="gc-expires" type="date" required></label>
+          </div>
+          <label class="f"><span>Gift card code</span>
+            <input class="inp gc-code" id="gc-code" maxlength="12" autocomplete="off" required></label>
+          <button class="btn btn-red" id="gc-save" style="width:100%;">Save card &amp; create PDF</button>
+        </form>
+        <div>
+          <div class="gc-preview" id="gc-preview"><iframe id="gc-frame" title="Gift card preview" tabindex="-1" scrolling="no"></iframe></div>
+          <div class="gc-ready" id="gc-ready" hidden>
+            <div id="gc-ready-text"></div>
+            <div class="btn-row">
+              <button class="btn btn-red btn-sm" id="gc-share" type="button">Share PDF</button>
+              <button class="btn btn-slate btn-sm" id="gc-download" type="button">Download PDF</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Your gift card list</h2>
+      <label class="f" style="margin-top:12px;"><span>Find a code or name</span>
+        <input class="inp" id="gc-search" type="search" autocomplete="off" placeholder="e.g. D4-ABCD or Sophie"></label>
+      <p class="wl-meta" id="gc-meta"></p>
+      <div id="gc-list"></div>
+    </div>
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -486,6 +562,7 @@ async function gate(session) {
   if (!session) {
     $('signin').style.display = 'flex';
     $('app').style.display = 'none';
+    gcClear();
     return;
   }
   // Being signed in is not the same as being an admin. RLS enforces this
@@ -511,6 +588,7 @@ document.querySelectorAll('.tab').forEach(t => {
     t.classList.add('active');
     document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
     $('panel-' + t.dataset.panel).style.display = '';
+    if (t.dataset.panel === 'gifts') gcFit();
   });
 });
 
@@ -531,6 +609,7 @@ async function loadAll() {
   renderCentres();
   loadEntitlements();
   loadWaitlist();
+  loadGiftCards();
   // Deliberately does NOT re-render the open editor. Rebuilding it from the
   // database throws away whatever is currently typed in, so only an explicit
   // action (picking a route, uploading one) may do that.
@@ -1048,6 +1127,296 @@ function renderWaitlist() {
 }
 
 ['wl-slot', 'wl-f-gear', 'wl-f-time'].forEach(id => $(id).addEventListener('input', renderWaitlist));
+
+// ─── GIFT CARDS ────────────────────────────────────────────────────────────
+// List: gift_cards. Use and transfer go through database functions, so each is
+// one all-or-nothing step. Access is enforced by RLS, not by this page.
+const GC_KINDS = { '1h': ['1-hour lesson', 1], '2h': ['2-hour lesson', 2], '5h': ['5-hour block', 5],
+  '10h': ['10-hour block', 10], '15h': ['15-hour block', 15], '20h': ['20-hour block', 20] };
+const GC_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';   // no 0/O or 1/I/L: easy to read out
+const GC_CODE = /^D4-[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{4}$/;
+let giftCards = [], gcPdf = null, gcFrameReady = null, gcBusy = false;
+
+function gcNewCode() {
+  const r = crypto.getRandomValues(new Uint32Array(8));
+  const c = Array.from(r, n => GC_ALPHABET[n % GC_ALPHABET.length]).join('');
+  return 'D4-' + c.slice(0, 4) + '-' + c.slice(4);
+}
+const gcIso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+function gcPlusYear(iso) {
+  const d = new Date(iso + 'T12:00:00');
+  d.setFullYear(d.getFullYear() + 1);
+  return gcIso(d);
+}
+const gcDate = iso => iso ? new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+function gcAmount(n, unit) {
+  n = Number(n);
+  return unit === 'pounds'
+    ? '£' + n.toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })
+    : n + (n === 1 ? ' hour' : ' hours');
+}
+
+function gcReadForm() {
+  const k = $('gc-kind').value, any = k === 'any';
+  return {
+    code: $('gc-code').value.trim().toUpperCase(),
+    card: any ? 'Any amount' : GC_KINDS[k][0],
+    value: any ? Number($('gc-amount').value) || 0 : GC_KINDS[k][1],
+    unit: any ? 'pounds' : 'hours',
+    recipient: $('gc-to').value.trim(),
+    recipient_email: $('gc-email').value.trim() || null,
+    buyer: $('gc-from').value.trim() || null,
+    message: $('gc-text').value.trim() || null,
+    bought: $('gc-bought').value,
+    expires: $('gc-expires').value,
+  };
+}
+function gcResetForm() {
+  $('gc-form').reset();
+  $('gc-bought').value = gcIso(new Date());
+  $('gc-expires').value = gcPlusYear($('gc-bought').value);
+  $('gc-code').value = gcNewCode();
+  gcPreview();
+}
+
+// Fill the certificate. Everything typed goes in as text, never as HTML.
+function gcFill(c) {
+  const d = $('gc-frame').contentDocument;
+  if (!d || !d.getElementById('cert')) return;
+  const el = id => d.getElementById(id);
+  el('c-to').textContent = c.recipient || 'Name';
+  const b = d.createElement('b'), v = el('c-value');
+  const single = c.card === '1-hour lesson' || c.card === '2-hour lesson';
+  b.textContent = single ? Number(c.value) + '-hour' : gcAmount(c.value, c.unit);
+  v.replaceChildren(...(single ? ['One ', b, ' driving lesson']
+    : [b, c.unit === 'pounds' ? ' towards driving lessons' : ' of driving lessons']));
+  el('c-msg').textContent = c.message ? '“' + c.message + '”' : '';
+  el('c-msg').style.display = c.message ? '' : 'none';
+  el('c-from').textContent = c.buyer ? '— ' + c.buyer : '';
+  el('c-code').textContent = c.code;
+  el('c-expires').textContent = gcDate(c.expires);
+}
+function gcPreview() {
+  $('gc-amount-f').style.display = $('gc-kind').value === 'any' ? '' : 'none';
+  if (!gcBusy) gcFill(gcReadForm());
+}
+function gcFit() {
+  const w = $('gc-preview').clientWidth;
+  if (!w) return;
+  const s = Math.min(1, w / 1123);
+  $('gc-frame').style.transform = 'scale(' + s + ')';
+  $('gc-preview').style.height = 794 * s + 'px';
+}
+window.addEventListener('resize', gcFit);
+
+function gcClear() {
+  giftCards = []; gcPdf = null; gcFrameReady = null;
+  $('gc-list').innerHTML = ''; $('gc-meta').textContent = ''; $('gc-search').value = '';
+  $('gc-ready').hidden = true; $('gc-form').reset();
+  $('gc-frame').removeAttribute('srcdoc');
+}
+
+async function loadGiftCards() {
+  if (!gcFrameReady) {
+    const { data, error } = await db.from('admin_templates').select('html').eq('key', 'gift_card').maybeSingle();
+    if (error || !data) msg('gc-msg', error ? error.message : 'The gift card design could not be loaded.', 'err');
+    else {
+      gcFrameReady = new Promise(done => $('gc-frame').addEventListener('load', done, { once: true }));
+      $('gc-frame').srcdoc = data.html;
+      await gcFrameReady;
+      gcResetForm();
+      gcFit();
+    }
+  }
+  await gcRefresh();
+}
+async function gcRefresh() {
+  const { data, error } = await db.from('gift_cards').select('*').order('created_at', { ascending: false });
+  if (error) { msg('gc-msg', error.message, 'err'); return; }
+  giftCards = data;
+  gcRenderList();
+}
+
+// The two PDF libraries are only fetched the first time a PDF is made
+function gcScript(src, integrity) {
+  return new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    Object.assign(s, { src, integrity, crossOrigin: 'anonymous', onload: ok });
+    s.onerror = () => { s.remove(); fail(new Error('The PDF maker did not load. Check your internet connection.')); };
+    document.head.appendChild(s);
+  });
+}
+async function gcMakePdf(c) {
+  gcBusy = true;
+  try {
+    if (!window.html2canvas) await gcScript('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
+      'sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H');
+    if (!window.jspdf) await gcScript('https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js', 'sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3');
+    const d = $('gc-frame').contentDocument;
+    if (!d || !d.getElementById('cert')) throw new Error('The gift card design has not loaded. Refresh the page and try again.');
+    gcFill(c);
+    await d.fonts.ready;
+    const canvas = await window.html2canvas(d.getElementById('cert'),
+      { scale: 2.5, backgroundColor: '#ffffff', logging: false, windowWidth: 1123, windowHeight: 794 });
+    const pdf = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.93), 'JPEG', 0, 0, 297, 210);
+    const who = c.recipient.replace(/[\\/:*?"<>|]+/g, ' ').trim();
+    gcPdf = new File([pdf.output('blob')], 'D4Driving gift card - ' + who + ' - ' + c.code + '.pdf', { type: 'application/pdf' });
+    $('gc-ready-text').textContent = 'The PDF for ' + c.recipient + ' is ready (' + c.code + ').' +
+      (c.recipient_email ? ' Send it to ' + c.recipient_email + '.' : '');
+    $('gc-share').style.display = navigator.canShare && navigator.canShare({ files: [gcPdf] }) ? '' : 'none';
+    $('gc-ready').hidden = false;
+    $('gc-ready').scrollIntoView({ block: 'center', behavior: 'smooth' });
+    // On a computer, download straight away; on a phone, Share is the useful button
+    if (matchMedia('(pointer: fine)').matches) gcDownload();
+  } finally {
+    gcBusy = false;
+    gcPreview();
+  }
+}
+function gcDownload() {
+  if (!gcPdf) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(gcPdf);
+  a.download = gcPdf.name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+$('gc-download').addEventListener('click', gcDownload);
+$('gc-share').addEventListener('click', async () => {
+  try { await navigator.share({ files: [gcPdf] }); }
+  catch (e) { if (e.name !== 'AbortError') msg('gc-msg', 'Sharing did not work here. Use Download PDF instead.', 'err'); }
+});
+
+['gc-kind', 'gc-amount', 'gc-to', 'gc-from', 'gc-text', 'gc-expires', 'gc-code'].forEach(id => $(id).addEventListener('input', gcPreview));
+$('gc-bought').addEventListener('change', () => {
+  if ($('gc-bought').value) $('gc-expires').value = gcPlusYear($('gc-bought').value);
+  gcPreview();
+});
+
+$('gc-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const c = gcReadForm();
+  if (!c.recipient) return msg('gc-msg', 'Add the recipient’s name first.', 'err');
+  if (!(c.value > 0)) return msg('gc-msg', 'Enter the amount paid.', 'err');
+  if (!GC_CODE.test(c.code)) return msg('gc-msg', 'The code should look like D4-ABCD-2345 (no 0, O, 1, I or L).', 'err');
+  msg('gc-msg', '', 'ok');
+  $('gc-ready').hidden = true;
+  $('gc-save').disabled = true;
+  const { data, error } = await db.from('gift_cards').insert(c).select().single();
+  if (error) {
+    $('gc-save').disabled = false;
+    return msg('gc-msg', error.code === '23505' ? 'That code is already in your list.' : error.message, 'err');
+  }
+  gcResetForm();
+  await gcRefresh();
+  try { await gcMakePdf(data); }
+  catch (err) { msg('gc-msg', 'The card is saved in your list, but the PDF was not made. ' + err.message + ' Then press Make PDF on the card below.', 'err'); }
+  $('gc-save').disabled = false;
+});
+
+function gcState(c) {
+  if (c.status === 'active' && c.expires < gcIso(new Date())) return 'Expired';
+  return { active: 'Active', used: 'Used', transferred: 'Transferred', refunded: 'Refunded' }[c.status];
+}
+function gcRenderList() {
+  const q = $('gc-search').value.trim().toLowerCase(), bare = q.replace(/[^a-z0-9]/g, '');
+  const shown = giftCards.filter(c => !q ||
+    (bare && c.code.toLowerCase().replace(/-/g, '').includes(bare)) ||
+    c.recipient.toLowerCase().includes(q) || (c.buyer || '').toLowerCase().includes(q));
+  const active = giftCards.filter(c => gcState(c) === 'Active').length;
+  $('gc-meta').textContent = giftCards.length
+    ? (q ? 'Showing ' + shown.length + ' of ' + giftCards.length : giftCards.length + (giftCards.length === 1 ? ' card' : ' cards')) + ', ' + active + ' active.'
+    : '';
+  if (!shown.length) {
+    $('gc-list').innerHTML = '<p class="empty">' + (giftCards.length ? 'No card matches. If someone gave you this code, it is not a real card.' : 'No gift cards yet.') + '</p>';
+    return;
+  }
+  $('gc-list').innerHTML = shown.map(c => {
+    const st = gcState(c), left = c.value - c.used, live = c.status === 'active';
+    const btn = (act, label, cls) => '<button type="button" class="btn ' + (cls || 'btn-ghost') + ' btn-sm" data-gc="' + act + '" data-id="' + c.id + '">' + label + '</button>';
+    const unit = c.unit === 'pounds' ? '£' : 'Hours';
+    return '<div class="wl-person' + (st === 'Active' ? '' : ' gc-old') + '">' +
+      '<div>' +
+        '<div class="wl-name">' + esc(c.recipient) + ' <span class="pill' + (st === 'Active' ? '' : ' offer') + '">' + st + '</span></div>' +
+        '<div class="wl-line"><b class="gc-code">' + esc(c.code) + '</b></div>' +
+        '<div class="wl-line">' + esc(c.card) +
+          (c.status === 'active' || c.status === 'used' ? ' · <b>' + gcAmount(left, c.unit) + ' left</b> of ' + gcAmount(c.value, c.unit) : '') + '</div>' +
+        '<div class="wl-line">' + (c.buyer ? 'From ' + esc(c.buyer) + ' · ' : '') + 'bought ' + gcDate(c.bought) + ' · valid until ' + gcDate(c.expires) + '</div>' +
+        (c.recipient_email ? '<div class="wl-line">' + esc(c.recipient_email) + '</div>' : '') +
+        (c.notes ? '<div class="wl-line gc-note">' + esc(c.notes) + '</div>' : '') +
+        '<form class="gc-form" data-form="use" data-id="' + c.id + '" hidden>' +
+          '<label class="f"><span>' + unit + ' used (minus to correct a mistake)</span><input class="inp" name="amount" type="number" step="0.01" required></label>' +
+          '<button class="btn btn-red btn-sm">Save</button></form>' +
+        '<form class="gc-form" data-form="transfer" data-id="' + c.id + '" hidden>' +
+          '<label class="f"><span>New name</span><input class="inp" name="name" maxlength="120" required></label>' +
+          '<label class="f"><span>New email (optional)</span><input class="inp" name="email" type="email" maxlength="254"></label>' +
+          '<button class="btn btn-red btn-sm">Transfer ' + gcAmount(left, c.unit) + ' to a new card</button></form>' +
+      '</div>' +
+      '<div class="wl-actions">' +
+        (live || c.status === 'used' ? btn('use', 'Record use', 'btn-slate') : '') +
+        (live ? btn('pdf', 'Make PDF') + btn('transfer', 'Transfer') : '') +
+        (live && !Number(c.used) ? btn('refund', 'Refunded') + btn('delete', 'Delete') : '') +
+      '</div></div>';
+  }).join('');
+}
+$('gc-search').addEventListener('input', gcRenderList);
+
+const gcFind = id => giftCards.find(c => String(c.id) === id);
+$('gc-list').addEventListener('click', async e => {
+  const b = e.target.closest('[data-gc]');
+  if (!b) return;
+  const c = gcFind(b.dataset.id), act = b.dataset.gc;
+  if (act === 'use' || act === 'transfer') {
+    b.closest('.wl-person').querySelectorAll('.gc-form').forEach(f => {
+      f.hidden = f.dataset.form !== act || !f.hidden;
+      if (!f.hidden) f.querySelector('input').focus();
+    });
+    return;
+  }
+  msg('gc-msg', '', 'ok');
+  let error = null;
+  if (act === 'pdf') {
+    b.disabled = true;
+    try { await gcMakePdf(c); } catch (err) { msg('gc-msg', err.message, 'err'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    b.disabled = false;
+    return;
+  }
+  if (act === 'refund') {
+    const days = Math.floor((Date.now() - new Date(c.bought + 'T00:00:00')) / 86400000);
+    if (!confirm('Mark ' + c.recipient + '’s card as refunded? The code will stop being valid. This does not send the money back: do that in Stripe.' +
+      (days > 14 ? '\n\nNote: it was bought ' + days + ' days ago, past the 14-day refund period.' : ''))) return;
+    ({ error } = await db.from('gift_cards').update({ status: 'refunded' }).eq('id', c.id).eq('status', 'active').eq('used', 0));
+  }
+  if (act === 'delete') {
+    if (!confirm('Delete ' + c.recipient + '’s card (' + c.code + ') for good? Only do this if it was made by mistake. It cannot be undone.')) return;
+    ({ error } = await db.from('gift_cards').delete().eq('id', c.id));
+  }
+  if (error) { msg('gc-msg', error.message, 'err'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  gcRefresh();
+});
+$('gc-list').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, c = gcFind(f.dataset.id), go = f.querySelector('button');
+  const fail = text => { msg('gc-msg', text, 'err'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  msg('gc-msg', '', 'ok');
+  if (f.dataset.form === 'use') {
+    if (gcState(c) === 'Expired' && !confirm('This card expired on ' + gcDate(c.expires) + '. Record use anyway?')) return;
+    go.disabled = true;
+    const { error } = await db.rpc('gift_card_use', { p_id: c.id, p_amount: Number(f.elements.amount.value) });
+    go.disabled = false;
+    if (error) return fail(error.message);
+    return gcRefresh();
+  }
+  if (!confirm('Move what is left on this card to ' + f.elements.name.value.trim() + '? The old code stops working.')) return;
+  go.disabled = true;
+  const { data, error } = await db.rpc('gift_card_transfer',
+    { p_id: c.id, p_code: gcNewCode(), p_recipient: f.elements.name.value, p_email: f.elements.email.value });
+  go.disabled = false;
+  if (error) return fail(error.message);
+  await gcRefresh();
+  try { await gcMakePdf(data); } catch (err) { fail('The card was transferred, but the PDF was not made. ' + err.message); }
+});
 </script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5fde75a7a3e54255b4dd181e5d51e692"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

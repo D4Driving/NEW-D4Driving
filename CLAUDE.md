@@ -144,8 +144,9 @@ Detail belongs in the private ops repo, not here.
   The calculator reads the block payment links from the cards themselves.
   `gift-cards.html` repeats the lesson and block prices too. Each gift card is
   its own Stripe Payment Link, so a price change there also needs the Stripe link
-  changed. The private gift card maker and code list live in the ops repo
-  (`business/gift-cards/`); never put them on this public site.
+  changed. Robert makes cards and keeps the list in admin.html's Gift cards
+  tab (Integration Plan §50). The certificate design loads from the admin-only
+  `admin_templates` table: never put it, or any customer detail, in this public repo.
 - **The waiting list form only works from d4driving.co.uk and localhost:4173.**
   The `waitlist-join` Edge Function refuses any other origin. If the site moves,
   add the new origin to `ALLOWED_ORIGINS` in the function (source in the ops
