@@ -2,6 +2,12 @@
 
 This file is auto-maintained by a daily routine as a backstop to the main plan doc (`D4Driving_Franchise_Integration_Plan.md`). It exists so no day's real work goes undocumented if it's ever missed during a working session — not a replacement for the plan doc.
 
+## 2026-12-19
+- Added a Gift Cards tab to the admin page so Robert can manage gift cards himself: the card list and the certificate design both live in admin-only database tables (not in this public repo), with the PDF built in the browser and nothing emailed automatically. Updated the Privacy Policy (now version 1.2, December 2026) to disclose gift card data — buyer/recipient names, the email a card is sent to, any message, and balance used — and added it to the Supabase section and the 6-year retention table. Bumped the site's offline cache (service worker v54) so returning visitors see the change.
+- _Commits: bbe1af9_
+- _Plan doc status: already documented — Integration Plan §50 (added in the same commit) covers the tables, functions, PDF generation and source location in full._
+- _CLAUDE.md status: accurate — the same commit updated CLAUDE.md's gift-card gotcha itself, replacing the old "ops repo gift card maker" line with the new admin.html tab and `admin_templates` table. Nothing today lands on or contradicts the "In flight" table._
+
 ## 2026-12-16
 - Added a second instructor to the site: Stuart Janiak, a trainee (PDI) that Robert sponsors. New page `stuart-janiak.html`, plus a new homepage section underneath Robert's, both laid out like Robert's existing instructor page. Stuart's bio is Robert's own text, used word for word; his page has no prices, and booking enquiries go through Robert's phone number rather than a separate contact route. The new page was added to the sitemap and the site's offline cache was bumped (service worker v53) so returning visitors see the update.
 - _Commits: bfda248_
