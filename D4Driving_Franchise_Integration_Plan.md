@@ -1379,6 +1379,18 @@ Replaces the offline maker and spreadsheet (`certificate.html` stays in the ops 
 
 ---
 
+## 51. Price, Refund and Assessment Wording — ✅ 21 December 2026
+
+Numbers unchanged; wording made consistent across the site.
+
+- **Prices:** the booking card on all 73 articles and `article-template.html` now leads with £42/hr, with "Blocks from £37/hr when you buy 20 hours" and the £45 assessment for new students. The homepage calendar badge and sticky phone button match. A price change now means updating the articles too.
+- **Refunds:** full refund within 14 days, less lessons taken; after that, unused hours less unavoidable costs. Set out in Terms v2.1 (clauses 10.3 to 10.6), with matching lines on `gift-cards.html` and `christmas.html`.
+- **Terms PDF:** `D4Driving_Terms_And_Conditions_v2.1.pdf` replaces v2 in every link. The v2 PDF stays online for students who accepted it.
+- **Assessment:** the homepage and gift card page now say a gift card or Christmas block needs no separate assessment.
+- Service worker bumped to `d4driving-v55`.
+
+---
+
 ## Pending Tasks
 
 | Item | Owner | Notes |

@@ -142,6 +142,8 @@ Detail belongs in the private ops repo, not here.
   and `lesson-calc.js`, which drives the lesson cost calculator under the block
   cards. Change one, change both, then run `node tools/test-lesson-calc.js`.
   The calculator reads the block payment links from the cards themselves.
+  The booking card on every article (and `article-template.html`) also shows the £42,
+  £37 and £45 prices, as do the homepage calendar badge and sticky phone button.
   `gift-cards.html` repeats the lesson and block prices too. Each gift card is
   its own Stripe Payment Link, so a price change there also needs the Stripe link
   changed. Robert makes cards and keeps the list in admin.html's Gift cards
