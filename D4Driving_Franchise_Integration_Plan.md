@@ -1303,6 +1303,10 @@ Rakesh ended his franchise agreement, so the site now shows Robert only.
   daily business mileage per car, copied to a Google Sheet in Robert's Drive by his calendar
   script. Stored only in the bot's private `brain` schema (RLS on, no public access) — pupil
   data never goes in this repo or on the site. Nothing changed in this page.
+- **Mileage tab (21 Dec 2026):** business miles as stacked bars (Aygo blue, C-HR+ red, matching the
+  calendar colours), daily, weekly, monthly or yearly; yearly switches between tax year (from
+  6 April) and calendar year. Data comes from the Edge Function's `/api/mileage`, behind the same
+  access code. The bot can also add the other electricity rate to a home charge already logged.
 
 ## 46. Homepage and Polish Page Redesign, Boston Added — ✅ 24 November 2026
 

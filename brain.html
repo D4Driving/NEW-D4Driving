@@ -10,10 +10,12 @@
   :root {
     --bg: #f4f5f7; --card: #ffffff; --ink: #1f2933; --muted: #6b7785; --line: #e3e7ec;
     --accent: #2c3e50; --accent-ink: #ffffff; --warn: #b42318; --ok: #1a7f4b; --chip: #e9edf2;
+    --aygo: #2a78d6; --chr: #e34948;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #14181d; --card: #1d232a; --ink: #e8ecf0; --muted: #94a1af; --line: #2c343d;
-      --accent: #8fb3d9; --accent-ink: #10151a; --warn: #ff8a7a; --ok: #6fd3a0; --chip: #28313a; }
+      --accent: #8fb3d9; --accent-ink: #10151a; --warn: #ff8a7a; --ok: #6fd3a0; --chip: #28313a;
+      --aygo: #3987e5; --chr: #e66767; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
@@ -62,6 +64,24 @@
   @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
   @media (prefers-reduced-motion: reduce) { #micBtn.listening { animation: none; } }
   .status { color: var(--muted); font-size: 14px; margin-top: 8px; min-height: 1em; }
+  .mnav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .mnav b { text-align: center; }
+  .mnav button { width: 44px; height: 44px; padding: 0; flex: 0 0 auto; }
+  .mstats { display: flex; gap: 20px; flex-wrap: wrap; margin: 10px 2px 6px; min-height: 66px; }
+  .mstats .when { flex: 0 0 100%; color: var(--muted); font-size: 13px; margin-bottom: -14px; }
+  .mstats .n { font-size: 22px; font-weight: 650; }
+  .mstats .k { color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 6px; }
+  .mstats .k i { width: 11px; height: 11px; border-radius: 3px; }
+  #mchart svg { display: block; width: 100%; height: auto; }
+  #mchart text { fill: var(--muted); font-size: 12px; }
+  #mchart text.tot { fill: var(--ink); font-weight: 600; }
+  #mchart .hit { fill: transparent; cursor: pointer; }
+  #mchart .hit:hover, #mchart .hit.on { fill: var(--ink); fill-opacity: .07; }
+  #mchart .hit:focus-visible { outline: 2px solid var(--accent); }
+  .mtable { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .mtable th, .mtable td { text-align: right; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  .mtable th:first-child, .mtable td:first-child { text-align: left; }
+  details summary { cursor: pointer; color: var(--muted); padding: 10px 2px 2px; }
 </style>
 </head>
 <body>
@@ -89,6 +109,7 @@
       <button role="tab" data-tab="tasks" aria-selected="true">Tasks</button>
       <button role="tab" data-tab="notes" aria-selected="false">Notes</button>
       <button role="tab" data-tab="repeat" aria-selected="false">Repeating</button>
+      <button role="tab" data-tab="mileage" aria-selected="false">Mileage</button>
       <button class="ghost" id="refresh" style="margin-left:auto">Refresh</button>
     </div>
     <div class="chips" id="chips"></div>
@@ -103,6 +124,16 @@
       <div class="card"><ul id="noteList"></ul></div>
     </section>
     <section id="tab-repeat" hidden><div class="card"><ul id="repeatList"></ul></div></section>
+    <section id="tab-mileage" hidden>
+      <div class="chips" id="mviews"></div>
+      <div class="chips" id="myears"></div>
+      <div class="card">
+        <div class="mnav"><button class="ghost" data-mnav="-1" aria-label="Earlier">‹</button><b id="mtitle"></b><button class="ghost" data-mnav="1" aria-label="Later">›</button></div>
+        <div class="mstats" id="mstats" aria-live="polite"></div>
+        <div id="mchart"></div>
+        <details><summary>Show as a table</summary><table class="mtable" id="mtable"></table></details>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -181,7 +212,7 @@
       state.areas.map(function (a) {
         return '<button data-area="' + esc(a.slug) + '" aria-pressed="' + (area === a.slug) + '">' + esc(a.emoji + " " + a.name) + "</button>";
       }).join("");
-    $("chips").hidden = tab === "repeat";
+    $("chips").hidden = tab === "repeat" || tab === "mileage";
 
     var open = state.open.filter(inArea);
     var t = state.today, tm = state.tomorrow;
@@ -215,7 +246,7 @@
         '</div></div><button class="link" data-act="stoprec">Stop</button></li>';
     }).join("") : '<li class="empty">Nothing repeating. Try typing “every Friday 6pm send invoices” above.</li>';
 
-    ["tasks", "notes", "repeat"].forEach(function (n) { $("tab-" + n).hidden = tab !== n; });
+    ["tasks", "notes", "repeat", "mileage"].forEach(function (n) { $("tab-" + n).hidden = tab !== n; });
     var tabs = document.querySelectorAll("[role=tab]");
     for (var i = 0; i < tabs.length; i++) tabs[i].setAttribute("aria-selected", String(tabs[i].getAttribute("data-tab") === tab));
   }
@@ -223,9 +254,112 @@
   function refresh() {
     return call("/state").then(function (s) {
       state = s; showError(""); $("login").hidden = true; $("app").hidden = false; render();
+      if (tab === "mileage") return loadMileage();
     }).catch(function (e) { showError(e.message); });
   }
   function act(p) { return p.then(refresh).catch(function (e) { showError(e.message); }); }
+
+  // ---- mileage: stacked bars, Aygo + C-HR+ ----
+  var miles = null, mView = "day", mYear = "tax", mPage = 0, mPick = null;
+  var PER_PAGE = { day: 14, week: 12, month: 12, year: 6 };
+  function loadMileage() { return call("/mileage").then(function (m) { miles = m; renderMileage(); }); }
+  function utc(d) { return new Date(d + "T00:00:00Z"); }
+  function iso(d) { return d.toISOString().slice(0, 10); }
+  function plusDays(d, n) { var x = utc(d); x.setUTCDate(x.getUTCDate() + n); return iso(x); }
+  function fmt(d, o) { o.timeZone = "UTC"; return utc(d).toLocaleDateString("en-GB", o).replace(",", ""); }
+  function num(n) { return (Math.round(n * 10) / 10).toLocaleString("en-GB"); }
+
+  // First day of the period that holds date d, and of the period n steps away.
+  function startOf(d) {
+    var y = Number(d.slice(0, 4));
+    if (mView === "day") return d;
+    if (mView === "week") return plusDays(d, -((utc(d).getUTCDay() + 6) % 7));
+    if (mView === "month") return d.slice(0, 8) + "01";
+    if (mYear === "calendar") return y + "-01-01";
+    return (d.slice(5) >= "04-06" ? y : y - 1) + "-04-06";
+  }
+  function step(s, n) {
+    if (mView === "day") return plusDays(s, n);
+    if (mView === "week") return plusDays(s, 7 * n);
+    if (mView === "month") return iso(new Date(Date.UTC(Number(s.slice(0, 4)), Number(s.slice(5, 7)) - 1 + n, 1)));
+    return (Number(s.slice(0, 4)) + n) + s.slice(4);
+  }
+  function names(s) {
+    var y = Number(s.slice(0, 4));
+    if (mView === "day") return { a: fmt(s, { weekday: "short" }).slice(0, 2), b: String(Number(s.slice(8))), full: prettyDate(s).replace(",", "") };
+    if (mView === "week") return { a: fmt(s, { day: "numeric" }), b: fmt(s, { month: "short" }), full: "Week of " + fmt(s, { day: "numeric", month: "short" }) };
+    if (mView === "month") return { a: fmt(s, { month: "short" }).slice(0, 3), b: "\u2019" + s.slice(2, 4), full: fmt(s, { month: "short", year: "numeric" }).replace("Sept", "Sep") };
+    if (mYear === "calendar") return { a: String(y), b: "", full: String(y) };
+    return { a: y + "\u2013" + String(y + 1).slice(2), b: "", full: "Tax year " + y + "\u2013" + String(y + 1).slice(2) };
+  }
+
+  function renderMileage() {
+    if (!miles) return;
+    function chips(attr, list, cur) {
+      return list.map(function (x) { return "<button " + attr + '="' + x[0] + '" aria-pressed="' + (x[0] === cur) + '">' + x[1] + "</button>"; }).join("");
+    }
+    $("mviews").innerHTML = chips("data-mview", [["day", "Daily"], ["week", "Weekly"], ["month", "Monthly"], ["year", "Yearly"]], mView);
+    $("myears").innerHTML = chips("data-myear", [["tax", "Tax year (from 6 April)"], ["calendar", "Calendar year"]], mYear);
+    $("myears").hidden = mView !== "year";
+
+    var sums = {}, first = miles.today;
+    miles.rows.forEach(function (r) {
+      var k = startOf(r.day);
+      if (!sums[k]) sums[k] = { aygo: 0, chr: 0 };
+      sums[k][r.car] += r.miles;
+      if (r.day < first) first = r.day;
+    });
+    var per = PER_PAGE[mView], now = startOf(miles.today), firstStart = startOf(first), bars = [];
+    for (var i = per - 1; i >= 0; i--) {
+      var s = step(now, -(mPage * per + i)), v = sums[s] || { aygo: 0, chr: 0 };
+      if (mView === "year" && s < firstStart) continue; // no empty years before the records start
+      bars.push({ s: s, n: names(s), aygo: v.aygo, chr: v.chr, t: v.aygo + v.chr, now: s === now });
+    }
+    if (!bars.length) { mPage = 0; return renderMileage(); }
+    var nav = document.querySelectorAll("[data-mnav]");
+    nav[0].disabled = bars[0].s <= firstStart;
+    nav[1].disabled = mPage === 0;
+    var last = bars[bars.length - 1];
+    $("mtitle").textContent = bars.length === 1 ? last.n.full : bars[0].n.full.replace("Week of ", "") + " \u2013 " + (mView === "week" ? fmt(plusDays(last.s, 6), { day: "numeric", month: "short" }) : last.n.full.replace("Tax year ", ""));
+
+    var pick = mPick != null ? bars[mPick] : null;
+    var sum = pick || bars.reduce(function (a, b) { return { aygo: a.aygo + b.aygo, chr: a.chr + b.chr, t: a.t + b.t }; }, { aygo: 0, chr: 0, t: 0 });
+    function stat(k, n, c) { return '<div><div class="n">' + num(n) + '</div><div class="k">' + (c ? '<i style="background:var(--' + c + ')"></i>' : "") + k + "</div></div>"; }
+    $("mstats").innerHTML = '<div class="when">' + esc(pick ? pick.n.full + (pick.now && mView !== "day" ? " (so far)" : "") : "All shown \u00b7 tap a bar for its miles") + "</div>" +
+      stat("Both cars, miles", sum.t) + stat("Aygo", sum.aygo, "aygo") + stat("C-HR+", sum.chr, "chr");
+
+    // Drawn at the card's own width, so text stays readable on a phone.
+    var W = Math.max(280, $("mchart").clientWidth || 600), H = 250, L = 0, R = 4, T = 20, B = 38, ph = H - T - B;
+    var max = Math.max.apply(null, bars.map(function (b) { return b.t; }).concat([10]));
+    var mag = Math.pow(10, Math.floor(Math.log10(max / 4))), tick = [1, 2, 2.5, 5, 10].map(function (x) { return x * mag; }).filter(function (x) { return x * 4 >= max; })[0];
+    var top = tick * Math.ceil(max / tick), y = function (v) { return T + ph - v / top * ph; };
+    L = num(top).length * 7 + 12; // room for the widest number on the scale
+    var slot = (W - L - R) / bars.length, bw = Math.min(44, slot * .68), g = "";
+    for (var tv = 0; tv <= top + tick / 100; tv += tick) {
+      g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(tv) + '" y2="' + y(tv) + '" stroke="var(--line)"/><text x="' + (L - 6) + '" y="' + (y(tv) + 4) + '" text-anchor="end">' + num(tv) + "</text>";
+    }
+    function seg(x, y0, y1, colour, round) { // y1 is the upper edge
+      var h = y0 - y1; if (h <= 0) return "";
+      var r = round ? Math.min(4, h, bw / 2) : 0;
+      return '<path fill="var(--' + colour + ')" d="M' + x + " " + y0 + "V" + (y1 + r) + "q0 " + -r + " " + r + " " + -r + "h" + (bw - 2 * r) + "q" + r + " 0 " + r + " " + r + "V" + y0 + 'z"/>';
+    }
+    bars.forEach(function (b, i) {
+      var cx = L + slot * (i + .5), x = cx - bw / 2, both = b.aygo > 0 && b.chr > 0;
+      g += '<rect class="hit' + (mPick === i ? " on" : "") + '" data-bar="' + i + '" tabindex="0" role="button" x="' + (cx - slot / 2) + '" y="' + T + '" width="' + slot + '" height="' + (ph + B) + '" aria-label="' +
+        esc(b.n.full + ": Aygo " + num(b.aygo) + ", C-HR+ " + num(b.chr) + ", both " + num(b.t) + " miles") + '"><title>' + esc(b.n.full + "\nAygo " + num(b.aygo) + "\nC-HR+ " + num(b.chr) + "\nBoth " + num(b.t) + " miles") + "</title></rect>";
+      g += '<g pointer-events="none">' + seg(x, y(0), y(b.aygo), "aygo", !both) + seg(x, y(b.aygo) - (both ? 2 : 0), y(b.t), "chr", true);
+      if (b.t > 0) g += '<text class="tot" x="' + cx + '" y="' + (y(b.t) - 5) + '" text-anchor="middle"' + (slot < 34 ? ' style="font-size:10px"' : "") + ">" + (slot < 34 && b.t >= 1000 ? (b.t / 1000).toFixed(1) + "k" : Math.round(b.t).toLocaleString("en-GB")) + "</text>";
+      g += '<text x="' + cx + '" y="' + (H - B + 16) + '" text-anchor="middle">' + esc(b.n.a) + '</text><text x="' + cx + '" y="' + (H - B + 31) + '" text-anchor="middle">' + esc(b.n.b) + "</text></g>";
+    });
+    $("mchart").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="group" aria-label="Business miles, Aygo and C-HR+ stacked">' + g + "</svg>";
+    $("mtable").innerHTML = "<tr><th>Period</th><th>Aygo</th><th>C-HR+</th><th>Both</th></tr>" + bars.slice().reverse().map(function (b) {
+      return "<tr><td>" + esc(b.n.full) + "</td><td>" + num(b.aygo) + "</td><td>" + num(b.chr) + "</td><td>" + num(b.t) + "</td></tr>";
+    }).join("");
+  }
+  window.addEventListener("resize", function () { if (tab === "mileage") renderMileage(); });
+  $("mchart").addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && e.target.hasAttribute("data-bar")) { e.preventDefault(); var i = e.target.getAttribute("data-bar"); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); var n = document.querySelector('[data-bar="' + i + '"]'); if (n) n.focus(); }
+  });
 
   // ---- events ----
   $("tokenSave").onclick = function () { token = $("tokenInput").value.trim(); if (token) { store(token); refresh(); } };
@@ -251,7 +385,11 @@
 
   document.addEventListener("click", function (e) {
     var el = e.target;
-    if (el.getAttribute("role") === "tab") { tab = el.getAttribute("data-tab"); render(); return; }
+    if (el.getAttribute("role") === "tab") { tab = el.getAttribute("data-tab"); render(); if (tab === "mileage") loadMileage().catch(function (e) { showError(e.message); }); return; }
+    if (el.hasAttribute("data-mview")) { mView = el.getAttribute("data-mview"); mPage = 0; mPick = null; renderMileage(); return; }
+    if (el.hasAttribute("data-myear")) { mYear = el.getAttribute("data-myear"); mPick = null; renderMileage(); return; }
+    if (el.hasAttribute("data-mnav")) { mPage = Math.max(0, mPage - Number(el.getAttribute("data-mnav"))); mPick = null; renderMileage(); return; }
+    if (el.hasAttribute("data-bar")) { var b = Number(el.getAttribute("data-bar")); mPick = mPick === b ? null : b; renderMileage(); return; }
     if (el.hasAttribute("data-area")) { area = el.getAttribute("data-area"); render(); return; }
     var a = el.getAttribute("data-act");
     if (!a) return;
