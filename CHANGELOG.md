@@ -2,6 +2,13 @@
 
 This file is auto-maintained by a daily routine as a backstop to the main plan doc (`D4Driving_Franchise_Integration_Plan.md`). It exists so no day's real work goes undocumented if it's ever missed during a working session — not a replacement for the plan doc.
 
+## 2026-12-21
+- Added a mileage tab to the private "second brain" tool: business miles driven by each car (Aygo, C-HR+) shown as a stacked bar chart, viewable by day, week, month or year, with the yearly view switchable between UK tax year and calendar year. The figures come from the same private, access-code-protected area as before; no pupil or customer data is involved or stored in this public repo.
+- Made prices, refund terms and the new-student assessment wording consistent across the site: all 73 article pages and the article template now show the same £42/hour, "blocks from £37/hour for 20 hours," and £45 assessment wording as the homepage. Refund terms were tightened up (full refund within 14 days minus lessons taken; after that, unused hours minus unavoidable costs) under a new Terms & Conditions v2.1, linked everywhere the old v2 was. Gift cards and the Christmas block offer now state that no separate assessment is needed. Site's offline cache bumped (service worker v55) so returning visitors see the changes.
+- _Commits: 1632e89, f7a0aec_
+- _Plan doc status: already documented — Integration Plan §51 (prices/refunds/assessment, added in f7a0aec) and the mileage-tab note under §45 (added in 1632e89) both cover today's work in full._
+- _CLAUDE.md status: accurate — f7a0aec itself extended the prices gotcha to mention the article booking cards, homepage calendar badge and sticky phone button, which is correct and consistent with the existing entry. Nothing today lands on or contradicts the "In flight" table (no evidence `lesson-credit-ledger` or `new-learner-booking` reached main)._
+
 ## 2026-12-19
 - Added a Gift Cards tab to the admin page so Robert can manage gift cards himself: the card list and the certificate design both live in admin-only database tables (not in this public repo), with the PDF built in the browser and nothing emailed automatically. Updated the Privacy Policy (now version 1.2, December 2026) to disclose gift card data — buyer/recipient names, the email a card is sent to, any message, and balance used — and added it to the Supabase section and the 6-year retention table. Bumped the site's offline cache (service worker v54) so returning visitors see the change.
 - _Commits: bbe1af9_
