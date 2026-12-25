@@ -1399,7 +1399,8 @@ Prepared for DVSA's mandatory instructor code of practice (expected early 2027, 
 - **Acceptance form:** separate Yes/No questions for pass photos and lesson video, both set to No. Under-18s need a parent or guardian to tick as well. Answers arrive in the same Formspree email.
 - **Privacy Policy v1.3:** the dashcam clause no longer rules out consented sharing; new purpose 3.1(i), retention rows, right to withdraw consent, and Formspree and the social platforms listed.
 - **PDFs:** `D4Driving_Terms_And_Conditions_v2.2.pdf` and `D4Driving_Privacy_Policy_v1.3.pdf` replace the older ones in every link. Old PDFs stay online for students who accepted them.
-- Service worker bumped to `d4driving-v56`.
+- **Mock test consent v1.1** (`mock-test-consent.html`): new Section 5 on withdrawing consent, all social channels named, and the form records the consent version.
+- Service worker bumped to `d4driving-v57`.
 
 ---
 
