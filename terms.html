@@ -800,19 +800,40 @@ form.addEventListener('submit', async (e) => {
     alert('Please tick the agreement checkbox before submitting.');
     return;
   }
+  if (!form.reportValidity()) return;
   if (needsGuardianMedia() && !gMediaBox.checked) {
     alert('Your parent or guardian needs to tick the photo and video box, or choose "No" to both.');
     return;
   }
   submitBtn.disabled = true;
   submitBtn.textContent = 'Submitting…';
+  // Save to the admin page's Consents tab first, then email through Formspree.
+  // Either one is a record, so the pupil only sees an error if both fail.
+  const data = new FormData(form);
+  let saved = false;
+  try {
+    const r = await fetch('https://zzgmwdbvboalehafyict.supabase.co/functions/v1/consent-submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        kind: 'terms', version: data.get('tc_version'), agreed: true,
+        name: data.get('student_name'), email: data.get('email'),
+        under_18: data.get('age_confirmation') === 'under_18',
+        guardian_name: data.get('guardian_name'), guardian_email: data.get('guardian_email'),
+        guardian_consent: data.get('guardian_media_consent') === 'yes',
+        photo: data.get('consent_pass_photo') === 'yes', video: data.get('consent_lesson_video') === 'yes'
+      })
+    });
+    saved = r.ok;
+  } catch { /* the email below still records it */ }
+  data.append('admin_record', saved ? 'Saved in the Consents tab' : 'NOT SAVED - please add it to the Consents tab by hand');
   try {
     const res = await fetch(form.action, {
       method: 'POST',
-      body: new FormData(form),
+      body: data,
       headers: { 'Accept': 'application/json' }
-    });
-    if (res.ok) {
+    }).catch(() => ({ ok: false }));
+    if (res.ok || saved) {
       form.style.display = 'none';
       document.getElementById('tc-success').style.display = 'block';
     } else {

@@ -791,7 +791,26 @@ if (frm) {
   frm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = new FormData(frm);
-    const resp = await fetch(frm.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
+    const btn = frm.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    // Keep a copy of the filming consent in the admin page's Consents tab. The application
+    // itself goes by email, so that is what decides whether it worked.
+    let saved = false;
+    try {
+      const r = await fetch('https://zzgmwdbvboalehafyict.supabase.co/functions/v1/consent-submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kind: 'mock_test', version: data.get('consent_version'), agreed: data.get('consent') === 'agreed',
+          name: data.get('name'), email: data.get('email'), phone: data.get('phone') })
+      });
+      saved = r.ok;
+    } catch { /* the email still records it */ }
+    data.append('admin_record', saved ? 'Saved in the Consents tab' : 'NOT SAVED - please add it to the Consents tab by hand');
+    const resp = await fetch(frm.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } }).catch(() => ({ ok: false }));
+    if (!resp.ok) {
+      btn.disabled = false;
+      alert('Something went wrong. Please try again, or message Robert on 07872 347686.');
+    }
     if (resp.ok) {
       frm.reset();
       document.getElementById('form-ok').style.display = 'block';

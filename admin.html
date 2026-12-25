@@ -238,6 +238,11 @@ tr.revoked td:last-child { text-decoration: none; opacity: 1; }
 .gc-form { margin-top: 12px; padding: 14px; border-radius: 12px; background: var(--slate-lo); }
 .wl-person.gc-old { background: var(--bg2); }
 .gc-note { white-space: pre-line; }
+/* ─── CONSENTS ─── */
+.pill.cs-yes { background: #e3f3e9; color: #14663a; }
+.cs-add summary { cursor: pointer; font-size: 16px; font-weight: 800; color: var(--slate); }
+.cs-add form { margin-top: 16px; max-width: 640px; }
+.cs-todo { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--red-lo); color: var(--red); font-size: 13.5px; font-weight: 600; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -274,6 +279,7 @@ tr.revoked td:last-child { text-decoration: none; opacity: 1; }
     <button class="tab" data-panel="centres">Test centres</button>
     <button class="tab" data-panel="waitlist">Waiting list<span class="count" id="wl-count"></span></button>
     <button class="tab" data-panel="gifts">Gift cards</button>
+    <button class="tab" data-panel="consents">Consents<span class="count" id="cs-count"></span></button>
   </div>
 
   <!-- ─── ROUTES ─── -->
@@ -482,6 +488,58 @@ tr.revoked td:last-child { text-decoration: none; opacity: 1; }
       <div id="gc-list"></div>
     </div>
   </div>
+
+  <!-- ─── CONSENTS ─── -->
+  <div class="page panel" id="panel-consents" style="display:none;">
+    <div class="msg" id="cs-msg"></div>
+    <div class="card">
+      <h2>Photo and video consent</h2>
+      <p class="hint">
+        Answers from the terms page and the free mock test form appear here. <b>Only share someone's photo or video if it
+        says Yes in green.</b> No entry means no consent.
+      </p>
+      <div class="row2">
+        <label class="f"><span>Find a name or email</span>
+          <input class="inp" id="cs-search" type="search" autocomplete="off" placeholder="e.g. Sophie"></label>
+        <label class="f"><span>Show</span>
+          <select class="inp" id="cs-filter">
+            <option value="">Everyone</option>
+            <option value="photo">Pass photo: Yes</option>
+            <option value="video">Video: Yes</option>
+            <option value="todo">Needs taking down</option>
+          </select></label>
+      </div>
+      <p class="wl-meta" id="cs-meta"></p>
+      <div id="cs-list"></div>
+      <p class="hint" style="margin:16px 0 0;">
+        If someone changes their mind, press <b>Withdraw</b>, take the posts down within 7 days, then press <b>Taken down</b>.
+        This page does not remove anything from social media for you.
+      </p>
+    </div>
+    <div class="card">
+      <details class="cs-add">
+        <summary>Add an answer given on paper or by message</summary>
+        <form id="cs-form">
+          <div class="row2">
+            <label class="f"><span>Pupil's name</span><input class="inp" name="name" maxlength="120" required></label>
+            <label class="f"><span>Email (optional)</span><input class="inp" name="email" type="email" maxlength="254"></label>
+            <label class="f"><span>How they answered</span>
+              <select class="inp" name="source"><option value="paper">Signed form</option><option value="message">Written message</option></select></label>
+            <label class="f"><span>Date they answered</span><input class="inp" name="date" type="date" required></label>
+          </div>
+          <label class="check"><input type="checkbox" name="photo"> Yes to pass photo</label>
+          <label class="check"><input type="checkbox" name="video"> Yes to lesson video</label>
+          <label class="check"><input type="checkbox" name="under_18"> Pupil is under 18</label>
+          <div id="cs-guardian" hidden>
+            <label class="f"><span>Parent or guardian's name</span><input class="inp" name="guardian_name" maxlength="120"></label>
+            <label class="check"><input type="checkbox" name="guardian_consent"> Parent or guardian has also said yes in writing</label>
+          </div>
+          <label class="f"><span>Note (optional)</span><input class="inp" name="notes" maxlength="500" placeholder="e.g. WhatsApp, 28 December"></label>
+          <button class="btn btn-red">Save</button>
+        </form>
+      </details>
+    </div>
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -563,6 +621,7 @@ async function gate(session) {
     $('signin').style.display = 'flex';
     $('app').style.display = 'none';
     gcClear();
+    csClear();
     return;
   }
   // Being signed in is not the same as being an admin. RLS enforces this
@@ -589,6 +648,7 @@ document.querySelectorAll('.tab').forEach(t => {
     document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
     $('panel-' + t.dataset.panel).style.display = '';
     if (t.dataset.panel === 'gifts') gcFit();
+    if (t.dataset.panel === 'consents') loadConsents();
   });
 });
 
@@ -610,6 +670,7 @@ async function loadAll() {
   loadEntitlements();
   loadWaitlist();
   loadGiftCards();
+  loadConsents();
   // Deliberately does NOT re-render the open editor. Rebuilding it from the
   // database throws away whatever is currently typed in, so only an explicit
   // action (picking a route, uploading one) may do that.
@@ -1416,6 +1477,126 @@ $('gc-list').addEventListener('submit', async e => {
   if (error) return fail(error.message);
   await gcRefresh();
   try { await gcMakePdf(data); } catch (err) { fail('The card was transferred, but the PDF was not made. ' + err.message); }
+});
+
+// ─── CONSENTS ──────────────────────────────────────────────────────────────
+// Table: consents. Website answers arrive through the consent-submit Edge Function.
+// The newest answer from the same person (same form, same email) is the one that counts.
+const CS_KIND = { terms: 'Terms and Conditions', mock_test: 'Free mock test' };
+const CS_SOURCE = { website: 'website form', paper: 'signed form', message: 'written message' };
+let consents = [];
+
+function csClear() {
+  consents = [];
+  $('cs-list').innerHTML = ''; $('cs-meta').textContent = ''; $('cs-count').textContent = '';
+  $('cs-search').value = ''; $('cs-form').reset(); $('cs-guardian').hidden = true;
+}
+async function loadConsents() {
+  const { data, error } = await db.from('consents').select('*')
+    .order('created_at', { ascending: false }).order('id', { ascending: false });
+  if (error) return msg('cs-msg', error.message, 'err');
+  const seen = new Set();
+  consents = data.map(c => {
+    const key = c.email ? c.kind + '|' + c.email.toLowerCase() : 'id|' + c.id;
+    const old = seen.has(key);
+    seen.add(key);
+    return { ...c, old,
+      photoOk: !old && c.photo && !c.photo_withdrawn_at,
+      videoOk: !old && c.video && !c.video_withdrawn_at,
+      todo: !!(c.photo_withdrawn_at || c.video_withdrawn_at) && !c.removed_at };
+  });
+  const todo = consents.filter(c => c.todo).length;
+  $('cs-count').textContent = todo ? String(todo) : '';
+  csRender();
+}
+const csDate = iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+function csPill(label, yes, ok, withdrawn, old) {
+  const text = withdrawn ? 'Withdrawn ' + shortDate(withdrawn) : yes ? 'Yes' : 'No';
+  return '<span class="pill' + (ok ? ' cs-yes' : withdrawn ? ' offer' : '') + '">' + label + ': ' + text + (old && yes && !withdrawn ? ' (old answer)' : '') + '</span>';
+}
+function csRender() {
+  const q = $('cs-search').value.trim().toLowerCase(), f = $('cs-filter').value;
+  const shown = consents.filter(c =>
+    (!q || c.name.toLowerCase().includes(q) || (c.email || '').toLowerCase().includes(q)) &&
+    (!f || (f === 'photo' ? c.photoOk : f === 'video' ? c.videoOk : c.todo)));
+  $('cs-meta').textContent = consents.length ? 'Showing ' + shown.length + ' of ' + consents.length + ', newest first.' : '';
+  if (!shown.length) {
+    $('cs-list').innerHTML = '<p class="empty">' + (consents.length ? 'Nobody matches. No entry means no consent.' : 'No answers yet.') + '</p>';
+    return;
+  }
+  const btn = (act, label, id, cls) => '<button type="button" class="btn ' + (cls || 'btn-ghost') + ' btn-sm" data-cs="' + act + '" data-id="' + id + '">' + label + '</button>';
+  $('cs-list').innerHTML = shown.map(c => {
+    const mock = c.kind === 'mock_test';
+    const last = [c.photo_withdrawn_at, c.video_withdrawn_at].filter(Boolean).sort()[0];
+    const by = last ? new Date(new Date(last).getTime() + 7 * 86400000) : null;
+    return '<div class="wl-person' + (c.old ? ' gc-old' : '') + '">' +
+      '<div>' +
+        '<div class="wl-name">' + esc(c.name) + (c.under_18 ? ' <span class="pill">Under 18</span>' : '') + '</div>' +
+        '<div class="wl-tags">' +
+          (mock ? '' : csPill('Pass photo', c.photo, c.photoOk, c.photo_withdrawn_at, c.old)) +
+          csPill(mock ? 'Mock test filming' : 'Lesson video', c.video, c.videoOk, c.video_withdrawn_at, c.old) +
+        '</div>' +
+        '<div class="wl-line">' + esc(CS_KIND[c.kind]) + ', ' + esc(c.version) + ' · ' + csDate(c.created_at) + ' · ' + esc(CS_SOURCE[c.source]) + '</div>' +
+        (c.email || c.phone ? '<div class="wl-line">' + esc([c.email, c.phone].filter(Boolean).join(' · ')) + '</div>' : '') +
+        (c.guardian_name ? '<div class="wl-line">Parent or guardian: ' + esc([c.guardian_name, c.guardian_email].filter(Boolean).join(', ')) +
+          (c.guardian_consent ? ' · agreed to photos or video' : '') + '</div>' : '') +
+        (mock && !c.old && c.videoOk ? '<div class="wl-line">If they are under 18, get a parent or guardian’s signature before filming.</div>' : '') +
+        (c.old ? '<div class="wl-line">Replaced by a newer answer from the same person.</div>' : '') +
+        (c.notes ? '<div class="wl-line gc-note">' + esc(c.notes) + '</div>' : '') +
+        (c.todo ? '<div class="cs-todo">Take down what you have shared by ' + csDate(by) + ', then press Taken down.</div>'
+          : c.removed_at ? '<div class="wl-line">Taken down ' + csDate(c.removed_at) + '</div>' : '') +
+      '</div>' +
+      '<div class="wl-actions">' +
+        (c.todo ? btn('removed', 'Taken down', c.id, 'btn-red') : '') +
+        (c.photoOk ? btn('photo', 'Withdraw photo', c.id) : '') +
+        (c.videoOk ? btn('video', 'Withdraw video', c.id) : '') +
+        btn('delete', 'Delete', c.id) +
+      '</div></div>';
+  }).join('');
+}
+$('cs-search').addEventListener('input', csRender);
+$('cs-filter').addEventListener('input', csRender);
+$('cs-list').addEventListener('click', async e => {
+  const b = e.target.closest('[data-cs]');
+  if (!b) return;
+  const c = consents.find(x => String(x.id) === b.dataset.id), act = b.dataset.cs, now = new Date().toISOString();
+  let res;
+  if (act === 'photo' || act === 'video') {
+    if (!confirm('Record that ' + c.name + ' has withdrawn consent for ' + (act === 'photo' ? 'pass photos' : 'video') + '? You then have 7 days to take the posts down.')) return;
+    res = db.from('consents').update({ [act + '_withdrawn_at']: now, removed_at: null }).eq('id', c.id);
+  } else if (act === 'removed') {
+    if (!confirm('Have you taken down everything ' + c.name + ' withdrew consent for, on your website and every social channel?')) return;
+    res = db.from('consents').update({ removed_at: now }).eq('id', c.id);
+  } else {
+    if (!confirm('Delete this record for ' + c.name + ' for good? You would lose your proof of what they agreed to. It cannot be undone.')) return;
+    res = db.from('consents').delete().eq('id', c.id);
+  }
+  const { error } = await res;
+  if (error) { msg('cs-msg', error.message, 'err'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  msg('cs-msg', '', 'ok');
+  loadConsents();
+});
+$('cs-form').elements.under_18.addEventListener('change', e => { $('cs-guardian').hidden = !e.target.checked; });
+$('cs-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, v = f.elements, u18 = v.under_18.checked, go = f.querySelector('button');
+  const fail = t => { msg('cs-msg', t, 'err'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  if (u18 && (v.photo.checked || v.video.checked) && !(v.guardian_consent.checked && v.guardian_name.value.trim()))
+    return fail('For an under-18, add the parent or guardian’s name and tick that they have also said yes in writing.');
+  go.disabled = true;
+  const { error } = await db.from('consents').insert({
+    kind: 'terms', source: v.source.value, version: 'Photo and video answer',
+    name: v.name.value.trim(), email: v.email.value.trim().toLowerCase() || null,
+    created_at: new Date(v.date.value + 'T12:00:00').toISOString(),
+    under_18: u18, guardian_name: u18 ? v.guardian_name.value.trim() || null : null,
+    guardian_consent: u18 && v.guardian_consent.checked,
+    photo: v.photo.checked, video: v.video.checked, notes: v.notes.value.trim(),
+  });
+  go.disabled = false;
+  if (error) return fail(error.message);
+  f.reset(); $('cs-guardian').hidden = true;
+  msg('cs-msg', 'Saved.', 'ok');
+  loadConsents();
 });
 </script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5fde75a7a3e54255b4dd181e5d51e692"}'></script><!-- End Cloudflare Web Analytics -->

@@ -1404,6 +1404,19 @@ Prepared for DVSA's mandatory instructor code of practice (expected early 2027, 
 
 ---
 
+## 53. Consents Tab in `admin.html` — ✅ 25 December 2026
+
+A searchable record of who has said yes to photos and video, beside the Formspree emails.
+
+- **Table:** `consents` in `d4driving-routes`. Admin-only through RLS `is_admin()`, no anon grants. The newest answer per form and email counts; a new No marks an earlier Yes as withdrawn.
+- **Forms:** `terms.html` and `mock-test.html` post to the Edge Function `consent-submit` (`verify_jwt` off, own origin, honeypot, validation and hourly-cap checks), then email through Formspree. The email's `admin_record` line says if the entry was NOT SAVED, so Robert can add it by hand.
+- **Tab:** search, filter, withdraw photo or video, a 7-day take-down reminder with a count on the tab, and a form for paper or message answers. It does not remove anything from social media.
+- **Also fixed:** the terms form could be sent with a blank name or email; both are now required. The mock test form now shows an error if sending fails.
+- **Privacy Policy:** v1.4 (consent records in Supabase, retention). Service worker `d4driving-v58`.
+- **Source:** ops repo `supabase/consents/`.
+
+---
+
 ## Pending Tasks
 
 | Item | Owner | Notes |
