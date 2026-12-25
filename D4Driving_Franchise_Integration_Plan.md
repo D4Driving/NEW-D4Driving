@@ -1391,6 +1391,18 @@ Numbers unchanged; wording made consistent across the site.
 
 ---
 
+## 52. Photo and Video Consent — drafted 25 December 2026
+
+Prepared for DVSA's mandatory instructor code of practice (expected early 2027, date not confirmed), which bars sharing pupils' images or video without explicit written consent.
+
+- **Terms v2.2:** new clauses 13.5 to 13.10. Consent is optional, separate from accepting the terms, and can be withdrawn at any time.
+- **Acceptance form:** separate Yes/No questions for pass photos and lesson video, both set to No. Under-18s need a parent or guardian to tick as well. Answers arrive in the same Formspree email.
+- **Privacy Policy v1.3:** the dashcam clause no longer rules out consented sharing; new purpose 3.1(i), retention rows, right to withdraw consent, and Formspree and the social platforms listed.
+- **PDFs:** `D4Driving_Terms_And_Conditions_v2.2.pdf` and `D4Driving_Privacy_Policy_v1.3.pdf` replace the older ones in every link. Old PDFs stay online for students who accepted them.
+- Service worker bumped to `d4driving-v56`.
+
+---
+
 ## Pending Tasks
 
 | Item | Owner | Notes |
