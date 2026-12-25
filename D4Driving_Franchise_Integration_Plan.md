@@ -1391,7 +1391,7 @@ Numbers unchanged; wording made consistent across the site.
 
 ---
 
-## 52. Photo and Video Consent — drafted 25 December 2026
+## 52. Photo and Video Consent — ✅ 25 December 2026
 
 Prepared for DVSA's mandatory instructor code of practice (expected early 2027, date not confirmed), which bars sharing pupils' images or video without explicit written consent.
 
