@@ -1417,6 +1417,13 @@ A searchable record of who has said yes to photos and video, beside the Formspre
 
 ---
 
+## 54. YouTube Subscribers: 41,000+ — ✅ 25 December 2026
+
+- Every "37,000+", "37k+", "37K+" and Polish "37 tys." on the site is now 41. The live count was 41,100 that day.
+- Article `dateModified` not bumped, as this is a site-wide sweep. Service worker `d4driving-v59`.
+
+---
+
 ## Pending Tasks
 
 | Item | Owner | Notes |

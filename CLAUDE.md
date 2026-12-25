@@ -77,12 +77,12 @@ Detail belongs in the private ops repo, not here.
   mention him; `rakesh.d4driving.html` forwards to the homepage. Terms/Privacy
   franchisee clauses stay. Robert's Cal.com is authoritative for his availability.
 - **The headline stats live in several places; update them all together.**
-  - **YouTube subscribers:** currently **37,000+** (25 Oct 2026; was 36,000+). It
+  - **YouTube subscribers:** currently **41,000+** (25 Dec 2026; was 37,000+). It
     appears twice in each remaining article (the author bio and the YouTube box),
     including `article-template.html`, plus `index.html` and `mock-test.html`. The
-    homepage hero writes it as `37<span>k+</span>` and the mock test offer box as
-    `37K+`, so search for all three forms. The Polish page's proof row writes it as
-    `37<span>tys.</span>`; it was missed in the Oct sweeps and still said 25 tys.
+    homepage hero writes it as `41<span>k+</span>` and the mock test offer box as
+    `41K+`, so search for all three forms. The Polish page's proof row writes it as
+    `41<span>tys.</span>`; it was missed in the Oct sweeps and still said 25 tys.
     until 1 Nov 2026.
   - **Local passes:** **440+**. **First-time pass rate:** **84%**.
   - Both of those appear in the `index.html` hero (`440<span>+</span>`,
