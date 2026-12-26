@@ -62,7 +62,7 @@ main>.hero{margin-top:0}
 @media(max-width:860px){
 .hero{padding-top:0}
 .hero .ph{position:static;width:100%;height:auto}
-.hero .ph img{height:auto;aspect-ratio:4/3;object-position:50% 25%}
+.hero .ph img{height:auto;max-height:46vh;aspect-ratio:4/3;object-position:50% 25%}
 .ht{width:100%;padding-top:24px}
 .ht p{margin-top:14px;font-size:19px}
 .start{width:calc(100% + 24px);margin:28px -12px 0;padding:30px 26px 34px;border-radius:20px;scroll-margin-top:8px}
