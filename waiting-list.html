@@ -20,311 +20,13 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-
-<style>
-/* ─── TOKENS ─────────────────────────────── */
-:root {
-  --red:        #BD2026;
-  --red-hi:     #d4252c;
-  --red-lo:     rgba(189,32,38,0.08);
-  --red-border: rgba(189,32,38,0.2);
-  --slate:      #2C3E50;
-  --slate-hi:   #374f65;
-  --slate-lo:   rgba(44,62,80,0.06);
-  --slate-mid:  rgba(44,62,80,0.12);
-  --sage:       #8fa3a0;
-  --sage-hi:    #b4c4c1;
-  --bg:         #fbfdff;
-  --bg2:        #f3f7fb;
-  --glass-bg:   rgba(255,255,255,0.9);
-  --glass-border: rgba(226,232,240,0.8);
-  --glass-shadow: 0 20px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.03);
-  --ink:        #2C3E50;
-  --ink-mid:    #536878;
-  --border:     rgba(226,232,240,0.8);
-  --font: 'Plus Jakarta Sans', sans-serif;
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-body { font-family: var(--font); background: var(--bg); color: var(--ink); overflow-x: hidden; line-height: 1.6; }
-img  { display: block; max-width: 100%; }
-a    { color: inherit; text-decoration: none; }
-ul   { list-style: none; }
-
-/* ─── LAYOUT ─────────────────────────────── */
-.wrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
-.sec  { padding: 96px 0; }
-.sec-intro { text-align: center; max-width: 620px; margin: 0 auto 52px; }
-.sec-intro p { color: var(--ink-mid); margin-top: 14px; font-size: 15.5px; }
-
-/* ─── GLASS CARD ─────────────────────────── */
-.glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-  border-radius: 16px;
-}
-
-/* ─── TYPE ───────────────────────────────── */
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 11px; font-weight: 700; letter-spacing: 3px;
-  text-transform: uppercase; color: var(--red); margin-bottom: 14px;
-}
-.eyebrow::before {
-  content: ''; display: block; width: 20px; height: 2px;
-  background: var(--red); flex-shrink: 0; border-radius: 2px;
-}
-h1 { font-size: clamp(40px,6vw,72px); font-weight: 800; line-height: 1.02; letter-spacing: -2px; color: #fff; }
-h2 { font-size: clamp(28px,4vw,48px); font-weight: 800; line-height: 1.08; letter-spacing: -1.5px; color: var(--slate); }
-h3 { font-size: clamp(17px,2vw,22px); font-weight: 700; color: var(--slate); }
-p  { line-height: 1.75; }
-
-/* ─── BUTTONS ────────────────────────────── */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  font-family: var(--font); font-size: 14px; font-weight: 700;
-  padding: 14px 28px; border: none; cursor: pointer; border-radius: 12px;
-  transition: all .22s; white-space: nowrap;
-}
-.btn:hover { transform: translateY(-2px); }
-.btn:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
-.btn-red { background: var(--red); color: #fff; box-shadow: 0 4px 14px rgba(189,32,38,0.25); }
-.btn-red:hover { box-shadow: 0 8px 24px rgba(189,32,38,0.38); background: var(--red-hi); }
-.btn-slate { background: var(--slate); color: #fff; box-shadow: 0 4px 14px rgba(44,62,80,0.2); }
-.btn-slate:hover { box-shadow: 0 8px 24px rgba(44,62,80,0.32); background: var(--slate-hi); }
-.btn-ghost {
-  background: rgba(255,255,255,0.12); color: #fff;
-  border: 1.5px solid rgba(255,255,255,0.3);
-  backdrop-filter: blur(6px);
-}
-.btn-ghost:hover { background: rgba(255,255,255,0.22); }
-.btn-outline { background: transparent; color: var(--slate); border: 1.5px solid var(--border); }
-.btn-outline:hover { border-color: var(--red); color: var(--red); background: var(--red-lo); }
-
-/* ─── NAV ────────────────────────────────── */
-#nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; padding: 12px 0; transition: all .3s; }
-#nav.stuck {
-  background: rgba(251,253,255,0.95);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 1px 0 var(--border), 0 4px 20px rgba(44,62,80,0.06);
-  padding: 0;
-}
-.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-.nav-logo img { height: 42px; width: auto; }
-.nav-links { display: flex; gap: 6px; }
-.nav-links a { font-size: 13px; font-weight: 600; color: var(--ink-mid); padding: 8px 14px; border-radius: 8px; transition: all .2s; }
-.nav-links a:hover { color: var(--slate); background: var(--slate-lo); }
-.nav-links a[aria-current="page"] { color: var(--red); font-weight: 700; }
-#nav:not(.stuck) .nav-links a { color: rgba(255,255,255,0.85); }
-#nav:not(.stuck) .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.1); }
-#nav:not(.stuck) .nav-links a[aria-current="page"] { color: #fff; }
-.nav-right { display: flex; align-items: center; gap: 12px; }
-.burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 8px; }
-.burger span { display: block; width: 22px; height: 2px; background: var(--slate); border-radius: 2px; transition: all .3s; }
-#nav:not(.stuck) .burger span { background: #fff; }
-/* Over the dark hero the logo sits on a white card so its red and slate stay visible.
-   content-box keeps the logo itself the same size; the card is the padding. */
-#nav:not(.stuck) .nav-logo img {
-  box-sizing: content-box; padding: 4px 9px; background: #fff; border-radius: 10px;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
-}
-.burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.burger.open span:nth-child(2) { opacity: 0; }
-.burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-.mobile-nav {
-  display: none; position: fixed; inset: 68px 0 0;
-  background: rgba(251,253,255,0.99); z-index: 899;
-  padding: 24px 28px; flex-direction: column;
-  border-top: 1px solid var(--border); overflow-y: auto;
-}
-.mobile-nav.open { display: flex; }
-.mobile-nav a { font-size: 20px; font-weight: 700; color: var(--slate); padding: 16px 0; border-bottom: 1px solid var(--border); transition: color .2s; }
-.mobile-nav a:hover { color: var(--red); }
-.mobile-nav a[aria-current="page"] { color: var(--red); }
-
-/* ─── HERO ───────────────────────────────── */
-#hero {
-  min-height: 78vh; position: relative;
-  display: flex; align-items: center; overflow: hidden;
-  background: var(--slate); padding-top: 68px;
-}
-.hero-bg {
-  position: absolute; inset: 0;
-  background: url('chr-plus-roof-sign.webp') center 35% / cover no-repeat;
-  filter: brightness(0.14) saturate(0.3);
-}
-.hero-grade {
-  position: absolute; inset: 0;
-  background: linear-gradient(120deg, rgba(44,62,80,0.97) 0%, rgba(44,62,80,0.75) 55%, rgba(44,62,80,0.3) 100%);
-}
-.hero-stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--red); border-radius: 0 2px 2px 0; }
-.hero-content { position: relative; z-index: 2; max-width: 720px; padding: 72px 0; }
-.hero-eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 11px; font-weight: 700; letter-spacing: 3px;
-  text-transform: uppercase; color: var(--sage-hi); margin-bottom: 20px;
-}
-.hero-eyebrow::before { content: ''; display: block; width: 20px; height: 2px; background: var(--sage); border-radius: 2px; }
-.hero-title .gift {
-  display: inline-block; background: var(--red); color: #fff;
-  padding: 0 16px; border-radius: 8px; line-height: 1.15;
-}
-.hero-sub { font-size: 18px; color: rgba(255,255,255,0.82); margin: 22px 0 32px; max-width: 580px; }
-.hero-sub strong { color: #fff; font-weight: 700; }
-.hero-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
-.hero-pill {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
-  padding: 7px 14px; border-radius: 99px;
-  background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85);
-  border: 1px solid rgba(255,255,255,0.18);
-}
-.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-
-/* ─── HERO (shorter) ─────────────────────── */
-#hero.hero-short { min-height: 56vh; }
-
-/* ─── JOIN ───────────────────────────────── */
-#join { background: var(--bg2); }
-.join-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: start; }
-.join-left h2 { margin-bottom: 22px; }
-.join-steps { list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 16px; }
-.join-steps li { counter-increment: s; position: relative; padding-left: 48px; font-size: 15.5px; color: var(--ink); line-height: 1.6; }
-.join-steps li::before {
-  content: counter(s); position: absolute; left: 0; top: -2px;
-  width: 32px; height: 32px; border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--red-lo); border: 1px solid var(--red-border);
-  font-size: 15px; font-weight: 800; color: var(--red);
-}
-.join-note { margin-top: 28px; padding: 18px 20px; border-radius: 14px; background: #fff; border: 1px solid var(--border); }
-.join-note p { font-size: 14px; color: var(--ink-mid); }
-.join-note a, .join-alt a { color: var(--red); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.full-note { padding: 16px 18px; border-radius: 12px; background: #fff; border: 1.5px solid #c9d3de; font-size: 15px; line-height: 1.55; color: var(--ink); margin-bottom: 22px; }
-.join-alt { margin-top: 18px; font-size: 14px; color: var(--ink-mid); }
-
-.wl-form, .wl-done { padding: 34px 32px; }
-.f-field { margin: 0 0 20px; padding: 0; border: 0; min-width: 0; }
-.f-field > label, .f-field legend {
-  display: block; font-size: 14px; font-weight: 700; color: var(--slate); margin-bottom: 8px; padding: 0;
-}
-.opt { font-weight: 500; color: var(--ink-mid); }
-.f-field input[type="text"], .f-field input[type="tel"], .f-field input[type="date"], .f-field textarea {
-  width: 100%; padding: 12px 14px; border-radius: 10px;
-  border: 1.5px solid #c9d3de; background: #fff;
-  font-family: var(--font); font-size: 16px; color: var(--ink);
-  transition: border-color .2s, box-shadow .2s;
-}
-.f-field textarea { resize: vertical; min-height: 84px; }
-.f-field input:focus, .f-field textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(189,32,38,0.15); }
-.f-field [aria-invalid="true"] { border-color: var(--red); }
-.f-hint { font-size: 13px; color: var(--ink-mid); margin-top: 6px; }
-.f-field legend + .f-hint { margin: -4px 0 10px; }
-.f-err { font-size: 13px; font-weight: 600; color: var(--red); margin-top: 6px; }
-.f-err:empty { display: none; }
-
-.choice-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.choice-col { display: grid; gap: 10px; }
-.choice { position: relative; display: block; cursor: pointer; }
-.choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.choice span {
-  display: flex; align-items: center; gap: 10px; min-height: 48px;
-  padding: 11px 14px; border-radius: 10px; border: 1.5px solid #c9d3de; background: #fff;
-  font-size: 14.5px; font-weight: 600; color: var(--ink); transition: border-color .15s, background-color .15s;
-}
-.choice span::before {
-  content: ''; flex-shrink: 0; width: 18px; height: 18px; border: 2px solid #6b7c8c; background: #fff;
-}
-.choice input[type="radio"] + span::before { border-radius: 50%; }
-.choice input[type="checkbox"] + span::before { border-radius: 5px; }
-.choice input:checked + span { border-color: var(--red); background: var(--red-lo); color: var(--slate); }
-.choice input:checked + span::before { border-color: var(--red); background: var(--red); box-shadow: inset 0 0 0 3px #fff; }
-.choice input:focus-visible + span { outline: 3px solid var(--red); outline-offset: 2px; }
-
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-
-.consent-block { margin: 6px 0 22px; padding: 16px 18px; border-radius: 12px; background: var(--slate-lo); border: 1.5px solid var(--slate-mid); }
-.consent-row { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-size: 14px; color: var(--slate); line-height: 1.55; }
-.consent-row input { width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; accent-color: var(--red); }
-.wl-submit { width: 100%; font-size: 15px; padding: 16px; }
-.wl-submit[disabled] { opacity: .7; cursor: wait; transform: none; }
-.wl-status { margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--red); }
-.wl-status:empty { display: none; }
-.wl-status a { color: var(--red); text-decoration: underline; }
-
-.wl-done { text-align: center; }
-.wl-done:focus { outline: none; }
-.wl-done-icon {
-  width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--red); color: #fff; font-size: 30px; font-weight: 800;
-}
-.wl-done h2 { font-size: clamp(26px,3vw,36px); margin-bottom: 12px; }
-.wl-done p { color: var(--ink-mid); font-size: 15.5px; }
-.wl-done .btn { margin-top: 22px; }
-
-/* ─── FOOTER ─────────────────────────────── */
-footer { background: var(--slate); padding: 60px 0 32px; border-top: 1px solid rgba(255,255,255,0.08); }
-.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
-.footer-tag { font-size: 14px; color: rgba(255,255,255,0.7); margin-top: 16px; line-height: 1.7; }
-.footer-h { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 16px; }
-.footer-links { display: flex; flex-direction: column; gap: 10px; }
-.footer-links a { font-size: 14px; color: rgba(255,255,255,0.75); transition: color .2s; }
-.footer-links a:hover { color: #fff; }
-.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.7); }
-.footer-bottom a { color: rgba(255,255,255,0.75); transition: color .2s; }
-.footer-bottom a:hover { color: #fff; }
-
-/* ─── WA FLOAT ───────────────────────────── */
-.wa-float {
-  position: fixed; bottom: 24px; right: 24px; z-index: 800;
-  width: 56px; height: 56px; border-radius: 50%;
-  background: #25d366; display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 6px 20px rgba(37,211,102,0.4);
-  transition: transform .25s, box-shadow .25s;
-}
-.wa-float:hover { transform: translateY(-3px) scale(1.06); box-shadow: 0 10px 28px rgba(37,211,102,0.5); }
-.wa-float svg { width: 28px; height: 28px; fill: #fff; }
-
-/* ─── REVEAL ANIMATION ───────────────────── */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
-.reveal.visible { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .btn:hover { transform: none; }
-}
-
-/* ─── RESPONSIVE ─────────────────────────── */
-@media(max-width:960px){
-  .nav-links { display:none; }
-  .burger{ display:flex; }
-  .join-grid { grid-template-columns: 1fr; gap: 40px; }
-  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
-}
-@media(max-width:640px){
-  .wrap { padding: 0 16px; }
-  .sec { padding: 72px 0; }
-  .wl-form, .wl-done { padding: 26px 20px; }
-  .choice-row { grid-template-columns: 1fr; }
-  .choice-grid { grid-template-columns: 1fr; }
-}
-</style>
 <!-- chrome:head -->
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/chrome.css">
 <script src="/assets/js/chrome.js" defer></script>
 <!-- /chrome:head -->
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/forms.css">
 </head>
 <body>
 <!-- chrome:header -->
@@ -375,155 +77,183 @@ footer { background: var(--slate); padding: 60px 0 32px; border-top: 1px solid r
 </header>
 <div id="site-content" tabindex="-1"></div>
 <!-- /chrome:header -->
-
-
-
-
 <main>
-<!-- ════ HERO ════ -->
-<section id="hero" class="hero-short">
-  <div class="hero-bg"></div>
-  <div class="hero-grade"></div>
-  <div class="hero-stripe"></div>
-  <div class="wrap">
-    <div class="hero-content">
-      <div class="hero-eyebrow">D4Driving · Peterborough</div>
-      <h1 class="hero-title">Join the <span class="gift">waiting list</span></h1>
-      <p class="hero-sub">
-        Robert's diary is busy, but slots come up, often from cancellations.
-        Join the list and <strong>Robert will WhatsApp you when a slot that suits you comes up.</strong>
-      </p>
-      <div class="hero-pills">
-        <span class="hero-pill">💬 WhatsApp when a slot comes up</span>
-        <span class="hero-pill">🆓 Free, no obligation</span>
-        <span class="hero-pill">🚗 Automatic or manual</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════ FORM ════ -->
-<section id="join" class="sec">
-  <div class="wrap">
-    <div class="join-grid">
-      <div class="join-left reveal">
-        <div class="eyebrow">How it works</div>
-        <h2>We'll message you when there's a slot</h2>
-        <ol class="join-steps">
-          <li><strong>Tell us what suits you:</strong> your area, automatic or manual, and the days and times you can do.</li>
-          <li><strong>When a slot comes up</strong> that fits, Robert sends you a WhatsApp message with the day and time.</li>
-          <li><strong>Reply to grab it.</strong> Slots go quickly, so the sooner you reply the better.</li>
-        </ol>
-        <div class="join-note">
-          <p><strong>Your details</strong> are only used to offer you lesson slots. They're kept for up to 3 months and then deleted, and you can ask to be removed at any time. See our <a href="privacy.html">privacy policy</a>.</p>
-        </div>
-        <p class="join-alt">Prefer to talk first? <a href="https://wa.me/447872347686" target="_blank" rel="noopener">Message Robert on WhatsApp</a> or call <a href="tel:07872347686">07872 347686</a>.</p>
-      </div>
-
-      <div class="join-right reveal" style="transition-delay:.1s">
-        <form id="wl-form" class="glass-card wl-form" novalidate>
-          <p class="full-note" id="full-note" hidden><strong>Robert has no free assessment times online for the next few weeks.</strong> Slots do come up, often from cancellations. Join the list and he'll WhatsApp you when one suits.</p>
-          <div class="f-field">
-            <label for="wl-name">Your name</label>
-            <input id="wl-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="wl-name-err">
-            <p class="f-err" id="wl-name-err"></p>
-          </div>
-          <div class="f-field">
-            <label for="wl-phone">Mobile number</label>
-            <input id="wl-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07…" maxlength="20" required aria-describedby="wl-phone-hint wl-phone-err">
-            <p class="f-hint" id="wl-phone-hint">The UK mobile you use for WhatsApp.</p>
-            <p class="f-err" id="wl-phone-err"></p>
-          </div>
-          <div class="f-field">
-            <label for="wl-area">Area or postcode</label>
-            <input id="wl-area" name="area" type="text" autocomplete="postal-code" placeholder="e.g. Stanground or PE2" maxlength="60" required aria-describedby="wl-area-err">
-            <p class="f-err" id="wl-area-err"></p>
-          </div>
-
-          <fieldset class="f-field" aria-describedby="wl-transmission-err">
-            <legend>Automatic or manual?</legend>
-            <div class="choice-row">
-              <label class="choice"><input type="radio" name="transmission" value="automatic"><span>Automatic</span></label>
-              <label class="choice"><input type="radio" name="transmission" value="manual"><span>Manual</span></label>
-              <label class="choice"><input type="radio" name="transmission" value="either"><span>Either</span></label>
-            </div>
-            <p class="f-err" id="wl-transmission-err"></p>
-          </fieldset>
-
-          <fieldset class="f-field" aria-describedby="wl-times-hint wl-times-err">
-            <legend>When can you do lessons?</legend>
-            <p class="f-hint" id="wl-times-hint">Tick all that suit you.</p>
-            <div class="choice-grid">
-              <label class="choice"><input type="checkbox" name="times" value="weekday_morning"><span>Weekday mornings</span></label>
-              <label class="choice"><input type="checkbox" name="times" value="weekday_afternoon"><span>Weekday afternoons</span></label>
-              <label class="choice"><input type="checkbox" name="times" value="weekday_evening"><span>Weekday evenings</span></label>
-              <label class="choice"><input type="checkbox" name="times" value="saturday"><span>Saturdays</span></label>
-            </div>
-            <p class="f-err" id="wl-times-err"></p>
-          </fieldset>
-
-          <fieldset class="f-field" aria-describedby="wl-experience-err">
-            <legend>Your driving so far</legend>
-            <div class="choice-col">
-              <label class="choice"><input type="radio" name="experience" value="beginner"><span>Complete beginner</span></label>
-              <label class="choice"><input type="radio" name="experience" value="some"><span>I've had some lessons</span></label>
-              <label class="choice"><input type="radio" name="experience" value="nearly"><span>Nearly test-ready</span></label>
-            </div>
-            <p class="f-err" id="wl-experience-err"></p>
-          </fieldset>
-
-          <div class="f-field">
-            <label for="wl-test">Test date, if you've booked one <span class="opt">(optional)</span></label>
-            <input id="wl-test" name="test_date" type="date" aria-describedby="wl-test-err">
-            <p class="f-err" id="wl-test-err"></p>
-          </div>
-          <div class="f-field">
-            <label for="wl-msg">Anything else? <span class="opt">(optional)</span></label>
-            <textarea id="wl-msg" name="message" maxlength="500" rows="3" placeholder="e.g. I can only do after 4pm on weekdays"></textarea>
-          </div>
-
-          <!-- Spam trap: hidden from people, filled in by bots -->
-          <div class="hp" aria-hidden="true">
-            <label for="wl-website">Leave this empty</label>
-            <input id="wl-website" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
-
-          <div class="consent-block">
-            <label class="consent-row">
-              <input type="checkbox" id="wl-consent" name="consent" aria-describedby="wl-consent-err">
-              <span>I'm happy for Robert to contact me on WhatsApp about lesson slots. My details are kept for up to 3 months.</span>
-            </label>
-            <p class="f-err" id="wl-consent-err"></p>
-          </div>
-
-          <button type="submit" class="btn btn-red wl-submit" id="wl-submit">Join the waiting list</button>
-          <p class="wl-status" id="wl-status" role="alert"></p>
-        </form>
-
-        <div class="glass-card wl-done" id="wl-done" hidden tabindex="-1">
-          <div class="wl-done-icon" aria-hidden="true">✓</div>
-          <h2>You're on the list</h2>
-          <p>Robert will WhatsApp you when a suitable slot comes up. Keep an eye on your messages: slots tend to go quickly.</p>
-          <p class="join-alt">Need to change something? Just fill in the form again with the same mobile number and your entry will be updated.</p>
-          <a href="/book.html" class="btn btn-outline">Back to free slots</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="w ph1"><h1>Join the waiting list</h1>
+<p>Robert's diary is busy, but slots come up, often from cancellations. Join the list and <strong>Robert will WhatsApp you when a slot that suits you comes up.</strong></p>
+<ul class="ticks row"><li>WhatsApp when a slot comes up</li><li>Free, no obligation</li><li>Automatic or manual</li></ul></div>
+<section class="w beside" id="join"><div>
+<h2>We'll message you when there's a slot</h2>
+<ol class="steps">
+<li><strong>Tell us what suits you:</strong> your area, automatic or manual, and the days and times you can do.</li>
+<li><strong>When a slot comes up</strong> that fits, Robert sends you a WhatsApp message with the day and time.</li>
+<li><strong>Reply to grab it.</strong> Slots go quickly, so the sooner you reply the better.</li></ol>
+<div class="text"><p><strong>Your details</strong> are only used to offer you lesson slots. They're kept for up to 3 months and then deleted, and you can ask to be removed at any time. See our <a href="privacy.html">privacy policy</a>.</p>
+<p>Prefer to talk first? <a href="https://wa.me/447872347686" target="_blank" rel="noopener">Message Robert on WhatsApp</a> or call <a href="tel:07872347686">07872 347686</a>.</p></div></div>
+<div>
+<form id="wl-form" class="form" novalidate>
+<p class="note" id="full-note" hidden><strong>Robert has no free assessment times online for the next few weeks.</strong> Slots do come up, often from cancellations. Join the list and he'll WhatsApp you when one suits.</p>
+<div class="f-field">
+<label for="wl-name">Your name</label>
+<input id="wl-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="wl-name-err">
+<p class="f-err" id="wl-name-err"></p>
+</div>
+<div class="f-field">
+<label for="wl-phone">Mobile number</label>
+<input id="wl-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07…" maxlength="20" required aria-describedby="wl-phone-hint wl-phone-err">
+<p class="f-hint" id="wl-phone-hint">The UK mobile you use for WhatsApp.</p>
+<p class="f-err" id="wl-phone-err"></p>
+</div>
+<div class="f-field">
+<label for="wl-area">Area or postcode</label>
+<input id="wl-area" name="area" type="text" autocomplete="postal-code" placeholder="e.g. Stanground or PE2" maxlength="60" required aria-describedby="wl-area-err">
+<p class="f-err" id="wl-area-err"></p>
+</div>
+<fieldset class="f-field" aria-describedby="wl-transmission-err">
+<legend>Automatic or manual?</legend>
+<div class="choice-row">
+<label class="choice"><input type="radio" name="transmission" value="automatic"><span>Automatic</span></label>
+<label class="choice"><input type="radio" name="transmission" value="manual"><span>Manual</span></label>
+<label class="choice"><input type="radio" name="transmission" value="either"><span>Either</span></label>
+</div>
+<p class="f-err" id="wl-transmission-err"></p>
+</fieldset>
+<fieldset class="f-field" aria-describedby="wl-times-hint wl-times-err">
+<legend>When can you do lessons?</legend>
+<p class="f-hint" id="wl-times-hint">Tick all that suit you.</p>
+<div class="choice-grid">
+<label class="choice"><input type="checkbox" name="times" value="weekday_morning"><span>Weekday mornings</span></label>
+<label class="choice"><input type="checkbox" name="times" value="weekday_afternoon"><span>Weekday afternoons</span></label>
+<label class="choice"><input type="checkbox" name="times" value="weekday_evening"><span>Weekday evenings</span></label>
+<label class="choice"><input type="checkbox" name="times" value="saturday"><span>Saturdays</span></label>
+</div>
+<p class="f-err" id="wl-times-err"></p>
+</fieldset>
+<fieldset class="f-field" aria-describedby="wl-experience-err">
+<legend>Your driving so far</legend>
+<div class="choice-col">
+<label class="choice"><input type="radio" name="experience" value="beginner"><span>Complete beginner</span></label>
+<label class="choice"><input type="radio" name="experience" value="some"><span>I've had some lessons</span></label>
+<label class="choice"><input type="radio" name="experience" value="nearly"><span>Nearly test-ready</span></label>
+</div>
+<p class="f-err" id="wl-experience-err"></p>
+</fieldset>
+<div class="f-field">
+<label for="wl-test">Test date, if you've booked one <span class="opt">(optional)</span></label>
+<input id="wl-test" name="test_date" type="date" aria-describedby="wl-test-err">
+<p class="f-err" id="wl-test-err"></p>
+</div>
+<div class="f-field">
+<label for="wl-msg">Anything else? <span class="opt">(optional)</span></label>
+<textarea id="wl-msg" name="message" maxlength="500" rows="3" placeholder="e.g. I can only do after 4pm on weekdays"></textarea>
+</div>
+<!-- Spam trap: hidden from people, filled in by bots -->
+<div class="hp" aria-hidden="true">
+<label for="wl-website">Leave this empty</label>
+<input id="wl-website" name="website" type="text" tabindex="-1" autocomplete="off">
+</div>
+<div class="consent-block">
+<label class="consent-row">
+<input type="checkbox" id="wl-consent" name="consent" aria-describedby="wl-consent-err">
+<span>I'm happy for Robert to contact me on WhatsApp about lesson slots. My details are kept for up to 3 months.</span>
+</label>
+<p class="f-err" id="wl-consent-err"></p>
+</div>
+<button type="submit" class="btn" id="wl-submit">Join the waiting list</button>
+<p class="status" id="wl-status" role="alert"></p>
+</form>
+<div class="form" id="wl-done" hidden tabindex="-1">
+<h2>You're on the list</h2>
+<p>Robert will WhatsApp you when a suitable slot comes up. Keep an eye on your messages: slots tend to go quickly.</p>
+<p>Need to change something? Just fill in the form again with the same mobile number and your entry will be updated.</p>
+<p class="acts"><a class="btn alt" href="/book.html">Back to free slots</a></p>
+</div>
+</div></section>
 </main>
-
-
-
-<script>
-
-
-// ── Reveal on scroll ──
-const ro = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
-</script>
+<!-- chrome:footer -->
+<footer class="site-c site-foot"><div class="site-w site-cols">
+<div><p class="site-name">D4Driving School of Motoring</p>
+<p>Peterborough</p>
+<ul><li><a href="tel:07872347686">07872 347686</a></li>
+<li><a href="https://wa.me/447872347686" target="_blank" rel="noopener">WhatsApp</a></li>
+<li><a href="mailto:info@d4driving.co.uk">info@d4driving.co.uk</a></li></ul>
+<p class="site-soc"><a href="https://www.youtube.com/@d4drivingSOM" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@d4drivingsom" target="_blank" rel="noopener">TikTok</a></p></div>
+<div><h2>Lessons</h2><ul>
+<li><a href="/book-assessment.html">Your first assessment</a></li>
+<li><a href="/driving-lessons.html#manual">Manual lessons</a></li>
+<li><a href="/driving-lessons.html#automatic">Automatic lessons</a></li>
+<li><a href="/driving-lessons.html#test-preparation">Test preparation</a></li>
+<li><a href="/driving-lessons.html#semi-intensive">Semi-intensive course</a></li>
+<li><a href="/book.html">Book your next lesson</a></li>
+<li><a href="/waiting-list.html" aria-current="page">Waiting list</a></li>
+<li><a href="/nauka-jazdy-peterborough.html">Lekcje po polsku</a></li>
+<li><a href="/prices.html">Prices</a></li>
+</ul></div>
+<div><h2>Free help</h2><ul>
+<li><a href="/theory-quiz.html">Theory quiz</a></li>
+<li><a href="/ready-check.html">Are you test-ready?</a></li>
+<li><a href="/routes.html">Test routes</a></li>
+<li><a href="/manoeuvres-quiz.html">Manoeuvres quiz</a></li>
+<li><a href="/mock-test.html">Free mock test</a></li>
+<li><a href="/starter-pack.html">Starter pack</a></li>
+<li><a href="/blog.html">Driving tips</a></li>
+<li><a href="https://www.youtube.com/@d4drivingSOM" target="_blank" rel="noopener">YouTube channel</a></li>
+<li><a href="https://www.tiktok.com/@d4drivingsom" target="_blank" rel="noopener">TikTok</a></li>
+</ul></div>
+<div><h2>About</h2><ul>
+<li><a href="/instructors.html#robert">Robert</a></li>
+<li><a href="/stuart-janiak.html">Stuart</a></li>
+<li><a href="/driving-lessons.html#cars">The cars</a></li>
+<li><a href="/driving-lessons.html#areas">Areas we cover</a></li>
+<li><a href="/questions.html">Questions and answers</a></li>
+<li><a href="/questions.html#contact">Contact</a></li>
+<li><a href="/gift-cards.html">Gift cards</a></li>
+<li><a href="/reviews.html">Reviews</a></li>
+<li><a href="/terms.html">Terms</a></li>
+<li><a href="/privacy.html">Privacy</a></li>
+</ul></div>
+</div></footer>
+<div class="site-c site-sheet" id="site-more" role="dialog" aria-label="Menu" hidden><div class="site-sheet-top"><strong>Where to?</strong><button type="button" data-close>Close</button></div>
+<div class="site-panel"><ul class="site-one"><li><a href="/routes.html">Test routes<small>27 filmed drives</small></a></li></ul>
+<details open><summary>Lessons</summary><ul>
+<li><a href="/book-assessment.html">Your first assessment<small>90 minutes, £45</small></a></li>
+<li><a href="/driving-lessons.html#manual">Manual lessons<small>Toyota Aygo X or Mini</small></a></li>
+<li><a href="/driving-lessons.html#automatic">Automatic lessons<small>Electric Toyota C-HR+</small></a></li>
+<li><a href="/driving-lessons.html#test-preparation">Test preparation<small>4 hours, £160</small></a></li>
+<li><a href="/driving-lessons.html#semi-intensive">Semi-intensive course<small>21.5 hours, £840</small></a></li>
+<li><a href="/book.html">Book your next lesson<small>For current learners</small></a></li>
+<li><a href="/waiting-list.html" aria-current="page">Waiting list<small>Hear when a time comes up</small></a></li>
+<li><a href="/nauka-jazdy-peterborough.html">Lekcje po polsku<small>Nauka jazdy z Robertem</small></a></li>
+</ul></details>
+<details><summary>Free help</summary><ul>
+<li><a href="/theory-quiz.html">Theory quiz<small>Practice questions</small></a></li>
+<li><a href="/ready-check.html">Are you test-ready?<small>Two-minute check</small></a></li>
+<li><a href="/routes.html">Test routes<small>27 filmed drives</small></a></li>
+<li><a href="/manoeuvres-quiz.html">Manoeuvres quiz<small>Bay parking and more</small></a></li>
+<li><a href="/mock-test.html">Free mock test<small>Filmed, selected Mondays</small></a></li>
+<li><a href="/starter-pack.html">Starter pack<small>Free PDF</small></a></li>
+<li><a href="/blog.html">Driving tips<small>74 articles</small></a></li>
+<li><a href="https://www.youtube.com/@d4drivingSOM" target="_blank" rel="noopener">YouTube channel<small>41,000+ subscribers</small></a></li>
+<li><a href="https://www.tiktok.com/@d4drivingsom" target="_blank" rel="noopener">TikTok<small>@d4drivingsom</small></a></li>
+</ul></details>
+<details><summary>About</summary><ul>
+<li><a href="/instructors.html#robert">Robert<small>Instructor since 2017</small></a></li>
+<li><a href="/stuart-janiak.html">Stuart<small>Trainee instructor</small></a></li>
+<li><a href="/driving-lessons.html#cars">The cars<small>Two Toyotas and a Mini</small></a></li>
+<li><a href="/driving-lessons.html#areas">Areas we cover<small>Peterborough and nearby</small></a></li>
+<li><a href="/questions.html">Questions and answers<small>Prices, areas, booking</small></a></li>
+<li><a href="/questions.html#contact">Contact<small>WhatsApp or call</small></a></li>
+<li><a href="/gift-cards.html">Gift cards<small>For lessons and blocks</small></a></li>
+</ul></details>
+<ul class="site-one"><li><a href="/reviews.html">Reviews<small>5.0 on Google</small></a></li>
+<li><a href="tel:07872347686">Call<small>07872 347686</small></a></li></ul></div></div>
+<nav class="site-c site-tabs" aria-label="Main, phone">
+<a href="/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+<a href="/prices.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M18 7a4 4 0 0 0-7.6 1.7V20M7 13h7M7 20h11"/></svg>Prices</a>
+<a class="site-go" href="/book-assessment.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Book</a>
+<a href="https://wa.me/447872347686" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>WhatsApp</a>
+<button type="button" data-menu="site-more"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button>
+</nav>
+<!-- /chrome:footer -->
 <script>
 // ── Waiting list form ── posts to the waitlist-join Supabase Edge Function.
 // Plan and rules: ops repo plans/2026-10-22-waiting-list.md
@@ -637,90 +367,5 @@ document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));}</script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5fde75a7a3e54255b4dd181e5d51e692"}'></script><!-- End Cloudflare Web Analytics -->
-<!-- chrome:footer -->
-<footer class="site-c site-foot"><div class="site-w site-cols">
-<div><p class="site-name">D4Driving School of Motoring</p>
-<p>Peterborough</p>
-<ul><li><a href="tel:07872347686">07872 347686</a></li>
-<li><a href="https://wa.me/447872347686" target="_blank" rel="noopener">WhatsApp</a></li>
-<li><a href="mailto:info@d4driving.co.uk">info@d4driving.co.uk</a></li></ul>
-<p class="site-soc"><a href="https://www.youtube.com/@d4drivingSOM" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@d4drivingsom" target="_blank" rel="noopener">TikTok</a></p></div>
-<div><h2>Lessons</h2><ul>
-<li><a href="/book-assessment.html">Your first assessment</a></li>
-<li><a href="/driving-lessons.html#manual">Manual lessons</a></li>
-<li><a href="/driving-lessons.html#automatic">Automatic lessons</a></li>
-<li><a href="/driving-lessons.html#test-preparation">Test preparation</a></li>
-<li><a href="/driving-lessons.html#semi-intensive">Semi-intensive course</a></li>
-<li><a href="/book.html">Book your next lesson</a></li>
-<li><a href="/waiting-list.html" aria-current="page">Waiting list</a></li>
-<li><a href="/nauka-jazdy-peterborough.html">Lekcje po polsku</a></li>
-<li><a href="/prices.html">Prices</a></li>
-</ul></div>
-<div><h2>Free help</h2><ul>
-<li><a href="/theory-quiz.html">Theory quiz</a></li>
-<li><a href="/ready-check.html">Are you test-ready?</a></li>
-<li><a href="/routes.html">Test routes</a></li>
-<li><a href="/manoeuvres-quiz.html">Manoeuvres quiz</a></li>
-<li><a href="/mock-test.html">Free mock test</a></li>
-<li><a href="/starter-pack.html">Starter pack</a></li>
-<li><a href="/blog.html">Driving tips</a></li>
-<li><a href="https://www.youtube.com/@d4drivingSOM" target="_blank" rel="noopener">YouTube channel</a></li>
-<li><a href="https://www.tiktok.com/@d4drivingsom" target="_blank" rel="noopener">TikTok</a></li>
-</ul></div>
-<div><h2>About</h2><ul>
-<li><a href="/instructors.html#robert">Robert</a></li>
-<li><a href="/stuart-janiak.html">Stuart</a></li>
-<li><a href="/driving-lessons.html#cars">The cars</a></li>
-<li><a href="/driving-lessons.html#areas">Areas we cover</a></li>
-<li><a href="/questions.html">Questions and answers</a></li>
-<li><a href="/questions.html#contact">Contact</a></li>
-<li><a href="/gift-cards.html">Gift cards</a></li>
-<li><a href="/reviews.html">Reviews</a></li>
-<li><a href="/terms.html">Terms</a></li>
-<li><a href="/privacy.html">Privacy</a></li>
-</ul></div>
-</div></footer>
-<div class="site-c site-sheet" id="site-more" role="dialog" aria-label="Menu" hidden><div class="site-sheet-top"><strong>Where to?</strong><button type="button" data-close>Close</button></div>
-<div class="site-panel"><ul class="site-one"><li><a href="/routes.html">Test routes<small>27 filmed drives</small></a></li></ul>
-<details open><summary>Lessons</summary><ul>
-<li><a href="/book-assessment.html">Your first assessment<small>90 minutes, £45</small></a></li>
-<li><a href="/driving-lessons.html#manual">Manual lessons<small>Toyota Aygo X or Mini</small></a></li>
-<li><a href="/driving-lessons.html#automatic">Automatic lessons<small>Electric Toyota C-HR+</small></a></li>
-<li><a href="/driving-lessons.html#test-preparation">Test preparation<small>4 hours, £160</small></a></li>
-<li><a href="/driving-lessons.html#semi-intensive">Semi-intensive course<small>21.5 hours, £840</small></a></li>
-<li><a href="/book.html">Book your next lesson<small>For current learners</small></a></li>
-<li><a href="/waiting-list.html" aria-current="page">Waiting list<small>Hear when a time comes up</small></a></li>
-<li><a href="/nauka-jazdy-peterborough.html">Lekcje po polsku<small>Nauka jazdy z Robertem</small></a></li>
-</ul></details>
-<details><summary>Free help</summary><ul>
-<li><a href="/theory-quiz.html">Theory quiz<small>Practice questions</small></a></li>
-<li><a href="/ready-check.html">Are you test-ready?<small>Two-minute check</small></a></li>
-<li><a href="/routes.html">Test routes<small>27 filmed drives</small></a></li>
-<li><a href="/manoeuvres-quiz.html">Manoeuvres quiz<small>Bay parking and more</small></a></li>
-<li><a href="/mock-test.html">Free mock test<small>Filmed, selected Mondays</small></a></li>
-<li><a href="/starter-pack.html">Starter pack<small>Free PDF</small></a></li>
-<li><a href="/blog.html">Driving tips<small>74 articles</small></a></li>
-<li><a href="https://www.youtube.com/@d4drivingSOM" target="_blank" rel="noopener">YouTube channel<small>41,000+ subscribers</small></a></li>
-<li><a href="https://www.tiktok.com/@d4drivingsom" target="_blank" rel="noopener">TikTok<small>@d4drivingsom</small></a></li>
-</ul></details>
-<details><summary>About</summary><ul>
-<li><a href="/instructors.html#robert">Robert<small>Instructor since 2017</small></a></li>
-<li><a href="/stuart-janiak.html">Stuart<small>Trainee instructor</small></a></li>
-<li><a href="/driving-lessons.html#cars">The cars<small>Two Toyotas and a Mini</small></a></li>
-<li><a href="/driving-lessons.html#areas">Areas we cover<small>Peterborough and nearby</small></a></li>
-<li><a href="/questions.html">Questions and answers<small>Prices, areas, booking</small></a></li>
-<li><a href="/questions.html#contact">Contact<small>WhatsApp or call</small></a></li>
-<li><a href="/gift-cards.html">Gift cards<small>For lessons and blocks</small></a></li>
-</ul></details>
-<ul class="site-one"><li><a href="/reviews.html">Reviews<small>5.0 on Google</small></a></li>
-<li><a href="tel:07872347686">Call<small>07872 347686</small></a></li></ul></div></div>
-<nav class="site-c site-tabs" aria-label="Main, phone">
-<a href="/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
-<a href="/prices.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M18 7a4 4 0 0 0-7.6 1.7V20M7 13h7M7 20h11"/></svg>Prices</a>
-<a class="site-go" href="/book-assessment.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Book</a>
-<a href="https://wa.me/447872347686" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>WhatsApp</a>
-<button type="button" data-menu="site-more"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button>
-</nav>
-<!-- /chrome:footer -->
 </body>
 </html>

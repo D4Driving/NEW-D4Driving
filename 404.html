@@ -7,11 +7,9 @@
 <meta name="description" content="This page has moved or no longer exists. Find lesson prices, availability, driving tips and the free mock test at D4Driving School of Motoring.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.png">
-
 <!-- GitHub Pages serves this page for any missing address, at that address,
      so every link and asset here is root-relative ("/…"): a relative link
      would resolve against the dead address's folder (/post/…) and break. -->
-
 <script id="old-address-forwarder">
 /* Old Wix addresses forward to the page that replaced them. Listed moves go
    straight there; any /service-page/… goes to the price table; any other
@@ -52,11 +50,9 @@
   var path;
   try { path = decodeURIComponent(location.pathname); } catch (e) { return; }
   path = path.toLowerCase().replace(/\/+$/, '').replace(/\.html$/, '');
-
   if (MOVED[path]) { location.replace(MOVED[path]); return; }
   if (/^\/service-page\/[^\/]+$/.test(path)) { location.replace('/prices.html'); return; }
   if (path === '/blog' || path.indexOf('/blog/') === 0) { location.replace('/blog.html'); return; }
-
   var post = /^\/post\/([a-z0-9-]+)$/.exec(path);
   if (post && typeof fetch === 'function') {
     var page = '/' + post[1] + '.html';
@@ -66,198 +62,12 @@
   }
 })();
 </script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-/* ─── TOKENS ─────────────────────────────── */
-:root {
-  --red:        #BD2026;
-  --red-hi:     #d4252c;
-  --red-lo:     rgba(189,32,38,0.08);
-  --slate:      #2C3E50;
-  --slate-lo:   rgba(44,62,80,0.06);
-  --sage:       #8fa3a0;
-  --sage-hi:    #b4c4c1;
-  --bg:         #fbfdff;
-  --bg2:        #f3f7fb;
-  --glass-bg:   rgba(255,255,255,0.9);
-  --glass-border: rgba(226,232,240,0.8);
-  --glass-shadow: 0 20px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.03);
-  --ink:        #2C3E50;
-  --ink-mid:    #536878;
-  --border:     rgba(226,232,240,0.8);
-  --font: 'Plus Jakarta Sans', sans-serif;
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-body { font-family: var(--font); background: var(--bg); color: var(--ink); overflow-x: hidden; line-height: 1.6; }
-img  { display: block; max-width: 100%; }
-a    { color: inherit; text-decoration: none; }
-ul   { list-style: none; }
-
-/* ─── ACCESSIBILITY ──────────────────────── */
-.skip-link {
-  position: absolute; left: 16px; top: -100px; z-index: 1000;
-  background: var(--slate); color: #fff; padding: 10px 16px;
-  border-radius: 8px; font-weight: 700; font-size: 14px;
-}
-.skip-link:focus { top: 16px; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 6px; }
-#nav:not(.stuck) a:focus-visible, #nav:not(.stuck) button:focus-visible,
-#page-header a:focus-visible, footer a:focus-visible, .skip-link:focus-visible { outline-color: #fff; }
-
-/* ─── LAYOUT ─────────────────────────────── */
-.wrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
-.sec  { padding: 64px 0 80px; }
-
-/* ─── NAV ────────────────────────────────── */
-#nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; padding: 12px 0; transition: all .3s; }
-#nav.stuck {
-  background: rgba(251,253,255,0.95); backdrop-filter: blur(16px);
-  box-shadow: 0 1px 0 var(--border), 0 4px 20px rgba(44,62,80,0.06); padding: 0;
-}
-.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-.nav-logo img { height: 42px; width: auto; }
-.nav-links { display: flex; gap: 6px; }
-.nav-links a { font-size: 13px; font-weight: 600; color: var(--ink-mid); padding: 8px 14px; border-radius: 8px; transition: all .2s; }
-.nav-links a:hover { color: var(--slate); background: var(--slate-lo); }
-/* Over the dark header the links are light, so they can be read before scrolling */
-#nav:not(.stuck) .nav-links a { color: rgba(255,255,255,0.85); }
-#nav:not(.stuck) .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.1); }
-.nav-right { display: flex; align-items: center; gap: 12px; }
-.burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 8px; }
-.burger span { display: block; width: 22px; height: 2px; background: var(--slate); border-radius: 2px; transition: all .3s; }
-#nav:not(.stuck) .burger span { background: #fff; }
-/* Over the dark hero the logo sits on a white card so its red and slate stay visible.
-   content-box keeps the logo itself the same size; the card is the padding. */
-#nav:not(.stuck) .nav-logo img {
-  box-sizing: content-box; padding: 4px 9px; background: #fff; border-radius: 10px;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
-}
-.burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.burger.open span:nth-child(2) { opacity: 0; }
-.burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-.mobile-nav {
-  display: none; position: fixed; inset: 68px 0 0;
-  background: rgba(251,253,255,0.99); z-index: 899;
-  padding: 24px 28px; flex-direction: column;
-  border-top: 1px solid var(--border); overflow-y: auto;
-}
-.mobile-nav.open { display: flex; }
-.mobile-nav a { font-size: 20px; font-weight: 700; color: var(--slate); padding: 16px 0; border-bottom: 1px solid var(--border); transition: color .2s; }
-.mobile-nav a:hover { color: var(--red); }
-
-/* ─── PAGE HEADER ────────────────────────── */
-#page-header {
-  background: var(--slate); padding: 136px 0 72px;
-  position: relative; overflow: hidden;
-}
-#page-header::before {
-  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
-  width: 4px; background: var(--red); border-radius: 0 2px 2px 0;
-}
-.page-header-eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 11px; font-weight: 700; letter-spacing: 3px;
-  text-transform: uppercase; color: var(--sage-hi); margin-bottom: 16px;
-}
-.page-header-eyebrow::before { content: ''; display: block; width: 20px; height: 2px; background: var(--sage); border-radius: 2px; }
-#page-header h1 { font-size: clamp(36px,5vw,60px); font-weight: 800; line-height: 1.05; letter-spacing: -1.5px; color: #fff; margin-bottom: 14px; }
-#page-header p { font-size: 17px; color: rgba(255,255,255,0.75); max-width: 540px; }
-
-/* ─── WHERE NEXT ─────────────────────────── */
-.next-h {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 11px; font-weight: 700; letter-spacing: 3px;
-  text-transform: uppercase; color: var(--red); margin-bottom: 20px;
-}
-.next-h::before { content: ''; display: block; width: 20px; height: 2px; background: var(--red); border-radius: 2px; }
-/* Four page cards in a row, then the WhatsApp card as a full-width strip */
-.next-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.next-grid .wide { grid-column: 1 / -1; }
-.next-card.wa { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; }
-.next-card {
-  display: flex; flex-direction: column; gap: 6px; height: 100%;
-  padding: 22px 22px 20px; border-radius: 16px;
-  background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
-  transition: transform .22s, border-color .22s, box-shadow .22s;
-}
-.next-card:hover { transform: translateY(-3px); border-color: rgba(189,32,38,0.35); box-shadow: 0 16px 30px -8px rgba(44,62,80,0.18); }
-.next-title { font-size: 17px; font-weight: 800; color: var(--slate); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.next-title .arrow { color: var(--red); font-size: 18px; transition: transform .22s; }
-.next-card:hover .arrow { transform: translateX(3px); }
-.next-desc { font-size: 14px; color: var(--ink-mid); line-height: 1.55; }
-.next-card.wa { background: var(--slate); border-color: var(--slate); }
-.next-card.wa .next-title { color: #fff; }
-.next-card.wa .next-desc { color: rgba(255,255,255,0.8); }
-.next-card.wa .arrow { color: #fff; }
-.next-more { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 15px; color: var(--ink-mid); }
-.next-more a { color: var(--slate); font-weight: 700; border-bottom: 2px solid rgba(189,32,38,0.35); padding-bottom: 1px; }
-.next-more a:hover { color: var(--red); border-color: var(--red); }
-
-/* ─── FOOTER ─────────────────────────────── */
-footer { background: var(--slate); padding: 60px 0 32px; }
-.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
-.footer-tag { font-size: 14px; color: rgba(255,255,255,0.7); margin-top: 16px; line-height: 1.7; }
-.footer-h { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 16px; }
-.footer-links { display: flex; flex-direction: column; gap: 10px; }
-.footer-links a { font-size: 14px; color: rgba(255,255,255,0.75); transition: color .2s; }
-.footer-links a:hover { color: #fff; }
-.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.7); }
-.footer-bottom a { color: rgba(255,255,255,0.75); transition: color .2s; }
-.footer-bottom a:hover { color: #fff; }
-
-/* ─── WA FLOAT ───────────────────────────── */
-.wa-float {
-  position: fixed; bottom: 24px; right: 24px; z-index: 800;
-  width: 56px; height: 56px; border-radius: 50%;
-  background: #25d366; display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 6px 20px rgba(37,211,102,0.4); transition: transform .25s;
-}
-.wa-float:hover { transform: translateY(-3px) scale(1.06); }
-.wa-float svg { width: 28px; height: 28px; fill: #fff; }
-#btt {
-  position: fixed; bottom: 92px; right: 24px; z-index: 800;
-  width: 44px; height: 44px; border-radius: 12px;
-  background: var(--glass-bg); backdrop-filter: blur(10px);
-  border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
-  font-size: 16px; cursor: pointer; color: var(--slate); font-family: var(--font);
-  display: none; align-items: center; justify-content: center; transition: all .2s;
-}
-#btt:hover { background: var(--red); color: #fff; border-color: var(--red); }
-
-/* ─── RESPONSIVE ─────────────────────────── */
-@media(max-width:980px){
-  .next-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media(max-width:900px){
-  .nav-links { display: none; }
-  .burger { display: flex; }
-  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
-}
-@media(max-width:600px){
-  .next-grid { grid-template-columns: 1fr; }
-}
-@media(max-width:560px){
-  #page-header { padding: 112px 0 56px; }
-  .sec { padding: 48px 0 64px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; }
-  .next-card:hover, .next-card:hover .arrow, .wa-float:hover { transform: none; }
-}
-</style>
 <!-- chrome:head -->
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/chrome.css">
 <script src="/assets/js/chrome.js" defer></script>
 <!-- /chrome:head -->
+<link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
 <!-- chrome:header -->
@@ -308,75 +118,19 @@ footer { background: var(--slate); padding: 60px 0 32px; }
 </header>
 <div id="site-content" tabindex="-1"></div>
 <!-- /chrome:header -->
-
-
-
-
-<main id="main">
-
-<!-- ════ PAGE HEADER ════ -->
-<section id="page-header">
-  <div class="wrap">
-    <div class="page-header-eyebrow">Page not found (404)</div>
-    <h1>Wrong turn?</h1>
-    <p>The page you're looking for has moved or no longer exists. Here's where to go next.</p>
-  </div>
-</section>
-
-<!-- ════ WHERE NEXT ════ -->
-<section class="sec" aria-labelledby="next-heading">
-  <div class="wrap">
-    <h2 class="next-h" id="next-heading">Where to go next</h2>
-    <ul class="next-grid">
-      <li>
-        <a class="next-card" href="/prices.html">
-          <span class="next-title">Lesson prices <span class="arrow" aria-hidden="true">→</span></span>
-          <span class="next-desc">Assessment, single lessons, block bookings and test preparation.</span>
-        </a>
-      </li>
-      <li>
-        <a class="next-card" href="/book.html">
-          <span class="next-title">Check availability &amp; book <span class="arrow" aria-hidden="true">→</span></span>
-          <span class="next-desc">See the next free lesson slots and book online.</span>
-        </a>
-      </li>
-      <li>
-        <a class="next-card" href="/blog.html">
-          <span class="next-title">Driving tips <span class="arrow" aria-hidden="true">→</span></span>
-          <span class="next-desc">Guides for learners, from first lessons to test day.</span>
-        </a>
-      </li>
-      <li>
-        <a class="next-card" href="/mock-test.html">
-          <span class="next-title">Free mock test <span class="arrow" aria-hidden="true">→</span></span>
-          <span class="next-desc">A free mock driving test in Peterborough, filmed for our YouTube channel.</span>
-        </a>
-      </li>
-      <li class="wide">
-        <a class="next-card wa" href="https://wa.me/447872347686" target="_blank" rel="noopener">
-          <span class="next-title">WhatsApp Robert <span class="arrow" aria-hidden="true">→</span></span>
-          <span class="next-desc">Ask a question or check a date. Opens WhatsApp in a new tab.</span>
-        </a>
-      </li>
-    </ul>
-    <div class="next-more">
-      <p>Or call <a href="tel:07872347686">07872 347686</a></p>
-      <p lang="pl"><a href="/nauka-jazdy-peterborough.html"><span aria-hidden="true">🇵🇱 </span>Nauka jazdy w Peterborough po polsku</a></p>
-    </div>
-  </div>
-</section>
-
+<main>
+<div class="w ph1"><h1>Wrong turn?</h1>
+<p>Page not found (404). The page you're looking for has moved or no longer exists. Here's where to go next.</p></div>
+<section class="w"><h2>Where to go next</h2>
+<ul class="links stack">
+<li><a href="/prices.html">Lesson prices<small>Assessment, single lessons, block bookings and test preparation</small></a></li>
+<li><a href="/book.html">Check availability &amp; book<small>See the next free lesson slots and book online</small></a></li>
+<li><a href="/blog.html">Driving tips<small>Guides for learners, from first lessons to test day</small></a></li>
+<li><a href="/mock-test.html">Free mock test<small>A free mock driving test in Peterborough, filmed for our YouTube channel</small></a></li>
+<li><a href="https://wa.me/447872347686" target="_blank" rel="noopener">WhatsApp Robert<small>Ask a question or check a date. Opens WhatsApp in a new tab</small></a></li>
+<li lang="pl"><a href="/nauka-jazdy-peterborough.html">Nauka jazdy<small>W Peterborough po polsku</small></a></li></ul>
+<p class="under">Or call <a href="tel:07872347686">07872 347686</a></p></section>
 </main>
-
-
-<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
-
-<script>
-window.addEventListener('scroll', () => {
-  document.getElementById('btt').style.display = window.scrollY > 400 ? 'flex' : 'none';
-}, { passive: true });
-</script>
-<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5fde75a7a3e54255b4dd181e5d51e692"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- chrome:footer -->
 <footer class="site-c site-foot"><div class="site-w site-cols">
 <div><p class="site-name">D4Driving School of Motoring</p>
@@ -462,5 +216,6 @@ window.addEventListener('scroll', () => {
 <button type="button" data-menu="site-more"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button>
 </nav>
 <!-- /chrome:footer -->
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5fde75a7a3e54255b4dd181e5d51e692"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

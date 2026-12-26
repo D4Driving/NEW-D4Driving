@@ -14,7 +14,7 @@ require('./browser')('booking', ({ test, open }) => {
   async function choose(p, car) {
     await p.fill('#postcode', PC); await p.click('#postcode-go');
     await p.locator('#step-car').waitFor();
-    await p.check(`[name=car][value=${car}]`, { force: true });
+    await p.check(`[name=car][value=${car}]`); // waits until the page has stopped scrolling
     await p.click('#step-car [type=submit]');
   }
   async function toDetails(p) { await choose(p, 'manual'); await p.locator('.time').first().click(); await p.locator('#step-details').waitFor(); }
