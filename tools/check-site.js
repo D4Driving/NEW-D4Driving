@@ -51,6 +51,9 @@ function checkForms(f) {
 
 /* Links to our own pages, files and #sections must exist. */
 let forwarded = 0;
+// Old homepage #sections that index.html sends on to their new page
+const moved = [...html['index.html'].match(/var to = \{([\s\S]*?)\};/)[1].matchAll(/([\w-]+)'?: '([^'#]+)(?:#([^']+))?'/g)]
+  .map(([, from, page, id]) => { if (!html[page] || (id && !html[page].includes(`id="${id}"`))) fail('index.html', `#${from} leads nowhere: ${page}`); return from; });
 const idCache = {};
 const ids = (f) => idCache[f] || (idCache[f] = new Set([...html[f].matchAll(/\b(?:id|name)="([^"]+)"/g)].map((m) => m[1])));
 function checkLinks(f) {
@@ -75,6 +78,11 @@ function checkLinks(f) {
       continue;
     }
     if (f === '404.html' && !/^(\/|#|https?:)/.test(m[1])) fail(f, `link must start with / on this page: ${m[1]}`);
+    if (target === 'index.html' && moved.includes(hash)) {
+      if ((articleBody(html[f]) || '').includes(m[1])) forwarded++;
+      else fail(f, `link straight to the new page, not ${m[1]}`);
+      continue;
+    }
     if (hash && html[target] && !ids(target).has(decodeURIComponent(hash))) fail(f, `no such section: ${m[1]}`);
   }
 }
@@ -163,7 +171,7 @@ checkPayments();
 checkCache();
 if (process.argv.includes('--bodies')) checkBodies();
 
-if (forwarded) console.log(`${forwarded} old addresses in article text rely on the 404 forwarder`);
+if (forwarded) console.log(`${forwarded} old addresses in article text rely on the forwarders in 404.html and index.html`);
 problems.forEach((p) => console.log(p));
 console.log(problems.length ? `${problems.length} problem(s)` : `OK: ${pages.length} pages checked`);
 process.exit(problems.length ? 1 : 0);

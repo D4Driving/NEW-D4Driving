@@ -498,8 +498,9 @@ async function getJson(url, options) {
 document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => show(b.dataset.go)));
 
 // ── Postcode ──
-$('step-postcode').addEventListener('submit', async (e) => {
-  e.preventDefault();
+$('step-postcode').addEventListener('submit', (e) => { e.preventDefault(); checkPostcode(); });
+
+async function checkPostcode() {
   const value = $('postcode').value.trim();
   setError('postcode', '');
   $('postcode-status').textContent = '';
@@ -519,7 +520,7 @@ $('step-postcode').addEventListener('submit', async (e) => {
   } finally {
     done(go, 'Check my postcode', hadFocus);
   }
-});
+}
 
 // ── Car ──
 $('step-car').addEventListener('submit', (e) => {
@@ -724,12 +725,30 @@ async function confirmReturn(sessionId) {
   show(refunding ? 'refund-pending' : 'pending');
 }
 
+// ── Answers from the homepage box ──
+// Read once, so a reload or a later visit starts empty.
+async function startFromHome() {
+  let from = null;
+  try {
+    from = JSON.parse(sessionStorage.getItem('d4-start') ?? 'null');
+    sessionStorage.removeItem('d4-start');
+  } catch { /* they can type it here */ }
+  if (!from?.postcode) return;
+  $('postcode').value = from.postcode;
+  const car = [...document.querySelectorAll('input[name="car"]')].find((i) => i.value === from.car);
+  if (car) car.checked = true;
+  await checkPostcode();
+  if (car && state.postcode) $('step-car').requestSubmit();
+}
+
 const params = new URLSearchParams(location.search);
 if (params.get('session_id')) {
   confirmReturn(params.get('session_id'));
 } else if (params.get('cancelled')) {
   restoreDraft();
   $('postcode-status').textContent = "Payment cancelled, and you haven't been charged. Check your postcode to choose a time.";
+} else if (params.get('from') === 'home') {
+  startFromHome();
 }
 </script>
 <script>

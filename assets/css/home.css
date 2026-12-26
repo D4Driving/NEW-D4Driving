@@ -1,0 +1,88 @@
+/* The homepage only. */
+.hero{position:relative;padding-top:72px}
+.hero .ph{position:absolute;right:0;top:0;width:44%;height:640px}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.ht{width:min(600px,52%)}
+.ht p{margin-top:20px;font-size:21px}
+main>.hero{margin-top:0}
+.start{width:min(880px,100%);margin-top:48px;padding:36px 44px 42px;scroll-margin-top:110px}
+.start h2{margin-bottom:18px;font-size:28px}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end}
+.row legend,.row label[for]{font-weight:500}
+.start .seg{margin-top:6px}
+.start .seg span{min-height:48px}
+.pc input{display:block;width:190px;height:52px;margin-top:6px;padding:0 14px;border:0;border-radius:6px;background:#fff;color:var(--slate);font-size:19px}
+.start-err{font-weight:700}
+.start-err:not(:empty){margin-top:14px}
+
+/* Roundabout sign */
+.big{display:grid;grid-template-columns:1fr 440px 1fr;grid-template-rows:auto 1fr;align-items:center;min-height:470px;margin-top:28px;padding:30px;border-radius:28px}
+.big::before{inset:10px;border-width:5px;border-radius:20px}
+.rb{grid-area:2/2;align-self:end;width:100%;margin-bottom:-15px}
+.ex{position:relative;padding:14px 20px;border:0;border-radius:10px;background:none;color:#fff;font-size:32px;font-weight:700;line-height:1.1}
+.ex small{font-size:inherit;font-weight:inherit;color:inherit}
+.ex svg{display:none}
+.ex.l{grid-area:2/1;justify-self:end;margin-top:34px;text-align:right}
+.ex.t{grid-area:1/2;justify-self:center;margin-top:12px;text-align:center}
+.ex.r{grid-area:2/3;justify-self:start;margin-top:34px;text-align:left}
+.ex:hover{box-shadow:inset 0 0 0 3px #fff}
+.ex[aria-pressed=true]{background:#fff;color:var(--slate)}
+.big .ex[aria-pressed=true]:focus-visible{outline-color:var(--red)}
+.answers{padding:36px 8px 0}
+.answers>div{display:grid;grid-template-columns:1fr 330px;gap:64px}
+.answers>div+div{margin-top:48px}
+.answers>[hidden]+div{margin-top:0}
+.answers h3{font-size:32px}
+.nb{white-space:nowrap}
+.answers p,.answers blockquote{margin-top:14px;max-width:36em}
+.answers blockquote{font-size:24px;font-weight:500;line-height:1.35}
+.answers .do{display:grid;gap:12px;align-content:start}
+.answers .price{margin:0 0 6px;font-size:64px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.answers .price small{margin-top:6px;letter-spacing:0;line-height:1.4}
+
+.rate{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
+.bars div{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;margin:10px 0}
+.bars i{display:block;padding:12px 16px;background:var(--slate);color:#fff;font-size:24px;font-style:normal;white-space:nowrap}
+.bars .uk i{background:var(--sage-hi);color:var(--slate)}
+.pr{display:grid;grid-template-columns:4fr 7fr;gap:64px}
+.pr p{margin-top:14px}
+.p2{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:32px}
+.p2 article{display:grid;grid-template-columns:190px 1fr;gap:24px}
+.p2 img{width:190px;aspect-ratio:5/6;object-fit:cover;border-radius:6px}
+.p2 p{margin-top:10px}
+.who .cars{margin-top:48px}
+.near{display:grid;grid-template-columns:1fr 1fr;gap:48px 64px;align-items:start}
+.near .photos{grid-column:1/-1;margin:0}
+.near .area{margin-top:16px}
+.says blockquote{margin:20px 0 24px}
+.says blockquote p{font-size:24px;font-weight:500;line-height:1.35}
+.says footer{margin-top:6px;color:var(--mid)}
+
+@media(max-width:1100px){.big{grid-template-columns:1fr 320px 1fr}.ex{font-size:25px}}
+@media(max-width:860px){
+.hero{padding-top:0}
+.hero .ph{position:static;width:100%;height:auto}
+.hero .ph img{height:auto;aspect-ratio:4/3;object-position:50% 25%}
+.ht{width:100%;padding-top:24px}
+.ht p{margin-top:14px;font-size:19px}
+.start{width:calc(100% + 24px);margin:28px -12px 0;padding:30px 26px 34px;border-radius:20px;scroll-margin-top:8px}
+.row{display:grid;gap:18px}
+.row .btn,.pc input{width:100%}
+.big{grid-template-columns:1fr;grid-template-rows:none;min-height:0;margin:20px -12px 0;padding:20px;border-radius:20px}
+.big::before{inset:7px;border-width:4px;border-radius:14px}
+.rb{display:none}
+.ex.l,.ex.t,.ex.r{display:flex;grid-area:auto;justify-self:stretch;align-items:center;gap:14px;min-height:66px;margin:0;padding:8px 14px;font-size:20px;text-align:left}
+.ex+.ex{margin-top:4px!important}
+.ex svg{display:block;flex:none}
+.ex small{display:inline}
+.ex small::before{content:" "}
+.answers{padding:26px 0 0}
+.answers>div,.near{grid-template-columns:1fr;gap:24px}
+.answers h3{font-size:27px}
+.answers .price{font-size:52px}
+.rate,.pr,.p2{grid-template-columns:1fr;gap:28px}
+.bars div{grid-template-columns:1fr;gap:4px}
+.p2 article{grid-template-columns:112px 1fr;gap:18px}
+.p2 img{width:112px}
+.near .dist{margin:0 -12px}
+}
