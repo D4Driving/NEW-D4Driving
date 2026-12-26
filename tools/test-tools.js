@@ -37,8 +37,6 @@ require('./browser')('tools', ({ test, open }) => {
   const fillTerms = async (p) => {
     await p.fill('#student-name', 'Test Learner'); await p.fill('#student-email', 'a@example.com'); await p.check('#agree'); await p.click('#tc-submit');
   };
-  const at = (iso) => (p) => p.clock.install({ time: new Date(iso) });
-  const buys = (p) => p.locator('#bf-grid a[href*="buy.stripe.com"]').count();
 
   return [
     test('theory: a full mock test, 45 right, is a pass and is remembered', () => open('theory-quiz.html', 390, async (p) => {
@@ -138,15 +136,9 @@ require('./browser')('tools', ({ test, open }) => {
         assert(sent.under_18 && sent.guardian_consent && sent.photo && !sent.video);
       }, { routes });
     }),
-    test('Christmas: on sale until midnight on Boxing Day', () => open('christmas.html', 390, async (p) => {
-      assert.strictEqual(await buys(p), 4); assert(!(await p.locator('#bf-ended').isVisible()));
-    }, { before: at('2026-12-26T23:58:00Z') })),
-    test('Christmas: nothing can be bought after that, and it says why', () => open('christmas.html', 390, async (p) => {
-      assert.strictEqual(await buys(p), 0); assert(await p.locator('#bf-ended').isVisible());
-    }, { before: at('2026-12-27T00:00:10Z') })),
-    test('Black Friday: taken down, the old address goes to the prices, a copy is saved', () => {
-      assert(fs.readFileSync(path.join(ROOT, '_saved-offers/black-friday.html'), 'utf8').includes('id="bf-ended"'));
-      return open('black-friday.html', 390, (p) => p.waitForURL(/\/prices\.html$/));
-    }),
+    ...['black-friday.html', 'christmas.html'].map((f) => test(`${f}: taken down, the old address goes to the prices, a copy is saved`, () => {
+      assert(fs.readFileSync(path.join(ROOT, '_saved-offers', f), 'utf8').includes('id="bf-ended"'));
+      return open(f, 390, (p) => p.waitForURL(/\/prices\.html$/));
+    })),
   ];
 });

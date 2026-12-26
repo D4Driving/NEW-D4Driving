@@ -13,3 +13,5 @@ To use one again:
    top), the prices, the savings, the number of places and the small print.
 4. Robert makes new Stripe payment links. Replace every old `buy.stripe.com` link.
 5. Update its test in `tools/test-tools.js`, run the checks in `CLAUDE.md`, and preview it.
+
+The pages use `.gifts`, `.was` and `.bf-closed` from `assets/css/site.css`. Keep those styles.

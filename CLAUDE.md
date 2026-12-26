@@ -102,7 +102,7 @@ Detail belongs in the private ops repo, not here.
   surrounding areas. Peterborough, Grantham, Kettering and Boston are for 4-hour test
   preparation and test days; King's Lynn says "coming soon" until he adds a Cal.com event.
   Never offer regular lessons in the other towns (`test-pages.js` checks the main pages).
-- **Finished offers live in `_saved-offers/`** (Black Friday; Christmas from 27 Dec 2026), which
+- **Finished offers live in `_saved-offers/`** (Black Friday and Christmas 2026), which
   GitHub Pages does not publish. Their old addresses forward to `prices.html`. How to reuse
   one is in the README there.
 - **Article pages are static and hand-maintained.** Nothing regenerates them

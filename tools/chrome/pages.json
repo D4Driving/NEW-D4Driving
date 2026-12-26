@@ -20,7 +20,6 @@
   "blog.html": { "current": "tips", "in": "free" },
   "terms.html": { "current": "terms" },
   "privacy.html": { "current": "privacy" },
-  "christmas.html": {},
   "404.html": {},
   "nauka-jazdy-peterborough.html": { "current": "pl", "in": "lessons", "lang": "pl" },
   "*": { "in": "free" }
