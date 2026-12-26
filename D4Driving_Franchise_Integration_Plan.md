@@ -1435,6 +1435,14 @@ Asked for by Robert after the site audit found no free assessment times for 45 d
 
 ---
 
+## 56. Forms That Sent Nothing — ✅ 26 December 2026
+
+- The homepage "Any Questions?" form said "Message sent!" but had no code to send anything. It was already like that on 1 April 2026. It is now two buttons: WhatsApp and call.
+- The "Notify me" boxes for Boston and King's Lynn on `routes.html` did the same. They now open WhatsApp with the question filled in.
+- New check: `node tools/check-site.js` fails if a form on any page sends nothing. Service worker `d4driving-v61`.
+
+---
+
 ## Pending Tasks
 
 | Item | Owner | Notes |

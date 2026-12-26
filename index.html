@@ -746,11 +746,6 @@ p  { line-height: 1.75; }
 .f-field select:focus,
 .f-field textarea:focus { border-color: var(--slate); background: #fff; }
 .f-field textarea { height: 110px; resize: vertical; }
-#form-ok {
-  display: none; margin-top: 12px; padding: 14px 16px;
-  background: rgba(39,174,96,0.08); border: 1.5px solid rgba(39,174,96,0.3);
-  font-size: 14px; font-weight: 600; color: #27ae60; border-radius: 12px;
-}
 
 /* ─── FOOTER ─────────────────────────────── */
 footer { background: var(--slate); padding: 64px 0 32px; }
@@ -2159,7 +2154,7 @@ footer .logo { height: 46px; width: auto; margin-bottom: 18px; }
       <div class="reveal">
         <div class="eyebrow">Get In Touch</div>
         <h2 style="margin-bottom:10px;">Any Questions?</h2>
-        <p style="color:var(--ink-mid);font-size:15px;">I'll get back to you within 24 hours. Or skip the form and <a href="tel:07872347686" style="color:var(--red);font-weight:700;">give me a call</a>.</p>
+        <p style="color:var(--ink-mid);font-size:15px;">Message me on WhatsApp or give me a call. I'll get back to you within 24 hours.</p>
         <div class="ci-list">
           <div class="ci"><div class="ci-icon">📞</div><div><div class="ci-label">Phone / Text</div><div class="ci-val"><a href="tel:07872347686">07872 347686</a></div></div></div>
           <div class="ci"><div class="ci-icon">🌐</div><div><div class="ci-label">Website</div><div class="ci-val"><a href="https://d4driving.co.uk">d4driving.co.uk</a></div></div></div>
@@ -2176,21 +2171,12 @@ footer .logo { height: 46px; width: auto; margin-bottom: 18px; }
 </div><div><div class="ci-label">TikTok</div><div class="ci-val"><a href="https://www.tiktok.com/@d4drivingsom" target="_blank" rel="noopener">@d4drivingsom</a></div></div></div>
         </div>
       </div>
-      <form class="reveal glass-card" style="padding:32px;" onsubmit="handleForm(event)">
-        <div class="f-field"><label>Your Name</label><input type="text" placeholder="e.g. Jane Smith" required></div>
-        <div class="f-field"><label>Email Address</label><input type="email" placeholder="your@email.com" required></div>
-        <div class="f-field"><label>Lesson Type</label>
-          <select>
-            <option value="">Select…</option>
-            <option>Manual — Toyota Aygo X</option>
-            <option>Automatic — Toyota C-HR+</option>
-            <option>Not sure yet</option>
-          </select>
-        </div>
-        <div class="f-field"><label>Message</label><textarea placeholder="Tell me a bit about where you're at with your driving…"></textarea></div>
-        <button type="submit" class="btn btn-slate" style="width:100%;">Send Message →</button>
-        <div id="form-ok">✓ Message sent! I'll be in touch within 24 hours.</div>
-      </form>
+      <div class="reveal glass-card" style="padding:32px;align-self:start;">
+        <h3 style="font-size:22px;font-weight:800;margin-bottom:10px;">Message Robert</h3>
+        <p style="color:var(--ink-mid);font-size:15px;margin-bottom:22px;">Tell him which car you want to learn in and whether you have driven before.</p>
+        <a href="https://wa.me/447872347686" target="_blank" rel="noopener" class="btn btn-red" style="width:100%;margin-bottom:12px;">Message on WhatsApp</a>
+        <a href="tel:07872347686" class="btn btn-outline" style="width:100%;">Call 07872 347686</a>
+      </div>
     </div>
   </div>
 </section>
@@ -2468,12 +2454,6 @@ const obs = new IntersectionObserver(
 );
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-/* ── Form ── */
-function handleForm(e) {
-  e.preventDefault();
-  document.getElementById('form-ok').style.display = 'block';
-  e.target.reset();
-}
 </script>
 <script src="lesson-calc.js"></script>
 <script>

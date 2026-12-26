@@ -410,13 +410,6 @@ a    { color: inherit; text-decoration: none; }
 .coming-soon .notify-form {
   display: flex; gap: 8px; justify-content: center; margin-top: 24px; flex-wrap: wrap;
 }
-.coming-soon input {
-  padding: 10px 16px; border-radius: 10px; border: 1.5px solid var(--border);
-  font-family: var(--font); font-size: 14px; color: var(--ink);
-  background: var(--glass-bg); min-width: 220px;
-  outline: none; transition: border-color .2s;
-}
-.coming-soon input:focus { border-color: var(--red); }
 
 /* ─── FOOTER ─── */
 footer {
@@ -717,10 +710,9 @@ footer {
     <div class="glass-card coming-soon" style="margin-top:32px;">
       <div class="icon">🗺</div>
       <h3>Boston routes coming soon</h3>
-      <p>Routes around the Boston test centre are on the way.<br>Drop your email and we'll let you know when they go live.</p>
+      <p>Routes around the Boston test centre are on the way.<br>Message Robert and he'll tell you when they go live.</p>
       <div class="notify-form">
-        <input type="email" placeholder="your@email.com" id="email-boston">
-        <button class="btn btn-red" onclick="notifyMe('boston')">Notify me</button>
+        <a class="btn btn-red" href="https://wa.me/447872347686?text=Hi%20Robert%2C%20when%20will%20the%20Boston%20test%20routes%20be%20ready%3F" target="_blank" rel="noopener">Ask Robert about Boston routes</a>
       </div>
     </div>
   </div>
@@ -730,10 +722,9 @@ footer {
     <div class="glass-card coming-soon" style="margin-top:32px;">
       <div class="icon">🗺</div>
       <h3>King's Lynn routes coming soon</h3>
-      <p>Routes around the King's Lynn test centre are on the way.<br>Drop your email and we'll let you know when they go live.</p>
+      <p>Routes around the King's Lynn test centre are on the way.<br>Message Robert and he'll tell you when they go live.</p>
       <div class="notify-form">
-        <input type="email" placeholder="your@email.com" id="email-kingslynn">
-        <button class="btn btn-red" onclick="notifyMe('kingslynn')">Notify me</button>
+        <a class="btn btn-red" href="https://wa.me/447872347686?text=Hi%20Robert%2C%20when%20will%20the%20King%27s%20Lynn%20test%20routes%20be%20ready%3F" target="_blank" rel="noopener">Ask Robert about King's Lynn routes</a>
       </div>
     </div>
   </div>
@@ -1487,12 +1478,6 @@ document.getElementById('burg').addEventListener('click', () => {
 });
 
 // ─── NOTIFY FORM ───────────────────────────────────────────────────────────
-function notifyMe(area) {
-  const el = document.getElementById('email-' + area);
-  if (!el?.value.includes('@')) { el?.focus(); return; }
-  el.closest('.notify-form').innerHTML = `<p style="color:var(--red);font-weight:700;">✓ We'll email you when ${area === 'kingslynn' ? "King's Lynn" : area.charAt(0).toUpperCase()+area.slice(1)} routes go live!</p>`;
-}
-
 // ─── INIT ──────────────────────────────────────────────────────────────────
 (async function init() {
   // Settle the session first — including one arriving in the URL hash from a
