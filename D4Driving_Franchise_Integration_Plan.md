@@ -1455,12 +1455,28 @@ Robert chose the design (road signs and price boards, his own photo at the wheel
 
 ---
 
+## 58. Website Redesign, Stage 2 — ✅ 26 December 2026
+
+Robert tried a private preview, asked for changes, and said yes.
+
+- **Now in the new design:** `book-assessment.html`, `waiting-list.html`, `stuart-janiak.html`, `gift-cards.html`, `mock-test.html`, `test-ready.html`, `starter-pack.html`, `theory-quiz.html`, `manoeuvres-quiz.html`, `christmas.html`, `black-friday.html`, `terms.html`, `privacy.html`, `404.html`, `nauka-jazdy-peterborough.html`. Prices, payment links, forms and downloads are the same; wording was compared with the live pages and only small labels, emoji and repeated badges went. Stuart's bio is unchanged.
+- **Robert's rule on areas:** regular lessons only in Peterborough and surrounding areas, with "Check your postcode" under it; Peterborough, Grantham, Kettering and Boston for 4-hour test preparation and test days; King's Lynn "coming soon". Applied to the lessons, prices, booking, questions, routes, home and starter pack pages.
+- **Local passes:** 450+ (was 440+); The Ortons 83+, Stanground 74+, "Hamptons".
+- **Faults fixed:** no main heading on the manoeuvres quiz, unlabelled list on the mock test form, weak contrast, a made-up cover on the starter pack page (now the PDF's real first page).
+- **Polish page:** the car picture with points to press is now an open-and-close list with the same six texts. The AI films are gone.
+- **Removed as unused:** `assets/css/redesign.css`, `assets/js/redesign.js`, `assets/media/`.
+- **Files:** `assets/css/forms.css`, `assets/css/legal.css`. **New tests:** `test-booking.js`, `test-tools.js`. Service worker `d4driving-v64`.
+- **To undo:** `git revert -m 1` the merge commit named "Redesign stage 2" on `main`, then bump the cache version.
+
+---
+
 ## Pending Tasks
 
 | Item | Owner | Notes |
 |---|---|---|
-| **Redesign stage 2** | Claude, then Robert approves | Booking, waiting list, Stuart, quizzes, mock test, gift cards, starter pack, Polish page (§57). Includes known faults: no main heading on `manoeuvres-quiz.html`, weak contrast on several of these pages, an unlabelled list on `mock-test.html` |
 | **Redesign stage 3** | Claude, then Robert approves | `blog.html` and the article pages, without changing article texts (§57). Replaces "Readable text on the homepage and article pages" below; the homepage part is done |
+| **King's Lynn test preparation** | Robert, then Claude | Shows "coming soon". When Robert adds the Cal.com event, replace that with a price and Book link on `prices.html` and `driving-lessons.html`, and update the sentences on the home, booking, questions and routes pages (§58) |
+| **Grantham and Kettering lesson articles** | Local SEO work | Both read as regular lessons there; reword towards test preparation (§58) |
 | **Local SEO — real links + genuinely local pages** | Robert + Claude | Spec and 17-task plan in the private ops repo (`specs/` and `plans/2026-09-24-local-seo*`). Executing since 25 Sep 2026, at Robert's pace. Pilot page live 3 Oct (§31). Batch 2, the six Peterborough route and test pages, is complete: all 6 live by 25 Oct (§32). Next is batch 3 (Peterborough general pages). Resume from `LOCAL-SEO-STATE.md` in the ops repo. The 23 location pages' article bodies will be rewritten — don't edit them in other work |
 | **Cal.com T&C checkboxes** | Robert + Rakesh | Add required booking question to every event type: "I agree to D4Driving's Terms & Conditions: d4driving.co.uk/terms.html" |
 | **Rakesh's Cal.com assessment price** | Rakesh | His 1.5hr assessment event displays no price — should show £45 |
@@ -1489,7 +1505,7 @@ Robert chose the design (road signs and price boards, his own photo at the wheel
 | Text on slate | White at 70% or more; menu 85% (§30) |
 | Background | `#fbfdff` |
 | Background 2 | `#f3f7fb` |
-| Font | Hanken Grotesk, `assets/fonts/` (older pages still Plus Jakarta Sans, §57) |
+| Font | Hanken Grotesk, `assets/fonts/` (the blog and articles still Plus Jakarta Sans, §57) |
 | Border radius | 16px |
 | Glass card | `backdrop-filter: blur`, `rgba` white bg |
 
@@ -1497,7 +1513,7 @@ Robert chose the design (road signs and price boards, his own photo at the wheel
 
 ## Architecture Notes
 
-- Static HTML, no bundler. Redesigned pages share `assets/css/site.css`; older pages keep inline CSS/JS. The menu and footer come from `tools/chrome/` (§57)
+- Static HTML, no bundler. Redesigned pages share `assets/css/site.css`; the blog and articles keep inline CSS/JS. The menu and footer come from `tools/chrome/` (§57)
 - Hosting: **GitHub Pages** — `CNAME` contains `d4driving.co.uk`, branch: `main`
 - **Canonical domain is non-www**; `www` 301-redirects to it. Every machine-readable URL — sitemap, schema, hreflang, canonical tags — must use the bare domain. Getting this wrong is what made Search Console report "couldn't fetch" for the sitemap in July 2026
 - GitHub Pages runs on Linux → **case-sensitive filenames** (e.g. `Rakesh.webp` ≠ `rakesh.webp`)
