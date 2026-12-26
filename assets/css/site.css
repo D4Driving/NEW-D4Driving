@@ -59,6 +59,7 @@ main>.ph1+section{margin-top:48px}
 .board tr:last-child{border:0}
 .board th{padding:14px 0;font-size:22px;font-weight:700;text-align:left}
 .board td{padding:0 0 0 16px;font-size:32px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.board td.soon-td{font-size:18px;color:var(--mid)}
 .board td.go{font-size:18px;font-weight:700;width:1%}
 .board td.go a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .note{border-left:6px solid var(--red);padding-left:16px}
@@ -162,7 +163,7 @@ main>.ph1+section{margin-top:48px}
 .links a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-weight:700;text-decoration:none}
 .links a:hover{text-decoration:underline}
 .links small{text-align:right}
-.links li>span{display:block;padding:16px 0;border-bottom:1px solid var(--line);font-weight:700}
+.links li>span{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-weight:700}
 #areas h3{margin-top:36px}
 .links.stack a{display:block}
 .links.stack small{margin-top:4px;text-align:left}
@@ -233,7 +234,7 @@ main>.ph1+section{margin-top:32px}
 .board{padding:14px 18px;outline-width:6px}
 .board th{font-size:19px}
 .board td{font-size:27px;padding-left:10px}
-.board td.go{font-size:17px}
+.board td:is(.go,.soon-td){font-size:17px}
 .cars{grid-template-columns:1fr;gap:24px}
 .quotes{columns:1}
 .photos{grid-template-columns:1fr 1fr;gap:12px}

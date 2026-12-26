@@ -46,6 +46,16 @@ require('./browser')('page', ({ test, open, base }) => [
     assert(!/Hampton Vale|Whittlesey|Yaxley/.test(t), 'regular lessons should name no villages');
     assert.strictEqual(await p.getByRole('link', { name: 'Check your postcode' }).getAttribute('href'), '/book-assessment.html');
   })),
+  test('regular lessons only in and around Peterborough; King\u2019s Lynn is coming soon', async () => {
+    const text = async (page, sel) => open(page, 390, async (p) => { seen = (await p.locator(sel).first().textContent()).replace(/\s+/g, ' '); });
+    let seen = '';
+    for (const [page, sel] of [['prices.html', 'main'], ['driving-lessons.html', '#test-preparation'], ['driving-lessons.html', '#areas'], ['index.html', '[data-answer=test]'], ['book.html', 'main'], ['routes.html', 'main .tint >> nth=-1'], ['questions.html', 'main']]) {
+      await text(page, sel); assert(/King\u2019s Lynn[^.]{0,20}coming soon/i.test(seen), `${page} ${sel}: ${seen.slice(0, 300)}`);
+    }
+    await text('starter-pack.html', 'main'); assert(/lesson, manual or automatic, in Peterborough and surrounding areas\./.test(seen)); assert(!/Grantham|Kettering|Boston/.test(seen));
+    await text('book.html', 'main'); assert(/Regular lessons in Peterborough and surrounding areas\./.test(seen));
+    await text('questions.html', 'main'); assert(/regular lessons in Peterborough and surrounding areas\./.test(seen)); assert(!/Whittlesey/.test(seen));
+  }),
   test('local passes read 450+ everywhere, with the same four areas', () => {
     for (const f of ['index.html', 'driving-lessons.html']) {
       const h = fs.readFileSync(path.join(ROOT, f), 'utf8');
