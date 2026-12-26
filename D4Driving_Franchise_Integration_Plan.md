@@ -1469,13 +1469,28 @@ Robert tried a private preview, asked for changes, and said yes.
 - **Offer pages put away (Robert's request, 26 Dec 2026):** `black-friday.html`, and `christmas.html` once its offer ended at midnight on 26 December, are saved in `_saved-offers/`, which the site does not publish. Their addresses forward to `prices.html`. The README there says how to bring one back.
 - **To undo:** `git revert -m 1` the merge commit named "Redesign stage 2" on `main`, then bump the cache version.
 
+## 59. Website Redesign, Stage 3 — ✅ 26 December 2026
+
+Robert tried a private preview and said yes. The redesign is complete.
+
+- **All 74 articles and `article-template.html`** use the shared design. The article texts are identical (`check-site.js --bodies`). On phones the article now comes before the booking sign and share links.
+- **Driving tips list (`blog.html`):** search, six topics instead of the single "Driving Tips" category, 12 articles at a time. Every link stays in the page for search engines. It is a text list on purpose: the article pictures are visibly computer-made.
+- **"More on…" links** lead to three real articles on the same topic; before, all three went to `blog.html`. Every article is suggested by at least one other.
+- **Pictures:** the 73 from the old blog provider's storage are now in `assets/img/articles/`. Page, sharing and search-engine pictures all use the new addresses.
+- **Booking:** buttons go to our own pages, not straight to Cal.com. Grantham and Kettering articles and the test centre guide offer 4-hour test preparation, following Robert's rule on areas (§58).
+- **Search-engine details:** titles, descriptions, addresses and dates are unchanged; the author link now points at `instructors.html#robert`.
+- **Files:** `assets/css/article.css`, `assets/js/tips.js`, `tools/test-articles.js`; `tools/gen-articles.js` rewritten for the new list. Service worker `d4driving-v65`.
+- **To undo:** `git revert` the commit named "Redesign stage 3" on `main`, then bump the cache version.
+
 ---
 
 ## Pending Tasks
 
 | Item | Owner | Notes |
 |---|---|---|
-| **Redesign stage 3** | Claude, then Robert approves | `blog.html` and the article pages, without changing article texts (§57). Replaces "Readable text on the homepage and article pages" below; the homepage part is done |
+| **Redesign: compare Search Console** | Claude | After 2 and 4 weeks (9 and 23 January 2027): clicks and positions before and after (§59) |
+| **Own photos for the articles** | Robert, then Claude | The 73 article pictures are computer-made. Replace over time with real photos (§59) |
+| **Unused `blog-template.html`** | Robert | Left from the old blog provider, still in the old design, used by nothing. Safe to delete |
 | **King's Lynn test preparation** | Robert, then Claude | Shows "coming soon". When Robert adds the Cal.com event, replace that with a price and Book link on `prices.html` and `driving-lessons.html`, and update the sentences on the home, booking, questions and routes pages (§58) |
 | **Grantham and Kettering lesson articles** | Local SEO work | Both read as regular lessons there; reword towards test preparation (§58) |
 | **Local SEO — real links + genuinely local pages** | Robert + Claude | Spec and 17-task plan in the private ops repo (`specs/` and `plans/2026-09-24-local-seo*`). Executing since 25 Sep 2026, at Robert's pace. Pilot page live 3 Oct (§31). Batch 2, the six Peterborough route and test pages, is complete: all 6 live by 25 Oct (§32). Next is batch 3 (Peterborough general pages). Resume from `LOCAL-SEO-STATE.md` in the ops repo. The 23 location pages' article bodies will be rewritten — don't edit them in other work |
@@ -1485,7 +1500,6 @@ Robert tried a private preview, asked for changes, and said yes.
 | **Rakesh's pricing on `index.html`** | Robert | Block packages for Rakesh not yet on main site pricing section — optional, his page covers it |
 | **Orphaned file `vw-golf.webp`** | Robert | Old hyphen-filename version still in repo; safe to delete once confirmed unused |
 | **Retired images `yaris-cross.webp` and `chr-plus.webp`** | Claude | Unreferenced since the C-HR+ launch (§23) and the roof-sign photo (§29), but kept so old social-media shares still show a preview. Safe to delete from about late October 2026 (`yaris-cross.webp`) and mid-November 2026 (`chr-plus.webp`) |
-| **Readable text on the homepage and article pages** | Claude, then Robert approves | Next job after §30, using the colours Robert approved there. Done so far (1 Nov 2026, at Robert's request): the homepage menu over the dark hero is now light (white at 88%, Mock Test in light red, PL switch in `#b4c4c1`) until the nav turns white on scroll; cache v39. Then the logo: on the 10 pages whose nav starts over a dark hero (index, 404, gift cards, mock test, Polish page, Rakesh, privacy, terms, waiting list, test-ready) it sits on a small white rounded card until scroll, so its red and slate show; cache v40. Homepage: 77 items flagged at 375px, including the red "With Confidence", sage block prices, Ink Low captions and sage footer links; about 9 are emoji or text on photos and may be fine. Article pages: about 18 each (sage labels, footer text at 35–50%, a sage phone link on the white bar). Change `article-template.html` and the 125 article pages together. Keep out of the 23 location pages' article bodies (local SEO) |
 | **Test route packs — payment** | Robert + Claude | The entitlement model and the admin page are built (§34), but nothing is on sale, so every published route is free. Needs a Stripe Payment Link per centre and a webhook writing an `entitlements` row keyed by the buyer's email. Robert creates the links and holds the signing secret. Commercial model in the private ops repo |
 | **Route playback teaser for paid routes** | Claude | Approved by Robert (28 Nov 2026) for when packs launch: the first few turns of a locked route animate (§48). Needs a server-side teaser track (RPC or view, first N waypoints only); design it with the `routes_public` hardening, never by adding `track` to that view |
 | **Harden `routes_public` before the first pack sells** | Claude | Supabase's advisor flags the teaser view as a critical `SECURITY DEFINER` finding (§34). Harmless today — every published route is free — but one careless column added to that view would un-gate all paid content at once. Fix: grant `anon` only the teaser columns on `routes` and filter the definer view to `is_free = true`, then re-verify the anon / signed-in / entitled / admin access matrix by request |
@@ -1506,7 +1520,7 @@ Robert tried a private preview, asked for changes, and said yes.
 | Text on slate | White at 70% or more; menu 85% (§30) |
 | Background | `#fbfdff` |
 | Background 2 | `#f3f7fb` |
-| Font | Hanken Grotesk, `assets/fonts/` (the blog and articles still Plus Jakarta Sans, §57) |
+| Font | Hanken Grotesk, `assets/fonts/` |
 | Border radius | 16px |
 | Glass card | `backdrop-filter: blur`, `rgba` white bg |
 
@@ -1514,7 +1528,7 @@ Robert tried a private preview, asked for changes, and said yes.
 
 ## Architecture Notes
 
-- Static HTML, no bundler. Redesigned pages share `assets/css/site.css`; the blog and articles keep inline CSS/JS. The menu and footer come from `tools/chrome/` (§57)
+- Static HTML, no bundler. Pages share `assets/css/site.css`. The menu and footer come from `tools/chrome/` (§57)
 - Hosting: **GitHub Pages** — `CNAME` contains `d4driving.co.uk`, branch: `main`
 - **Canonical domain is non-www**; `www` 301-redirects to it. Every machine-readable URL — sitemap, schema, hreflang, canonical tags — must use the bare domain. Getting this wrong is what made Search Console report "couldn't fetch" for the sitemap in July 2026
 - GitHub Pages runs on Linux → **case-sensitive filenames** (e.g. `Rakesh.webp` ≠ `rakesh.webp`)

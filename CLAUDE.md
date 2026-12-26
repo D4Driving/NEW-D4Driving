@@ -25,7 +25,7 @@ Detail belongs in the private ops repo, not here.
 |---|---|---|
 | `lesson-credit-ledger` | Supabase lesson-credit ledger — migrations, instructors table | Database is on the live project (7 Nov 2026); student pages and opening balances are not. Do not ship the rest without asking Robert |
 | `new-learner-booking` | Online assessment booking: **live since 7 Nov 2026** (Integration Plan §43). The Edge Functions and migrations are on this branch, not `main`. Keep Cal.com's assessment event until at least 21 Nov 2026 | Live; branch not merged |
-| `claude/stoic-pasteur-sd54kc` | **Website redesign** (Integration Plan §57, §58). Stages 1 and 2 live 26 Dec 2026: every page except the blog and articles. Stage 3 (blog and articles, texts unchanged) not started; it needs a preview and Robert's yes | In progress |
+| `claude/stoic-pasteur-sd54kc` | **Website redesign** (Integration Plan §57 to §59). All three stages live 26 Dec 2026. Compare Search Console after 2 and 4 weeks (9 and 23 Jan 2027) | Live |
 | — (ops repo) | **Local SEO:** executing since 25 Sep 2026, at Robert's pace. Will rewrite the article bodies of the 23 location pages with his sourced local detail, fixing the 27 broken links inside them — **don't edit those bodies in other work**. Resume from `LOCAL-SEO-STATE.md` in the ops repo | In progress |
 
 `main` is live. Anything merged to `main` is on the public site within ~2 minutes.
@@ -62,8 +62,9 @@ Detail belongs in the private ops repo, not here.
   put the phone menu inside an element with `backdrop-filter`: it traps `position: fixed`.
 - **Before pushing page changes**, run `node tools/check-site.js --bodies` (links, SEO,
   prices, payment links, article texts unchanged) and the browser tests `test-home`,
-  `test-pages`, `test-chrome`, `test-routes-page`, `test-booking` and `test-tools` in `tools/`. Page styles are in
-  `assets/css/site.css`, forms in `forms.css`, terms and privacy in `legal.css`; the blog and articles keep their own inline styles.
+  `test-pages`, `test-chrome`, `test-routes-page`, `test-booking`, `test-tools` and `test-articles` in `tools/`. Page styles are in
+  `assets/css/site.css`, forms in `forms.css`, terms and privacy in `legal.css`, articles and the
+  tips list in `article.css`.
 - **GitHub Pages is case-sensitive.** `Robert.webp` ≠ `robert.webp`.
 - **The electric car claim is deliberately narrow.** Robert's automatic car is
   a Toyota C-HR+ (from 20 Sep 2026). Say "one of very few electric tuition cars
@@ -86,8 +87,8 @@ Detail belongs in the private ops repo, not here.
   franchisee clauses stay. Robert's Cal.com is authoritative for his availability.
 - **The headline stats live in several places; update them all together.**
   - **YouTube subscribers:** currently **41,000+** (25 Dec 2026; was 37,000+). It is in
-    `tools/chrome/menus.json` (then rebuild), `index.html`, `instructors.html`, twice in
-    each remaining article (author bio and YouTube box) and `article-template.html`. The
+    `tools/chrome/menus.json` (then rebuild), `index.html`, `instructors.html`, the
+    box about Robert under each article, and `article-template.html`. The
     mock test page also writes `41K+`, and the Polish page `41<span>tys.</span>`.
   - **Local passes:** **450+** (26 Dec 2026; was 440+), split by area on `index.html` and
     `driving-lessons.html` (Hamptons, Werrington, The Ortons, Stanground). **First-time pass rate:** **84%**, on the homepage also
@@ -106,7 +107,9 @@ Detail belongs in the private ops repo, not here.
   GitHub Pages does not publish. Their old addresses forward to `prices.html`. How to reuse
   one is in the README there.
 - **Article pages are static and hand-maintained.** Nothing regenerates them
-  since Soro was cancelled. Re-run `tools/gen-articles.js` if articles change.
+  since Soro was cancelled. Everything between `<div class="article-content">` and
+  `<!-- /article text -->` is the text. Each article links to three others on its topic
+  (`data-topic` on `blog.html`), and its picture is in `assets/img/articles/` (1200 px and 640 px).
 - **Availability comes from Cal.com via a Cloudflare Worker, not the GitHub
   Action.** `tools/availability-worker.js` (deployed to a `*.workers.dev` URL,
   set as `AVAIL_LIVE_URL` in `assets/js/free-times.js`, used by `book.html`) proxies Cal.com's public
@@ -153,15 +156,15 @@ Detail belongs in the private ops repo, not here.
 - **Some brand colours fail contrast as text.** Ink Low (`#94a3b4`) and Sage
   (`#8fa3a0`) as text, white below 70% on slate, and red on slate all fail WCAG
   AA. Use Ink Mid, `--sage-hi` (`#b4c4c1`) and white at 70–85% (Integration
-  Plan §30). Over a dark header the menu must be light until `.stuck`. The
-  blog and article pages (redesign stage 3) still have the old colours.
+  Plan §30). Over a dark header the menu must be light until `.stuck`.
 - **Prices live in several places; change them together.** `prices.html`,
   `lesson-calc.js` (drives the block picker; run `node tools/test-lesson-calc.js`),
   `driving-lessons.html`, `questions.html`, the board and answers on `index.html`, and
   `tools/chrome/menus.json` (£45, £160, £840). `check-site.js` fails on an unknown price.
   The block picker reads the payment links from the table on `prices.html`.
-  The booking card on every article (and `article-template.html`) also shows the £42,
-  £37 and £45 prices.
+  The sign beside every article (and `article-template.html`) also shows the £42,
+  £37 and £45 prices; on the Grantham and Kettering articles and the test centre guide it
+  shows £160 test preparation instead.
   `gift-cards.html` repeats the lesson and block prices too. Each gift card is
   its own Stripe Payment Link, so a price change there also needs the Stripe link
   changed. Robert makes cards and keeps the list in admin.html's Gift cards
