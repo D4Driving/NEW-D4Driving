@@ -5,6 +5,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
+const ROOT = path.join(__dirname, '..');
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
 const BANK = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'questions.json'), 'utf8'));
 const KEY = Object.fromEntries(BANK.map((q) => [q.question, q.options[q.correct]]));
@@ -143,8 +144,9 @@ require('./browser')('tools', ({ test, open }) => {
     test('Christmas: nothing can be bought after that, and it says why', () => open('christmas.html', 390, async (p) => {
       assert.strictEqual(await buys(p), 0); assert(await p.locator('#bf-ended').isVisible());
     }, { before: at('2026-12-27T00:00:10Z') })),
-    test('Black Friday: ended, nothing can be bought', () => open('black-friday.html', 390, async (p) => {
-      assert.strictEqual(await buys(p), 0); assert(await p.locator('#bf-ended').isVisible()); assert(!(await p.locator('#bf-soon').isVisible()));
-    }, { before: at('2026-12-26T12:00:00Z') })),
+    test('Black Friday: taken down, the old address goes to the prices, a copy is saved', () => {
+      assert(fs.readFileSync(path.join(ROOT, '_saved-offers/black-friday.html'), 'utf8').includes('id="bf-ended"'));
+      return open('black-friday.html', 390, (p) => p.waitForURL(/\/prices\.html$/));
+    }),
   ];
 });

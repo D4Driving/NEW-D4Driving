@@ -1466,6 +1466,7 @@ Robert tried a private preview, asked for changes, and said yes.
 - **Polish page:** the car picture with points to press is now an open-and-close list with the same six texts. The AI films are gone.
 - **Removed as unused:** `assets/css/redesign.css`, `assets/js/redesign.js`, `assets/media/`.
 - **Files:** `assets/css/forms.css`, `assets/css/legal.css`. **New tests:** `test-booking.js`, `test-tools.js`. Service worker `d4driving-v64`.
+- **Offer pages put away (Robert's request, 26 Dec 2026):** `black-friday.html` is saved in `_saved-offers/`, which the site does not publish, and its address forwards to `prices.html`. `christmas.html` goes the same way when the offer ends at midnight on 26 December. The README there says how to bring one back.
 - **To undo:** `git revert -m 1` the merge commit named "Redesign stage 2" on `main`, then bump the cache version.
 
 ---

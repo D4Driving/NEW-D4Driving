@@ -23,7 +23,7 @@ const NOT_PUBLIC = new Set(['admin.html', 'brain.html', 'mock-test-consent.html'
 const pages = [];
 (function walk(dir) {
   for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
-    if (e.name.startsWith('.') || ['tools', 'node_modules', 'docs', 'dl25'].includes(e.name)) continue;
+    if (/^[._]/.test(e.name) || ['tools', 'node_modules', 'docs', 'dl25'].includes(e.name)) continue;
     const rel = dir ? `${dir}/${e.name}` : e.name;
     if (e.isDirectory()) walk(rel);
     else if (e.name.endsWith('.html')) pages.push(rel);
