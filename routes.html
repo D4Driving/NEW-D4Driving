@@ -1,462 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Practice Driving Routes | D4Driving Peterborough</title>
-<meta name="description" content="Interactive practice driving routes for learners in Peterborough, Grantham and Kettering. Play each test-area route turn by turn, then download the GPX.">
-<meta property="og:title" content="Practice Driving Routes | D4Driving">
-<meta property="og:description" content="Interactive practice driving routes for learners. Play real test-area roads turn by turn, with waypoints and GPX download.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peterborough Driving Test Routes on Video | D4Driving</title>
+<meta name="description" content="Watch 27 full drives around the Peterborough and Grantham driving test centres, plus roundabout guides and route maps with GPX. Free, whoever teaches you.">
+<link rel="canonical" href="https://d4driving.co.uk/routes.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://d4driving.co.uk/routes.html">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Practice Driving Routes | D4Driving">
-<meta name="twitter:description" content="Play real test-area roads turn by turn, with waypoints and GPX download.">
-<link rel="canonical" href="https://d4driving.co.uk/routes.html">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-
-<!-- Leaflet CSS -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
-<style>
-:root {
-  --red:        #BD2026;
-  --red-hi:     #d4252c;
-  --red-lo:     rgba(189,32,38,0.08);
-  --red-border: rgba(189,32,38,0.2);
-  --slate:      #2C3E50;
-  --slate-hi:   #374f65;
-  --slate-lo:   rgba(44,62,80,0.06);
-  --slate-mid:  rgba(44,62,80,0.12);
-  --sage:       #8fa3a0;
-  --sage-lo:    rgba(143,163,160,0.15);
-  --bg:         #fbfdff;
-  --bg2:        #f3f7fb;
-  --bg3:        #eaf1f8;
-  --glass-bg:   rgba(255,255,255,0.9);
-  --glass-border: rgba(226,232,240,0.8);
-  --glass-shadow: 0 20px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.03);
-  --ink:        #2C3E50;
-  --ink-mid:    #536878;
-  --ink-low:    #94a3b4;
-  --border:     rgba(226,232,240,0.8);
-  --wa:         #25d366;
-  --font: 'Plus Jakarta Sans', sans-serif;
+<meta property="og:title" content="Peterborough Driving Test Routes on Video | D4Driving">
+<meta property="og:description" content="Watch 27 full drives around the Peterborough and Grantham driving test centres, plus roundabout guides and route maps with GPX. Free, whoever teaches you.">
+<meta property="og:image" content="https://d4driving.co.uk/assets/img/share.jpg">
+<meta property="og:site_name" content="D4Driving School of Motoring">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Peterborough Driving Test Routes on Video | D4Driving">
+<meta name="twitter:description" content="Watch 27 full drives around the Peterborough and Grantham driving test centres, plus roundabout guides and route maps with GPX. Free, whoever teaches you.">
+<meta name="twitter:image" content="https://d4driving.co.uk/assets/img/share.jpg">
+<meta name="theme-color" content="#2C3E50">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://d4driving.co.uk/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Test routes",
+   "item": "https://d4driving.co.uk/routes.html"
+  }
+ ]
 }
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { font-family: var(--font); background: var(--bg); color: var(--ink); overflow-x: hidden; }
-img  { display: block; max-width: 100%; }
-a    { color: inherit; text-decoration: none; }
-
-.wrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
-
-/* ─── Glass card ─── */
-.glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--glass-border);
-  border-radius: 20px;
-  box-shadow: var(--glass-shadow);
-}
-
-/* ─── Buttons ─── */
-.btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 12px 24px; border-radius: 12px;
-  font-family: var(--font); font-size: 14px; font-weight: 700;
-  cursor: pointer; border: none; transition: background .2s, transform .15s, box-shadow .2s;
-  text-decoration: none;
-}
-.btn:hover { transform: translateY(-1px); }
-.btn-red  { background: var(--red);   color: #fff; }
-.btn-red:hover { background: var(--red-hi); box-shadow: 0 8px 20px rgba(189,32,38,0.3); }
-.btn-slate { background: var(--slate); color: #fff; }
-.btn-slate:hover { background: var(--slate-hi); box-shadow: 0 8px 20px rgba(44,62,80,0.25); }
-.btn-outline { background: transparent; color: var(--slate); border: 1.5px solid var(--border); }
-.btn-outline:hover { background: var(--slate-lo); }
-
-/* ─── NAV ─── */
-#nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
-  background: rgba(251,253,255,0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
-  transition: box-shadow .3s;
-}
-#nav.scrolled { box-shadow: 0 4px 24px rgba(44,62,80,0.08); }
-.nav-inner {
-  display: flex; align-items: center; justify-content: space-between;
-  height: 72px;
-}
-.nav-logo img { width: 54px; height: auto; }
-.nav-links {
-  display: flex; align-items: center; gap: 4px;
-  list-style: none;
-}
-.nav-links li a {
-  font-size: 14px; font-weight: 600; padding: 8px 12px; border-radius: 8px;
-  color: var(--ink-mid); transition: color .2s, background .2s;
-}
-.nav-links li a:hover, .nav-links li a.active { color: var(--red); background: var(--red-lo); }
-.nav-right { display: flex; align-items: center; gap: 12px; }
-.burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
-.burger span { display: block; width: 22px; height: 2px; background: var(--slate); border-radius: 2px; transition: .3s; }
-.mobile-nav {
-  display: none; flex-direction: column;
-  border-top: 1px solid var(--border);
-  background: var(--glass-bg);
-  padding: 8px 0 16px;
-}
-.mobile-nav a {
-  padding: 12px 24px; font-size: 14.5px; font-weight: 600; color: var(--ink-mid);
-  border-bottom: 1px solid var(--border);
-  transition: color .2s, background .2s;
-}
-.mobile-nav a:hover { color: var(--red); background: var(--red-lo); }
-.mobile-nav.open { display: flex; }
-
-/* ─── PAGE HERO ─── */
-.page-hero {
-  background: linear-gradient(135deg, var(--slate) 0%, #1a2b3c 100%);
-  padding: 120px 0 60px;
-  position: relative; overflow: hidden;
-}
-.page-hero::before {
-  content: ''; position: absolute; inset: 0;
-  background: radial-gradient(circle at 70% 50%, rgba(189,32,38,0.12) 0%, transparent 60%);
-  pointer-events: none;
-}
-.hero-label {
-  font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
-  color: var(--sage); margin-bottom: 16px;
-}
-.hero-label span {
-  background: var(--red-lo); color: var(--red);
-  border: 1px solid var(--red-border);
-  padding: 3px 10px; border-radius: 99px;
-  font-size: 10px; letter-spacing: 1.5px;
-}
-.page-hero h1 {
-  font-size: clamp(32px,5vw,52px); font-weight: 800; color: #fff;
-  line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 16px;
-}
-.page-hero h1 em { color: var(--red); font-style: normal; }
-.page-hero p { font-size: 17px; color: var(--sage); max-width: 560px; line-height: 1.65; }
-.hero-stats {
-  display: flex; gap: 32px; margin-top: 40px; flex-wrap: wrap;
-}
-.hero-stat .num { font-size: 28px; font-weight: 800; color: #fff; }
-.hero-stat .lbl { font-size: 12px; color: var(--sage); margin-top: 2px; }
-
-/* ─── AREA TABS ─── */
-.area-tabs {
-  display: flex; gap: 8px; flex-wrap: wrap;
-  padding: 32px 0 0;
-}
-.area-tab {
-  padding: 10px 24px; border-radius: 99px;
-  font-size: 14px; font-weight: 700; cursor: pointer;
-  border: 1.5px solid var(--border); background: var(--glass-bg);
-  color: var(--ink-mid); transition: all .2s;
-}
-.area-tab:hover { border-color: var(--red); color: var(--red); }
-.area-tab.active {
-  background: var(--red); color: #fff; border-color: var(--red);
-  box-shadow: 0 4px 14px rgba(189,32,38,0.3);
-}
-
-/* ─── ROUTE TABS (within an area) ─── */
-.route-tabs {
-  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px;
-}
-.route-tab {
-  padding: 8px 18px; border-radius: 99px;
-  font-size: 13px; font-weight: 600; cursor: pointer;
-  border: 1.5px solid var(--border); background: transparent;
-  color: var(--ink-mid); transition: all .2s;
-}
-.route-tab:hover { border-color: var(--slate); color: var(--slate); }
-.route-tab.active {
-  background: var(--slate); color: #fff; border-color: var(--slate);
-}
-.route-tab.locked { opacity: .8; }
-.route-tab.locked::after { content: ' 🔒'; font-size: 11px; }
-
-/* ─── LOCKED ROUTE ─── */
-/* sits over the Leaflet map; map-controls are z-index 800 */
-.route-lock {
-  position: absolute; inset: 0; z-index: 900;
-  display: flex; align-items: center; justify-content: center;
-  padding: 24px; text-align: center;
-  background: rgba(255,255,255,.86);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-.route-lock-card { max-width: 360px; }
-.route-lock-card .lock-icon { font-size: 34px; margin-bottom: 12px; }
-.route-lock-card h3 {
-  font-size: 19px; font-weight: 800; color: var(--slate); margin-bottom: 8px;
-}
-.route-lock-card p {
-  font-size: 14px; color: var(--ink-mid); line-height: 1.55; margin-bottom: 18px;
-}
-.lock-hint {
-  font-size: 13px; color: var(--ink-low); line-height: 1.5;
-  padding: 14px; border: 1px dashed var(--border); border-radius: 12px;
-}
-
-/* ─── SIGN IN ─── */
-.auth-strip {
-  display: flex; justify-content: flex-end; align-items: center;
-  gap: 10px; margin-bottom: 18px; min-height: 34px;
-}
-.auth-btn {
-  padding: 8px 17px; border-radius: 99px; border: none; cursor: pointer;
-  font-family: var(--font); font-size: 13px; font-weight: 700;
-  background: var(--red); color: #fff; transition: filter .15s;
-}
-.auth-btn:hover { filter: brightness(1.1); }
-.auth-btn:disabled { opacity: .55; cursor: not-allowed; }
-.auth-btn.ghost {
-  background: transparent; color: var(--sage);
-  border: 1.5px solid rgba(255,255,255,.25);
-}
-.auth-who { font-size: 13px; color: var(--sage); }
-
-.auth-modal {
-  display: none; position: fixed; inset: 0; z-index: 2000;
-  background: rgba(20,30,42,.6); backdrop-filter: blur(4px);
-  align-items: center; justify-content: center; padding: 24px;
-}
-.auth-modal.open { display: flex; }
-.auth-card {
-  background: #fff; border-radius: 20px; padding: 32px;
-  width: 100%; max-width: 400px; box-shadow: 0 30px 60px rgba(0,0,0,.3);
-}
-.auth-card h3 { font-size: 20px; font-weight: 800; color: var(--slate); margin-bottom: 8px; }
-.auth-card > p { font-size: 14px; color: var(--ink-mid); line-height: 1.55; margin-bottom: 20px; }
-.auth-input {
-  width: 100%; padding: 12px 15px; border: 1.5px solid var(--border);
-  border-radius: 12px; font-family: var(--font); font-size: 14px; color: var(--ink);
-}
-.auth-input:focus { outline: none; border-color: var(--slate); }
-.auth-msg { font-size: 13px; line-height: 1.5; margin: 12px 0 0; min-height: 18px; color: var(--ink-mid); }
-.auth-msg.ok  { color: #16a34a; font-weight: 600; }
-.auth-msg.err { color: var(--red); font-weight: 600; }
-.auth-actions { display: flex; gap: 10px; margin-top: 18px; }
-.auth-actions .auth-btn { flex: 1; padding: 11px; }
-.auth-actions .ghost { color: var(--ink-mid); border-color: var(--border); }
-
-/* ─── MAIN LAYOUT ─── */
-.routes-layout {
-  display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: 24px;
-  padding: 40px 0 80px;
-}
-@media (max-width: 900px) {
-  .routes-layout { grid-template-columns: 1fr; }
-  .sidebar { order: -1; }
-}
-
-/* ─── MAP ─── */
-.map-wrap {
-  border-radius: 20px; overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: var(--glass-shadow);
-  background: var(--bg2);
-  position: relative;
-}
-#map, #map-grantham, #map-kettering { height: 520px; width: 100%; }
-@media (max-width: 768px) {
-  #map, #map-grantham, #map-kettering { height: 360px; }
-}
-
-.map-controls {
-  position: absolute; bottom: 16px; left: 16px; right: 16px; z-index: 800;
-  display: flex; flex-wrap: wrap; gap: 8px;
-  pointer-events: none;            /* the gaps must not block dragging the map */
-}
-.map-controls > * { pointer-events: auto; }
-.map-btn {
-  padding: 8px 16px; border-radius: 10px; min-height: 44px;
-  font-family: var(--font); font-size: 13px; font-weight: 700;
-  cursor: pointer; border: none; display: flex; align-items: center; gap: 6px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-  transition: transform .15s;
-}
-.map-btn:hover { transform: translateY(-1px); }
-.map-btn:focus-visible { outline: 3px solid var(--slate); outline-offset: 2px; }
-.map-btn[hidden] { display: none; }
-.map-btn-icon { min-width: 44px; justify-content: center; padding: 8px 12px; }
-.map-btn-icon + .map-btn-icon { margin-left: -2px; }
-
-/* Animated playback: turn counter, top right (Leaflet's zoom buttons are top left) */
-.anim-counter {
-  position: absolute; top: 12px; right: 12px; z-index: 800;
-  max-width: calc(100% - 80px);
-  background: var(--slate); color: #fff;
-  font-family: var(--font); font-size: 13px; font-weight: 700; line-height: 1.35;
-  padding: 8px 12px; border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-}
-.anim-counter[hidden] { display: none; }
-@media (prefers-reduced-motion: reduce) { .map-btn { transition: none; } }
-.map-btn-red   { background: var(--red);   color: #fff; }
-.map-btn-white { background: #fff; color: var(--slate); }
-
-/* ─── SIDEBAR ─── */
-.sidebar { display: flex; flex-direction: column; gap: 20px; }
-
-.info-card { padding: 24px; }
-.info-card h3 {
-  font-size: 16px; font-weight: 800; color: var(--slate);
-  margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
-}
-.info-card h3 .icon {
-  width: 30px; height: 30px; border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 14px;
-}
-.icon-red   { background: var(--red-lo); }
-.icon-slate { background: var(--slate-lo); }
-
-.stat-row {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 12px; margin-bottom: 20px;
-}
-.stat-box {
-  background: var(--bg2); border-radius: 12px;
-  padding: 14px; text-align: center;
-}
-.stat-box .val { font-size: 22px; font-weight: 800; color: var(--slate); }
-.stat-box .key { font-size: 11px; color: var(--ink-low); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
-
-/* ─── DIFFICULTY BADGE ─── */
-.diff-badge {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 4px 12px; border-radius: 99px;
-  font-size: 12px; font-weight: 700;
-}
-.diff-beginner { background: rgba(34,197,94,0.1); color: #16a34a; border: 1px solid rgba(34,197,94,0.25); }
-.diff-intermediate { background: rgba(234,179,8,0.1); color: #ca8a04; border: 1px solid rgba(234,179,8,0.25); }
-.diff-advanced { background: var(--red-lo); color: var(--red); border: 1px solid var(--red-border); }
-
-/* ─── WAYPOINT LIST ─── */
-.waypoint-list { display: flex; flex-direction: column; gap: 6px; }
-.waypoint-item {
-  display: flex; align-items: center; gap: 10px;
-  padding: 8px 10px; border-radius: 10px; cursor: pointer;
-  transition: background .15s;
-  font-size: 13.5px; color: var(--ink-mid);
-}
-.waypoint-item:hover { background: var(--red-lo); color: var(--red); }
-.waypoint-num {
-  width: 24px; height: 24px; border-radius: 6px;
-  background: var(--slate); color: #fff;
-  font-size: 11px; font-weight: 800;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-}
-.waypoint-item:hover .waypoint-num { background: var(--red); }
-
-/* ─── VIDEO PLACEHOLDER ─── */
-.video-wrap {
-  border-radius: 16px; overflow: hidden;
-  background: var(--slate);
-  aspect-ratio: 16/9; position: relative;
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer;
-}
-.video-play {
-  width: 56px; height: 56px; border-radius: 50%;
-  background: rgba(255,255,255,0.15);
-  border: 2px solid rgba(255,255,255,0.3);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px; color: #fff;
-  backdrop-filter: blur(4px);
-  transition: background .2s;
-}
-.video-wrap:hover .video-play { background: var(--red); border-color: var(--red); }
-.video-label { position: absolute; bottom: 16px; left: 16px; right: 16px; text-align: center; }
-.video-label p { color: rgba(255,255,255,0.6); font-size: 13px; }
-
-/* ─── INSTRUCTOR NOTES ─── */
-.note-list { display: flex; flex-direction: column; gap: 10px; }
-.note-item {
-  display: flex; gap: 10px; align-items: flex-start;
-  padding: 10px; background: var(--bg2); border-radius: 10px;
-  font-size: 13px; color: var(--ink-mid); line-height: 1.5;
-}
-.note-dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--red); margin-top: 5px; flex-shrink: 0;
-}
-
-/* ─── COMING SOON ─── */
-.coming-soon {
-  text-align: center; padding: 80px 20px;
-}
-.coming-soon .icon { font-size: 48px; margin-bottom: 16px; }
-.coming-soon h3 { font-size: 24px; font-weight: 800; color: var(--slate); margin-bottom: 8px; }
-.coming-soon p { font-size: 15px; color: var(--ink-mid); }
-.coming-soon .notify-form {
-  display: flex; gap: 8px; justify-content: center; margin-top: 24px; flex-wrap: wrap;
-}
-
-/* ─── FOOTER ─── */
-footer {
-  background: var(--slate); color: rgba(255,255,255,0.65);
-  padding: 64px 0 32px;
-}
-.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
-.footer-tag { font-size: 13.5px; margin-top: 16px; line-height: 1.65; color: var(--sage); max-width: 280px; }
-.footer-h { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.4); margin-bottom: 16px; }
-.footer-links { display: flex; flex-direction: column; gap: 10px; }
-.footer-links a { font-size: 14px; color: var(--sage); transition: color .2s; }
-.footer-links a:hover { color: #fff; }
-.footer-bottom {
-  border-top: 1px solid rgba(255,255,255,0.08);
-  padding-top: 28px; display: flex; justify-content: space-between;
-  font-size: 13px; color: rgba(255,255,255,0.3); flex-wrap: wrap; gap: 8px;
-}
-.footer-bottom a { color: rgba(255,255,255,0.4); }
-.footer-bottom a:hover { color: #fff; }
-.logo { filter: brightness(0) invert(1); opacity: 0.9; }
-
-/* ─── WA FLOAT ─── */
-.wa-float {
-  position: fixed; bottom: 28px; right: 28px; z-index: 999;
-  width: 52px; height: 52px; border-radius: 50%;
-  background: var(--wa); color: #fff;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 4px 16px rgba(37,211,102,0.4);
-  transition: transform .2s;
-}
-.wa-float:hover { transform: scale(1.08); }
-.wa-float svg { width: 28px; height: 28px; fill: #fff; }
-
-/* ─── RESPONSIVE ─── */
-@media (max-width: 768px) {
-  .nav-links { display: none; }
-  .burger { display: flex; }
-  .page-hero { padding: 100px 0 48px; }
-  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
-  #map { height: 360px; }
-}
-</style>
+</script>
 <!-- chrome:head -->
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/chrome.css">
 <script src="/assets/js/chrome.js" defer></script>
 <!-- /chrome:head -->
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/assets/css/routes.css">
 </head>
 <body>
 <!-- chrome:header -->
@@ -507,264 +98,226 @@ footer {
 </header>
 <div id="site-content" tabindex="-1"></div>
 <!-- /chrome:header -->
-
-
-<!-- ════ HERO ════ -->
-<section class="page-hero">
-  <div class="wrap">
-    <div class="auth-strip">
-      <span class="auth-who" id="auth-who" style="display:none;"></span>
-      <button class="auth-btn" id="auth-signin">Sign in</button>
-      <button class="auth-btn ghost" id="auth-signout" style="display:none;">Sign out</button>
-    </div>
-    <div class="hero-label">
-      <span>INTERACTIVE ROUTES</span>
-    </div>
-    <h1>Practice on <em>real</em> test roads</h1>
-    <p>Every route is hand-picked from actual DVSA test areas. Follow along in the car, download to your sat-nav, or walk the route on your phone before your lesson.</p>
-    <div class="hero-stats">
-      <div class="hero-stat"><div class="num" id="stat-routes">—</div><div class="lbl">Routes live</div></div>
-      <div class="hero-stat"><div class="num" id="stat-centres">—</div><div class="lbl">Test centres</div></div>
-      <div class="hero-stat"><div class="num">GPX</div><div class="lbl">Download format</div></div>
-    </div>
-    <!-- Area tabs inside hero so they feel connected -->
-    <div class="area-tabs">
-      <button class="area-tab active" data-area="peterborough">Peterborough</button>
-      <button class="area-tab" data-area="grantham">Grantham</button>
-      <button class="area-tab" data-area="kettering">Kettering</button>
-      <button class="area-tab" data-area="boston">Boston</button>
-      <button class="area-tab" data-area="kingslynn">King's Lynn</button>
-    </div>
-  </div>
-</section>
-
-<!-- ════ ROUTES BODY ════ -->
-<div class="wrap">
-
-  <!-- ── PETERBOROUGH ── -->
-  <div class="area-panel" id="panel-peterborough">
-    <!-- Route tabs are built from the Supabase catalogue at runtime -->
-    <div class="route-tabs" id="route-tabs-peterborough" style="padding-top:32px;"></div>
-
-    <div class="routes-layout">
-
-      <!-- Map -->
-      <div>
-        <div class="map-wrap">
-          <div id="map"></div>
-          <div class="map-controls">
-            <button class="map-btn map-btn-white" id="btn-fit">⤢ Fit route</button>
-            <button class="map-btn map-btn-red" id="btn-gpx">↓ GPX</button>
-          </div>
-        </div>
-
-        <!-- Instructor notes below map -->
-        <div class="glass-card" style="margin-top:20px; padding:24px;">
-          <h3 style="font-size:16px;font-weight:800;color:var(--slate);margin-bottom:16px;">
-            📋 Instructor notes
-          </h3>
-          <div class="note-list" id="route-notes"></div>
-        </div>
-
-        <!-- Video -->
-        <div class="glass-card" style="margin-top:20px; padding:24px;" id="video-card">
-          <h3 style="font-size:16px;font-weight:800;color:var(--slate);margin-bottom:16px;">
-            ▶ Route walkthrough video
-          </h3>
-          <div id="video-container"></div>
-        </div>
-      </div>
-
-      <!-- Sidebar -->
-      <div class="sidebar">
-
-        <!-- Route info -->
-        <div class="glass-card info-card">
-          <h3>
-            <span class="icon icon-red">📍</span>
-            Route details
-          </h3>
-          <div class="stat-row">
-            <div class="stat-box"><div class="val" id="stat-distance">—</div><div class="key">Distance</div></div>
-            <div class="stat-box"><div class="val" id="stat-duration">—</div><div class="key">Est. time</div></div>
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap;">
-            <span class="diff-badge" id="stat-difficulty"></span>
-            <span style="font-size:12px;color:var(--ink-low);" id="stat-waypoint-count"></span>
-          </div>
-          <p style="font-size:13.5px;color:var(--ink-mid);line-height:1.65;" id="route-description"></p>
-        </div>
-
-        <!-- Waypoints -->
-        <div class="glass-card info-card">
-          <h3>
-            <span class="icon icon-slate">🔵</span>
-            Waypoints
-          </h3>
-          <div class="waypoint-list" id="waypoint-list"></div>
-        </div>
-
-        <!-- CTA -->
-        <div class="glass-card info-card" style="background:linear-gradient(135deg,var(--slate) 0%,#1a2b3c 100%);border-color:transparent;">
-          <p style="font-size:13px;color:var(--sage);margin-bottom:4px;font-weight:600;letter-spacing:1px;text-transform:uppercase;">Want to practise this route?</p>
-          <h3 style="font-size:18px;font-weight:800;color:#fff;margin-bottom:8px;display:block;">Book a lesson with Robert</h3>
-          <p style="font-size:13px;color:var(--sage);margin-bottom:20px;line-height:1.6;">Tell Robert you've studied this route — he'll start you on roads you already know.</p>
-          <a href="/book.html" class="btn btn-red" style="width:100%;justify-content:center;">Book Online →</a>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- ── GRANTHAM (coming soon) ── -->
-  <div class="area-panel" id="panel-grantham" style="display:none;">
-    <!-- Route tabs are built from the Supabase catalogue at runtime -->
-    <div class="route-tabs" id="route-tabs-grantham" style="padding-top:32px;"></div>
-
-    <div class="routes-layout">
-      <div>
-        <div class="map-wrap">
-          <div id="map-grantham"></div>
-          <div class="map-controls">
-            <button class="map-btn map-btn-white" id="btn-fit-grantham">⤢ Fit route</button>
-            <button class="map-btn map-btn-red" id="btn-gpx-grantham">↓ GPX</button>
-          </div>
-        </div>
-        <div class="glass-card" style="margin-top:20px; padding:24px;">
-          <h3 style="font-size:16px;font-weight:800;color:var(--slate);margin-bottom:16px;">📋 Instructor notes</h3>
-          <div class="note-list" id="route-notes-grantham"></div>
-        </div>
-        <div class="glass-card" style="margin-top:20px; padding:24px;" id="video-card-grantham">
-          <h3 style="font-size:16px;font-weight:800;color:var(--slate);margin-bottom:16px;">▶ Route walkthrough video</h3>
-          <div id="video-container-grantham"></div>
-        </div>
-      </div>
-
-      <div class="sidebar">
-        <div class="glass-card info-card">
-          <h3><span class="icon icon-red">📍</span>Route details</h3>
-          <div class="stat-row">
-            <div class="stat-box"><div class="val" id="stat-distance-grantham">—</div><div class="key">Distance</div></div>
-            <div class="stat-box"><div class="val" id="stat-duration-grantham">—</div><div class="key">Est. time</div></div>
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap;">
-            <span class="diff-badge" id="stat-difficulty-grantham"></span>
-            <span style="font-size:12px;color:var(--ink-low);" id="stat-waypoint-count-grantham"></span>
-          </div>
-          <p style="font-size:13.5px;color:var(--ink-mid);line-height:1.65;" id="route-description-grantham"></p>
-        </div>
-        <div class="glass-card info-card">
-          <h3><span class="icon icon-slate">🔵</span>Waypoints</h3>
-          <div class="waypoint-list" id="waypoint-list-grantham"></div>
-        </div>
-        <div class="glass-card info-card" style="background:linear-gradient(135deg,var(--slate) 0%,#1a2b3c 100%);border-color:transparent;">
-          <p style="font-size:13px;color:var(--sage);margin-bottom:4px;font-weight:600;letter-spacing:1px;text-transform:uppercase;">Want to practise this route?</p>
-          <h3 style="font-size:18px;font-weight:800;color:#fff;margin-bottom:8px;display:block;">Book a lesson with Robert</h3>
-          <p style="font-size:13px;color:var(--sage);margin-bottom:20px;line-height:1.6;">Tell Robert you've studied this route — he'll start you on roads you already know.</p>
-          <a href="/book.html" class="btn btn-red" style="width:100%;justify-content:center;">Book Online →</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── KETTERING ── -->
-  <div class="area-panel" id="panel-kettering" style="display:none;">
-    <!-- Route tabs are built from the Supabase catalogue at runtime -->
-    <div class="route-tabs" id="route-tabs-kettering" style="padding-top:32px;"></div>
-
-    <div class="routes-layout">
-      <div>
-        <div class="map-wrap">
-          <div id="map-kettering"></div>
-          <div class="map-controls">
-            <button class="map-btn map-btn-white" id="btn-fit-kettering">⤢ Fit route</button>
-            <button class="map-btn map-btn-red" id="btn-gpx-kettering">↓ GPX</button>
-          </div>
-        </div>
-        <div class="glass-card" style="margin-top:20px; padding:24px;">
-          <h3 style="font-size:16px;font-weight:800;color:var(--slate);margin-bottom:16px;">📋 Instructor notes</h3>
-          <div class="note-list" id="route-notes-kettering"></div>
-        </div>
-        <div class="glass-card" style="margin-top:20px; padding:24px;" id="video-card-kettering">
-          <h3 style="font-size:16px;font-weight:800;color:var(--slate);margin-bottom:16px;">▶ Route walkthrough video</h3>
-          <div id="video-container-kettering"></div>
-        </div>
-      </div>
-
-      <div class="sidebar">
-        <div class="glass-card info-card">
-          <h3><span class="icon icon-red">📍</span>Route details</h3>
-          <div class="stat-row">
-            <div class="stat-box"><div class="val" id="stat-distance-kettering">—</div><div class="key">Distance</div></div>
-            <div class="stat-box"><div class="val" id="stat-duration-kettering">—</div><div class="key">Est. time</div></div>
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap;">
-            <span class="diff-badge" id="stat-difficulty-kettering"></span>
-            <span style="font-size:12px;color:var(--ink-low);" id="stat-waypoint-count-kettering"></span>
-          </div>
-          <p style="font-size:13.5px;color:var(--ink-mid);line-height:1.65;" id="route-description-kettering"></p>
-        </div>
-        <div class="glass-card info-card">
-          <h3><span class="icon icon-slate">🔵</span>Waypoints</h3>
-          <div class="waypoint-list" id="waypoint-list-kettering"></div>
-        </div>
-        <div class="glass-card info-card" style="background:linear-gradient(135deg,var(--slate) 0%,#1a2b3c 100%);border-color:transparent;">
-          <p style="font-size:13px;color:var(--sage);margin-bottom:4px;font-weight:600;letter-spacing:1px;text-transform:uppercase;">Want to practise this route?</p>
-          <h3 style="font-size:18px;font-weight:800;color:#fff;margin-bottom:8px;display:block;">Book a lesson with Robert</h3>
-          <p style="font-size:13px;color:var(--sage);margin-bottom:20px;line-height:1.6;">Tell Robert you've studied this route — he'll start you on roads you already know.</p>
-          <a href="/book.html" class="btn btn-red" style="width:100%;justify-content:center;">Book Online →</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── BOSTON (coming soon) ── -->
-  <div class="area-panel" id="panel-boston" style="display:none;">
-    <div class="glass-card coming-soon" style="margin-top:32px;">
-      <div class="icon">🗺</div>
-      <h3>Boston routes coming soon</h3>
-      <p>Routes around the Boston test centre are on the way.<br>Message Robert and he'll tell you when they go live.</p>
-      <div class="notify-form">
-        <a class="btn btn-red" href="https://wa.me/447872347686?text=Hi%20Robert%2C%20when%20will%20the%20Boston%20test%20routes%20be%20ready%3F" target="_blank" rel="noopener">Ask Robert about Boston routes</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── KING'S LYNN (coming soon) ── -->
-  <div class="area-panel" id="panel-kingslynn" style="display:none;">
-    <div class="glass-card coming-soon" style="margin-top:32px;">
-      <div class="icon">🗺</div>
-      <h3>King's Lynn routes coming soon</h3>
-      <p>Routes around the King's Lynn test centre are on the way.<br>Message Robert and he'll tell you when they go live.</p>
-      <div class="notify-form">
-        <a class="btn btn-red" href="https://wa.me/447872347686?text=Hi%20Robert%2C%20when%20will%20the%20King%27s%20Lynn%20test%20routes%20be%20ready%3F" target="_blank" rel="noopener">Ask Robert about King's Lynn routes</a>
-      </div>
-    </div>
-  </div>
-
-</div><!-- /wrap -->
-
-
-
-<!-- ════ SIGN IN DIALOG ════ -->
-<div class="auth-modal" id="auth-modal">
-  <div class="auth-card">
-    <h3>Sign in</h3>
-    <p>Pop in your email and we'll send you a sign-in link — no password to remember.</p>
-    <input class="auth-input" type="email" id="auth-email" placeholder="you@example.com" autocomplete="email">
-    <p class="auth-msg" id="auth-msg"></p>
-    <div class="auth-actions">
-      <button class="auth-btn" id="auth-send">Email me a link</button>
-      <button class="auth-btn ghost" id="auth-cancel">Cancel</button>
-    </div>
-  </div>
+<main>
+<section class="w ph1"><h1>See the test routes before your test</h1><p>27 full drives, filmed on the roads around the Peterborough and Grantham test centres. Free to watch, whoever teaches you.</p></section>
+<section class="w rgrid"><div class="sign ar"><h2>Which roads worry you?</h2><ul class="areas">
+<li><a href="#eye"><span>Eye and Dogsthorpe</span><b>10<span class="sr"> videos</span></b></a></li>
+<li><a href="#fletton"><span>Fletton and Hampton</span><b>6<span class="sr"> videos</span></b></a></li>
+<li><a href="#stanground"><span>Stanground and Farcet</span><b>4<span class="sr"> videos</span></b></a></li>
+<li><a href="#centre"><span>City centre and hospital</span><b>4<span class="sr"> videos</span></b></a></li>
+<li><a href="#more"><span>More Peterborough drives</span><b>2<span class="sr"> videos</span></b></a></li>
+<li><a href="#grantham"><span>Grantham</span><b>1<span class="sr"> video</span></b></a></li>
+</ul></div>
+<div class="films"><a class="film" href="https://www.youtube.com/watch?v=mICO3n-GpNM" data-yt="mICO3n-GpNM" target="_blank" rel="noopener"><span class="im"><img src="/assets/img/road-ramsey.webp" alt="The bend on Ramsey Road seen through the windscreen" width="720" height="342"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg></span><strong>Stanground, Farcet and Ramsey Road</strong><small>28 minutes</small></a>
+<a class="film" href="https://www.youtube.com/watch?v=QHpPdweZFmA" data-yt="QHpPdweZFmA" target="_blank" rel="noopener"><span class="im"><img src="/assets/img/road-eye.webp" alt="Coming up to Eye Roundabout, with A47 and EYE painted on the lanes" width="570" height="240"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg></span><strong>Eye Roundabout, which lane for exit 1</strong><small>8 minutes</small></a></div></section>
+<section class="w"><p class="note"><strong>Learn the roads, not the order.</strong> Your examiner may take you a different way, so use these to spot what catches people out.</p>
+<section id="eye" class="grp"><h2>Eye and Dogsthorpe</h2>
+<ul class="vl">
+<li><a href="https://www.youtube.com/watch?v=TdgjoiLrZ8E" data-yt="TdgjoiLrZ8E" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Gunthorpe, Eye Roundabout and Paston</strong><small>27 min. Parallel parking</small></span></a><a href="#maps" data-map="gunthorpe-eye-paston">Route map<span class="sr">: Gunthorpe, Eye Roundabout and Paston</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=Wyq0oH4hBrw" data-yt="Wyq0oH4hBrw" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Paston, Gunthorpe and Eye Roundabout</strong><small>31 min. Sat nav, parallel parking</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=306YV2fXW7k" data-yt="306YV2fXW7k" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Eye Services Roundabout, twice</strong><small>25 min. Sat nav</small></span></a><a href="#maps" data-map="peterborough-dtc-gunthorpe-rdb-j20-eye-rdb">Route map<span class="sr">: Eye Services Roundabout, twice</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=MflVUD-WqqE" data-yt="MflVUD-WqqE" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Eye Village, J20 and the Old Tip Roundabout</strong><small>24 min. Emergency stop</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=qn_iF5xbwcI" data-yt="qn_iF5xbwcI" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Eye Village</strong><small>32 min. Sat nav, parallel parking, emergency stop</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=d37PmcE0uf4" data-yt="d37PmcE0uf4" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Eye Roundabout, exit 3 to Eye Village</strong><small>25 min. Emergency stop</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=VqpOrv9dodM" data-yt="VqpOrv9dodM" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Roman Fields, Eye Roundabout and J20</strong><small>27 min. Sat nav</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=ujAKdtDab0U" data-yt="ujAKdtDab0U" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Eastfield Road, Eastern Avenue and Dogsthorpe</strong><small>24 min. Sat nav, parallel parking</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=knSsf0sarNA" data-yt="knSsf0sarNA" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Lincoln Road, Park Road and the STOP sign</strong><small>30 min. Bay parking, pulling up on the right</small></span></a><a href="#maps" data-map="stop-sign">Route map<span class="sr">: Lincoln Road, Park Road and the STOP sign</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=FRWf7kx43s8" data-yt="FRWf7kx43s8" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Thorney and Eye Village</strong><small>24 min. An older route that may return</small></span></a></li>
+</ul></section>
+<section id="fletton" class="grp"><h2>Fletton and Hampton</h2>
+<ul class="vl">
+<li><a href="https://www.youtube.com/watch?v=n7F11x3XHXk" data-yt="n7F11x3XHXk" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Fletton Avenue, Hempsted and Hampton Roundabout</strong><small>29 min. Newest, December 2026</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=pykYEzYrE5M" data-yt="pykYEzYrE5M" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Old Fletton, Hempsted and Hampton Roundabout</strong><small>33 min. Back by Fletton Parkway and Oxney Road</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=LL1sm8y2YDk" data-yt="LL1sm8y2YDk" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Rivergate, Old Fletton and Hempsted</strong><small>25 min. Back by Boongate Roundabout</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=Qd9KZNfGynM" data-yt="Qd9KZNfGynM" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>City centre, Old Fletton and Stanground</strong><small>22 min. Sat nav</small></span></a><a href="#maps" data-map="peterborough-dtc-old-fletton">Route map<span class="sr">: City centre, Old Fletton and Stanground</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=QoSXKcvkeT0" data-yt="QoSXKcvkeT0" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>London Road and Oundle Road</strong><small>23 min. Sat nav, reversing on the right</small></span></a><a href="#maps" data-map="kfc-london-rd-hampton-boongate-rdb">Route map<span class="sr">: London Road and Oundle Road</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=bnz4IS82mzg" data-yt="bnz4IS82mzg" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Hampton, Westwood and Queensgate</strong><small>25 min. Out by Fletton Parkway</small></span></a></li>
+</ul></section>
+<section id="stanground" class="grp"><h2>Stanground and Farcet</h2>
+<ul class="vl">
+<li><a href="https://www.youtube.com/watch?v=mICO3n-GpNM" data-yt="mICO3n-GpNM" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Stanground, Farcet and Ramsey Road</strong><small>28 min. Sat nav</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=vJm_Glp2WMk" data-yt="vJm_Glp2WMk" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Country roads by Stanground and Farcet</strong><small>29 min. Full commentary</small></span></a><a href="#maps" data-map="peterborough-dtc-cardea-farcet">Route map<span class="sr">: Country roads by Stanground and Farcet</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=wrGwDyOoGz4" data-yt="wrGwDyOoGz4" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>The bumpy back roads by Farcet</strong><small>29 min. With commentary</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=VG9lBZctKcc" data-yt="VG9lBZctKcc" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Stanground and Frank Perkins Parkway</strong><small>29 min. Sat nav</small></span></a><a href="#maps" data-map="peterborough-dtc-stanground-amazon-rdb">Route map<span class="sr">: Stanground and Frank Perkins Parkway</span></a></li>
+</ul></section>
+<section id="centre" class="grp"><h2>City centre and hospital</h2>
+<ul class="vl">
+<li><a href="https://www.youtube.com/watch?v=rw6vUzwmTe0" data-yt="rw6vUzwmTe0" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>City centre, Waitrose and Queensgate</strong><small>26 min. Sat nav</small></span></a><a href="#maps" data-map="peterborough-dtc-waitrose-queensgate">Route map<span class="sr">: City centre, Waitrose and Queensgate</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=AZMB9sCyrI8" data-yt="AZMB9sCyrI8" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Thorpe Road and Frank Perkins Parkway</strong><small>29 min. Added April 2026</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=dA9OFypBRlw" data-yt="dA9OFypBRlw" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>City Hospital, Soke Parkway and the centre</strong><small>29 min. Sat nav</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=6199ygpoLZ8" data-yt="6199ygpoLZ8" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Frank Perkins Parkway to the City Hospital</strong><small>28 min. Sat nav</small></span></a></li>
+</ul></section>
+<section id="more" class="grp"><h2>More Peterborough drives</h2>
+<ul class="vl">
+<li><a href="https://www.youtube.com/watch?v=oD05j9HFGbM" data-yt="oD05j9HFGbM" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Following the road signs</strong><small>30 min. Reversing on the right</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=u0tRHfoNXMQ" data-yt="u0tRHfoNXMQ" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>A changed route, with common mistakes</strong><small>26 min. Full commentary</small></span></a></li>
+</ul></section>
+<section id="grantham" class="grp"><h2>Grantham</h2>
+<ul class="vl">
+<li><a href="https://www.youtube.com/watch?v=RiA8y3onmWg" data-yt="RiA8y3onmWg" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Grantham town, with a learner driving</strong><small>39 min. Reversing on the right</small></span></a></li>
+</ul></section>
+<section id="roundabouts" class="grp"><h2>One roundabout at a time</h2>
+<ul class="vl">
+<li><a href="https://www.youtube.com/watch?v=QHpPdweZFmA" data-yt="QHpPdweZFmA" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Eye Roundabout, exit 1</strong><small>8 min</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=9xghOsepSiY" data-yt="9xghOsepSiY" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Eye Roundabout, exit 4 with three lanes</strong><small>6 min</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=yGkuk9kqxgM" data-yt="yGkuk9kqxgM" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>City centre roundabouts</strong><small>4 min</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=RMp8rVZvOtE" data-yt="RMp8rVZvOtE" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>Brotherhood Roundabout, in a real lesson</strong><small>4 min</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=liEZkcBAlhw" data-yt="liEZkcBAlhw" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>J20, the spiral roundabout</strong><small>1 min</small></span></a></li>
+</ul></section></section>
+<section class="w" id="maps"><h2>Follow a route on the map</h2>
+<p class="lead">Play the route turn by turn, read Robert’s notes, or download it for your sat nav.</p>
+<noscript><p class="note" style="margin-top:20px">The maps need JavaScript. The films above work without it.</p></noscript>
+<div class="chips" role="group" aria-label="Test centre"><button type="button" class="area-tab active" data-area="peterborough" aria-pressed="true">Peterborough</button><button type="button" class="area-tab" data-area="grantham" aria-pressed="false">Grantham</button><button type="button" class="area-tab" data-area="kettering" aria-pressed="false">Kettering</button><button type="button" class="area-tab" data-area="boston" aria-pressed="false">Boston</button><button type="button" class="area-tab" data-area="kingslynn" aria-pressed="false">King’s Lynn</button></div>
+<div class="auth-strip"><span class="auth-who" id="auth-who" style="display:none"></span><button type="button" id="auth-signin">Sign in</button><button type="button" id="auth-signout" style="display:none">Sign out</button></div>
+<div class="area-panel" id="panel-peterborough">
+<div class="route-tabs chips" id="route-tabs-peterborough"></div>
+<div class="routes-layout">
+<div>
+<div class="map-wrap"><div class="map" id="map"></div>
+<div class="map-controls"><button type="button" class="map-btn" id="btn-fit">Whole route</button><button type="button" class="map-btn" id="btn-gpx">Download GPX</button></div></div>
+<div class="blk" id="video-container"></div>
+<div class="blk"><h3>Robert’s notes</h3><ul class="note-list" id="route-notes"></ul></div>
 </div>
-
-<!-- Leaflet JS -->
+<div>
+<h3>About this route</h3>
+<p id="route-description"></p>
+<dl class="facts"><div><dt>Distance</dt><dd id="stat-distance"></dd></div><div><dt>About</dt><dd id="stat-duration"></dd></div><div><dt>Level</dt><dd id="stat-difficulty"></dd></div></dl>
+<div class="blk"><h3>Turns</h3><p id="stat-waypoint-count"></p><div class="waypoint-list" id="waypoint-list"></div></div>
+</div>
+</div>
+</div>
+<div class="area-panel" id="panel-grantham" style="display:none">
+<div class="route-tabs chips" id="route-tabs-grantham"></div>
+<div class="routes-layout">
+<div>
+<div class="map-wrap"><div class="map" id="map-grantham"></div>
+<div class="map-controls"><button type="button" class="map-btn" id="btn-fit-grantham">Whole route</button><button type="button" class="map-btn" id="btn-gpx-grantham">Download GPX</button></div></div>
+<div class="blk" id="video-container-grantham"></div>
+<div class="blk"><h3>Robert’s notes</h3><ul class="note-list" id="route-notes-grantham"></ul></div>
+</div>
+<div>
+<h3>About this route</h3>
+<p id="route-description-grantham"></p>
+<dl class="facts"><div><dt>Distance</dt><dd id="stat-distance-grantham"></dd></div><div><dt>About</dt><dd id="stat-duration-grantham"></dd></div><div><dt>Level</dt><dd id="stat-difficulty-grantham"></dd></div></dl>
+<div class="blk"><h3>Turns</h3><p id="stat-waypoint-count-grantham"></p><div class="waypoint-list" id="waypoint-list-grantham"></div></div>
+</div>
+</div>
+</div>
+<div class="area-panel" id="panel-kettering" style="display:none">
+<div class="route-tabs chips" id="route-tabs-kettering"></div>
+<div class="routes-layout">
+<div>
+<div class="map-wrap"><div class="map" id="map-kettering"></div>
+<div class="map-controls"><button type="button" class="map-btn" id="btn-fit-kettering">Whole route</button><button type="button" class="map-btn" id="btn-gpx-kettering">Download GPX</button></div></div>
+<div class="blk" id="video-container-kettering"></div>
+<div class="blk"><h3>Robert’s notes</h3><ul class="note-list" id="route-notes-kettering"></ul></div>
+</div>
+<div>
+<h3>About this route</h3>
+<p id="route-description-kettering"></p>
+<dl class="facts"><div><dt>Distance</dt><dd id="stat-distance-kettering"></dd></div><div><dt>About</dt><dd id="stat-duration-kettering"></dd></div><div><dt>Level</dt><dd id="stat-difficulty-kettering"></dd></div></dl>
+<div class="blk"><h3>Turns</h3><p id="stat-waypoint-count-kettering"></p><div class="waypoint-list" id="waypoint-list-kettering"></div></div>
+</div>
+</div>
+</div>
+<div class="area-panel" id="panel-boston" style="display:none"><div class="soon"><h3>Boston routes are coming</h3><p>Robert is still mapping the roads around the Boston test centre. Message him and he will tell you when they are ready.</p><p class="acts"><a class="btn" href="https://wa.me/447872347686?text=Hi%20Robert%2C%20when%20will%20the%20Boston%20test%20routes%20be%20ready%3F" target="_blank" rel="noopener">Ask about Boston routes</a></p></div></div>
+<div class="area-panel" id="panel-kingslynn" style="display:none"><div class="soon"><h3>King’s Lynn routes are coming</h3><p>Robert is still mapping the roads around the King’s Lynn test centre. Message him and he will tell you when they are ready.</p><p class="acts"><a class="btn" href="https://wa.me/447872347686?text=Hi%20Robert%2C%20when%20will%20the%20King%27s%20Lynn%20test%20routes%20be%20ready%3F" target="_blank" rel="noopener">Ask about King’s Lynn routes</a></p></div></div>
+</section>
+<section class="tint"><div class="w two mid"><div><h2>Drive them with an instructor</h2><p>Test preparation is four hours on the roads around your test centre: Peterborough, Grantham, Kettering or Boston. It costs £160.</p></div><p class="acts"><a class="btn" href="https://wa.me/447872347686?text=Hi%20Robert%2C%20I%27d%20like%20to%20ask%20about%20test%20preparation." target="_blank" rel="noopener">Ask on WhatsApp</a><a class="btn alt" href="/prices.html">See all prices</a></p></div></section>
+<dialog class="auth-modal" id="auth-modal" aria-labelledby="auth-title"><h2 id="auth-title">Sign in</h2><p>Type your email and we will send you a sign-in link. There is no password to remember.</p>
+<label for="auth-email">Your email</label><input type="email" id="auth-email" autocomplete="email">
+<p class="auth-msg" id="auth-msg" role="status"></p>
+<p class="acts"><button type="button" class="btn" id="auth-send">Email me a link</button><button type="button" class="btn alt" id="auth-cancel">Cancel</button></p></dialog>
+</main>
+<!-- chrome:footer -->
+<footer class="site-c site-foot"><div class="site-w site-cols">
+<div><p class="site-name">D4Driving School of Motoring</p>
+<p>Peterborough</p>
+<ul><li><a href="tel:07872347686">07872 347686</a></li>
+<li><a href="https://wa.me/447872347686" target="_blank" rel="noopener">WhatsApp</a></li>
+<li><a href="mailto:info@d4driving.co.uk">info@d4driving.co.uk</a></li></ul>
+<p class="site-soc"><a href="https://www.youtube.com/@d4drivingSOM" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@d4drivingsom" target="_blank" rel="noopener">TikTok</a></p></div>
+<div><h2>Lessons</h2><ul>
+<li><a href="/book-assessment.html">Your first assessment</a></li>
+<li><a href="/driving-lessons.html#manual">Manual lessons</a></li>
+<li><a href="/driving-lessons.html#automatic">Automatic lessons</a></li>
+<li><a href="/driving-lessons.html#test-preparation">Test preparation</a></li>
+<li><a href="/driving-lessons.html#semi-intensive">Semi-intensive course</a></li>
+<li><a href="/book.html">Book your next lesson</a></li>
+<li><a href="/waiting-list.html">Waiting list</a></li>
+<li><a href="/nauka-jazdy-peterborough.html">Lekcje po polsku</a></li>
+<li><a href="/prices.html">Prices</a></li>
+</ul></div>
+<div><h2>Free help</h2><ul>
+<li><a href="/theory-quiz.html">Theory quiz</a></li>
+<li><a href="/ready-check.html">Are you test-ready?</a></li>
+<li><a href="/routes.html" aria-current="page">Test routes</a></li>
+<li><a href="/manoeuvres-quiz.html">Manoeuvres quiz</a></li>
+<li><a href="/mock-test.html">Free mock test</a></li>
+<li><a href="/starter-pack.html">Starter pack</a></li>
+<li><a href="/blog.html">Driving tips</a></li>
+<li><a href="https://www.youtube.com/@d4drivingSOM" target="_blank" rel="noopener">YouTube channel</a></li>
+<li><a href="https://www.tiktok.com/@d4drivingsom" target="_blank" rel="noopener">TikTok</a></li>
+</ul></div>
+<div><h2>About</h2><ul>
+<li><a href="/instructors.html#robert">Robert</a></li>
+<li><a href="/stuart-janiak.html">Stuart</a></li>
+<li><a href="/driving-lessons.html#cars">The cars</a></li>
+<li><a href="/driving-lessons.html#areas">Areas we cover</a></li>
+<li><a href="/questions.html">Questions and answers</a></li>
+<li><a href="/questions.html#contact">Contact</a></li>
+<li><a href="/gift-cards.html">Gift cards</a></li>
+<li><a href="/reviews.html">Reviews</a></li>
+<li><a href="/terms.html">Terms</a></li>
+<li><a href="/privacy.html">Privacy</a></li>
+</ul></div>
+</div></footer>
+<div class="site-c site-sheet" id="site-more" role="dialog" aria-label="Menu" hidden><div class="site-sheet-top"><strong>Where to?</strong><button type="button" data-close>Close</button></div>
+<div class="site-panel"><ul class="site-one"><li><a href="/routes.html" aria-current="page">Test routes<small>27 filmed drives</small></a></li></ul>
+<details open><summary>Lessons</summary><ul>
+<li><a href="/book-assessment.html">Your first assessment<small>90 minutes, £45</small></a></li>
+<li><a href="/driving-lessons.html#manual">Manual lessons<small>Toyota Aygo X or Mini</small></a></li>
+<li><a href="/driving-lessons.html#automatic">Automatic lessons<small>Electric Toyota C-HR+</small></a></li>
+<li><a href="/driving-lessons.html#test-preparation">Test preparation<small>4 hours, £160</small></a></li>
+<li><a href="/driving-lessons.html#semi-intensive">Semi-intensive course<small>21.5 hours, £840</small></a></li>
+<li><a href="/book.html">Book your next lesson<small>For current learners</small></a></li>
+<li><a href="/waiting-list.html">Waiting list<small>Hear when a time comes up</small></a></li>
+<li><a href="/nauka-jazdy-peterborough.html">Lekcje po polsku<small>Nauka jazdy z Robertem</small></a></li>
+</ul></details>
+<details><summary>Free help</summary><ul>
+<li><a href="/theory-quiz.html">Theory quiz<small>Practice questions</small></a></li>
+<li><a href="/ready-check.html">Are you test-ready?<small>Two-minute check</small></a></li>
+<li><a href="/routes.html" aria-current="page">Test routes<small>27 filmed drives</small></a></li>
+<li><a href="/manoeuvres-quiz.html">Manoeuvres quiz<small>Bay parking and more</small></a></li>
+<li><a href="/mock-test.html">Free mock test<small>Filmed, selected Mondays</small></a></li>
+<li><a href="/starter-pack.html">Starter pack<small>Free PDF</small></a></li>
+<li><a href="/blog.html">Driving tips<small>74 articles</small></a></li>
+<li><a href="https://www.youtube.com/@d4drivingSOM" target="_blank" rel="noopener">YouTube channel<small>41,000+ subscribers</small></a></li>
+<li><a href="https://www.tiktok.com/@d4drivingsom" target="_blank" rel="noopener">TikTok<small>@d4drivingsom</small></a></li>
+</ul></details>
+<details><summary>About</summary><ul>
+<li><a href="/instructors.html#robert">Robert<small>Instructor since 2017</small></a></li>
+<li><a href="/stuart-janiak.html">Stuart<small>Trainee instructor</small></a></li>
+<li><a href="/driving-lessons.html#cars">The cars<small>Two Toyotas and a Mini</small></a></li>
+<li><a href="/driving-lessons.html#areas">Areas we cover<small>Peterborough and nearby</small></a></li>
+<li><a href="/questions.html">Questions and answers<small>Prices, areas, booking</small></a></li>
+<li><a href="/questions.html#contact">Contact<small>WhatsApp or call</small></a></li>
+<li><a href="/gift-cards.html">Gift cards<small>For lessons and blocks</small></a></li>
+</ul></details>
+<ul class="site-one"><li><a href="/reviews.html">Reviews<small>5.0 on Google</small></a></li>
+<li><a href="tel:07872347686">Call<small>07872 347686</small></a></li></ul></div></div>
+<nav class="site-c site-tabs" aria-label="Main, phone">
+<a href="/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+<a href="/prices.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M18 7a4 4 0 0 0-7.6 1.7V20M7 13h7M7 20h11"/></svg>Prices</a>
+<a class="site-go" href="/book-assessment.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Book</a>
+<a href="https://wa.me/447872347686" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>WhatsApp</a>
+<button type="button" data-menu="site-more"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button>
+</nav>
+<!-- /chrome:footer -->
+<script src="/assets/js/video-play.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="/route-anim.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 // ─── SUPABASE ──────────────────────────────────────────────────────────────
 // Route data lives in Supabase now, not in this file and not in a public
@@ -822,14 +375,15 @@ function paintAuth(session) {
   who.textContent = on ? session.user.email : '';
 }
 
+const authBox = document.getElementById('auth-modal');
 function openAuth() {
-  document.getElementById('auth-modal').classList.add('open');
   const m = document.getElementById('auth-msg');
   m.textContent = ''; m.className = 'auth-msg';
+  if (!authBox.open) authBox.showModal();   // Escape and focus are handled by <dialog>
   document.getElementById('auth-email').focus();
 }
 function closeAuth() {
-  document.getElementById('auth-modal').classList.remove('open');
+  if (authBox.open) authBox.close();
 }
 
 async function sendLink() {
@@ -851,7 +405,7 @@ async function sendLink() {
   });
 
   btn.disabled = false;
-  m.textContent = error ? error.message : 'Check your email — the link is on its way.';
+  m.textContent = error ? error.message : 'Check your email. The link is on its way.';
   m.className = 'auth-msg ' + (error ? 'err' : 'ok');
 }
 
@@ -872,9 +426,7 @@ document.getElementById('auth-signin').addEventListener('click', openAuth);
 document.getElementById('auth-cancel').addEventListener('click', closeAuth);
 document.getElementById('auth-send').addEventListener('click', sendLink);
 document.getElementById('auth-signout').addEventListener('click', () => sbAuth.auth.signOut());
-document.getElementById('auth-modal').addEventListener('click', e => {
-  if (e.target.id === 'auth-modal') closeAuth();
-});
+authBox.addEventListener('click', e => { if (e.target === authBox) closeAuth(); });
 document.getElementById('auth-email').addEventListener('keydown', e => {
   if (e.key === 'Enter') sendLink();
 });
@@ -918,10 +470,6 @@ function routeDistance(track) {
   for (let i = 1; i < track.length; i++) d += haversine(track[i-1], track[i]);
   return d;
 }
-function diffClass(d) {
-  return d === 'beginner' ? 'diff-beginner' : d === 'intermediate' ? 'diff-intermediate' : 'diff-advanced';
-}
-
 // Estimated time. GPX files carry no timestamps, so this is distance over an
 // assumed average speed — there is nothing better to measure.
 //
@@ -986,6 +534,10 @@ async function loadCatalogue() {
 
 const isLocked = meta => !accessibleIds.has(meta.id);
 
+function press(all, b) {
+  all.forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); });
+}
+
 function buildTabs(area) {
   const host = document.getElementById('route-tabs-' + area);
   if (!host) return;
@@ -996,8 +548,7 @@ function buildTabs(area) {
   const list = catalogue[area] || [];
   const layout = document.getElementById('panel-' + area)?.querySelector('.routes-layout');
   if (!list.length) {
-    host.innerHTML = '<p style="font-size:14px;color:var(--ink-low);padding:8px 0;">' +
-      'Routes for this test centre are being mapped now — check back soon.</p>';
+    host.innerHTML = '<p>Robert is still mapping the routes for this test centre.</p>';
     if (layout) layout.style.display = 'none';
     return;
   }
@@ -1005,12 +556,14 @@ function buildTabs(area) {
 
   list.forEach((meta, i) => {
     const b = document.createElement('button');
-    b.className = 'route-tab' + (i === 0 ? ' active' : '') + (isLocked(meta) ? ' locked' : '');
+    const on = currentRouteKey ? meta.key === currentRouteKey : i === 0;
+    b.type = 'button';
+    b.className = 'route-tab' + (on ? ' active' : '') + (isLocked(meta) ? ' locked' : '');
+    b.setAttribute('aria-pressed', on);
     b.dataset.route = meta.key;
     b.textContent = meta.name;
     b.addEventListener('click', () => {
-      host.querySelectorAll('.route-tab').forEach(x => x.classList.remove('active'));
-      b.classList.add('active');
+      press(host.querySelectorAll('.route-tab'), b);
       currentRouteKey = meta.key;
       loadRoute(area, meta.key);
     });
@@ -1132,16 +685,15 @@ function showLock(area, on, meta) {
     : '';
   ov.innerHTML =
     '<div class="route-lock-card">' +
-      '<div class="lock-icon">🔒</div>' +
       '<h3>' + meta.name + '</h3>' +
       '<p>' + (meta.distance_km / 1.60934).toFixed(1) + ' miles, ' +
         meta.waypoint_count + ' waypoints' +
         (meta.has_video ? ', with a full walkthrough video' : '') + '.</p>' +
-      '<div class="lock-hint">Part of the ' + (c.name || '') + ' route pack' +
-        (price ? ' — ' + price + ' for every route at this test centre, ' +
-                 'including any we add later' : '') + '.</div>' +
+      '<p>Part of the ' + (c.name || '') + ' route pack' +
+        (price ? ': ' + price + ' for every route at this test centre, ' +
+                 'including any we add later' : '') + '.</p>' +
       (accessToken ? '' :
-        '<button class="auth-btn" id="lock-signin" style="margin-top:16px;">' +
+        '<button type="button" id="lock-signin">' +
         'Already bought a pack? Sign in</button>') +
     '</div>';
 
@@ -1166,22 +718,18 @@ function renderLocked(area, meta) {
     (meta.distance_km / 1.60934).toFixed(1) + ' mi';
   document.getElementById('stat-duration' + s).textContent =
     estMinutes(meta.distance_km) + ' min';
-  const diff = document.getElementById('stat-difficulty' + s);
-  diff.className = 'diff-badge ' + diffClass(meta.difficulty);
-  diff.textContent = meta.difficulty.charAt(0).toUpperCase() + meta.difficulty.slice(1);
+  document.getElementById('stat-difficulty' + s).textContent =
+    meta.difficulty.charAt(0).toUpperCase() + meta.difficulty.slice(1);
   document.getElementById('stat-waypoint-count' + s).textContent =
     meta.waypoint_count + ' waypoints';
   document.getElementById('route-description' + s).textContent = meta.description;
 
   document.getElementById('waypoint-list' + s).innerHTML =
-    '<div class="lock-hint">Turn-by-turn waypoints unlock with the route pack.</div>';
+    '<p>The turns unlock with the route pack.</p>';
   document.getElementById('route-notes' + s).innerHTML =
-    '<div class="lock-hint">Instructor notes unlock with the route pack.</div>';
+    '<li>Robert’s notes unlock with the route pack.</li>';
   document.getElementById('video-container' + s).innerHTML =
-    '<div class="video-wrap"><div class="video-play">🔒</div><div class="video-label"><p>' +
-    (meta.has_video ? 'Walkthrough video unlocks with the route pack'
-                    : 'Route walkthrough video coming soon') +
-    '</p></div></div>';
+    meta.has_video ? '<p>The film of this route unlocks with the route pack.</p>' : '';
 
   currentGpxData = null;
 }
@@ -1238,18 +786,18 @@ function renderSidebar(area, meta, data) {
   const waypoints = data.waypoints;
   document.getElementById('stat-distance' + s).textContent = (km / 1.60934).toFixed(1) + ' mi';
   document.getElementById('stat-duration' + s).textContent = estMinutes(km) + ' min';
-  const diff = document.getElementById('stat-difficulty' + s);
-  diff.className = 'diff-badge ' + diffClass(data.difficulty);
-  diff.textContent = data.difficulty.charAt(0).toUpperCase() + data.difficulty.slice(1);
+  document.getElementById('stat-difficulty' + s).textContent =
+    data.difficulty.charAt(0).toUpperCase() + data.difficulty.slice(1);
   document.getElementById('stat-waypoint-count' + s).textContent = waypoints.length + ' waypoints';
   document.getElementById('route-description' + s).textContent = data.description;
 
   const list = document.getElementById('waypoint-list' + s);
   list.innerHTML = '';
   waypoints.forEach((wp, i) => {
-    const el = document.createElement('div');
+    const el = document.createElement('button');
+    el.type = 'button';
     el.className = 'waypoint-item';
-    el.innerHTML = `<div class="waypoint-num">${i === 0 ? '★' : i}</div><span>${wp.name}</span>`;
+    el.innerHTML = `<b class="waypoint-num">${i || 'S'}</b><span>${wp.name}</span>`;
     el.addEventListener('click', () => {
       maps[area].setView([wp.lat, wp.lon], 16, { animate: true });
       wptMarkers[area][i]?.openPopup();
@@ -1258,25 +806,16 @@ function renderSidebar(area, meta, data) {
   });
 
   document.getElementById('route-notes' + s).innerHTML =
-    (data.notes || []).map(n =>
-      `<div class="note-item"><div class="note-dot"></div><span>${n}</span></div>`
-    ).join('') || '<p style="font-size:13px;color:var(--ink-low);">Instructor notes coming soon.</p>';
+    (data.notes || []).map(n => `<li>${n}</li>`).join('') || '<li>Notes for this route are coming.</li>';
 }
 
 // ─── RENDER VIDEO ──────────────────────────────────────────────────────────
 function renderVideo(area, data) {
   const vc = document.getElementById('video-container' + sfx(area));
-  if (data.youtube_id) {
-    vc.innerHTML = `<div style="border-radius:16px;overflow:hidden;aspect-ratio:16/9;">
-      <iframe width="100%" height="100%" src="https://www.youtube.com/embed/${data.youtube_id}"
-        frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-    </div>`;
-  } else {
-    vc.innerHTML = `<div class="video-wrap">
-      <div class="video-play">▶</div>
-      <div class="video-label"><p>Route walkthrough video coming soon</p></div>
-    </div>`;
-  }
+  const id = /^[\w-]{11}$/.test(data.youtube_id || '') ? data.youtube_id : '';
+  // video-play.js turns the link into a player when it is pressed
+  vc.innerHTML = !id ? '' : `<h3>Watch this route</h3><div class="vl one"><a data-yt="${id}" target="_blank" rel="noopener"
+    href="https://www.youtube.com/watch?v=${id}"><svg class="pl" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#BD2026"/><path d="M18 13.500v21L36 24z" fill="#fff"/></svg><span><strong>${data.name}</strong><small>Filmed by Robert</small></span></a></div>`;
 }
 
 // ─── GPX DOWNLOAD ──────────────────────────────────────────────────────────
@@ -1295,8 +834,7 @@ function downloadGpx() {
 // ─── TABS ──────────────────────────────────────────────────────────────────
 document.querySelectorAll('.area-tab').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.area-tab').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    press(document.querySelectorAll('.area-tab'), btn);
     stopAnim(currentArea);   // never leave playback running in a hidden panel
     currentArea = btn.dataset.area;
     document.querySelectorAll('.area-panel').forEach(p => p.style.display = 'none');
@@ -1305,22 +843,29 @@ document.querySelectorAll('.area-tab').forEach(btn => {
     // Always build the tabs: buildTabs also renders the "being mapped now"
     // state for a converted panel whose routes are all still drafts, and that
     // has to run even though there is nothing to put a map in.
+    currentRouteKey = (catalogue[currentArea] || [])[0]?.key || null;
     buildTabs(currentArea);
 
     // setTimeout defers until the browser has painted the newly-visible panel
-    const list = catalogue[currentArea] || [];
-    if (list.length && !maps[currentArea]) {
+    const area = currentArea, list = catalogue[area] || [];
+    if (list.length) {
       setTimeout(() => {
-        initMap(currentArea);
-        currentRouteKey = list[0].key;
-        loadRoute(currentArea, list[0].key);
+        initMap(area);
+        loadRoute(area, currentRouteKey);
       }, 50);
-    } else if (maps[currentArea]) {
-      maps[currentArea].invalidateSize();
     }
   });
 });
 // Route tabs are created by buildTabs(), which wires their own click handlers.
+
+// "Route map" beside a film opens that route on the map.
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-map]');
+  if (!a) return;
+  if (currentArea !== 'peterborough') document.querySelector('.area-tab[data-area="peterborough"]').click();
+  document.querySelector(`.route-tab[data-route="${a.dataset.map}"]`)?.click();
+  // the link's own #maps address then scrolls the page to the map
+});
 
 // Fit + GPX buttons wired per area
 // Fit + GPX buttons, wired for every area that has a real map panel.
@@ -1337,7 +882,7 @@ document.querySelectorAll('.area-tab').forEach(btn => {
 });
 
 // ─── ANIMATED PLAYBACK ─────────────────────────────────────────────────────
-// ▶ Play route draws the route turn by turn (route-anim.js). It only animates
+// Play route draws the route turn by turn (route-anim.js). It only animates
 // the track this page already loaded under RLS, so locked routes cannot play:
 // renderLocked hides the button and there is no track to animate anyway.
 // Playback starts only when the button is pressed (Robert, 28 Nov 2026).
@@ -1355,11 +900,14 @@ function buildAnimControls(area) {
     return b;
   };
   const ui = animUi[area] = {
-    play:  mk('map-btn-red', '▶ Play route'),
-    pause: mk('map-btn-red', '⏸ Pause'),
-    prev:  mk('map-btn-white map-btn-icon', '⏮', 'Previous turn'),
-    next:  mk('map-btn-white map-btn-icon', '⏭', 'Next turn'),
-    exit:  mk('map-btn-white map-btn-icon', '✕', 'Exit playback and show the whole route'),
+    play:  mk('map-btn-red', 'Play route'),
+    pause: mk('map-btn-red', 'Pause'),
+    prev:  mk('',
+      '<svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M4 3h3v14H4zM17 3v14L8 10z"/></svg>', 'Previous turn'),
+    next:  mk('',
+      '<svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M13 3h3v14h-3zM3 3v14l9-7z"/></svg>', 'Next turn'),
+    exit:  mk('',
+      '<svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M4.500 2.500 10 8l5.500-5.500 2 2L12 10l5.500 5.500-2 2L10 12l-5.500 5.500-2-2L8 10 2.500 4.500z"/></svg>', 'Exit playback and show the whole route'),
     fit:   document.getElementById('btn-fit' + sfx(area)),
     gpx:   document.getElementById('btn-gpx' + sfx(area)),
     counter: document.createElement('div'),
@@ -1421,7 +969,7 @@ function startAnim(area) {
   anims[area] = RouteAnim.create(maps[area], d.track, d.waypoints, {
     onStep: (done, total) => { ui.counter.textContent = animLabel(area, done, total); },
     onState: st => {
-      ui.pause.innerHTML = st === 'playing' ? '⏸ Pause' : st === 'finished' ? '↺ Replay' : '▶ Resume';
+      ui.pause.innerHTML = st === 'playing' ? 'Pause' : st === 'finished' ? 'Replay' : 'Resume';
     },
   });
   showAnimUi(area, true);
@@ -1440,9 +988,6 @@ function stopAnim(area) {
   if (rl) { rl.setStyle({ opacity: 0.85 }); maps[area].fitBounds(rl.getBounds(), { padding: [40,40] }); }
 }
 
-// ─── NAV ───────────────────────────────────────────────────────────────────
-
-// ─── NOTIFY FORM ───────────────────────────────────────────────────────────
 // ─── INIT ──────────────────────────────────────────────────────────────────
 (async function init() {
   // Settle the session first — including one arriving in the URL hash from a
@@ -1462,18 +1007,10 @@ function stopAnim(area) {
     console.error('Catalogue load failed:', e);
     const host = document.getElementById('route-tabs-peterborough');
     if (host) host.innerHTML =
-      '<p style="font-size:13px;color:var(--ink-low);">' +
-      'Routes are temporarily unavailable — please try again shortly.</p>';
+      '<p class="note">Routes are temporarily unavailable. Please try again shortly.</p>';
+    document.querySelector('#panel-peterborough .routes-layout').style.display = 'none';
     return;
   }
-  const totalRoutes = Object.values(catalogue).reduce((n, rs) => n + rs.length, 0);
-  // Count centres that actually have a published route, rather than trusting
-  // the status flag — that way the headline can't claim a centre is live while
-  // all of its routes are still drafts.
-  const liveCentres = Object.keys(catalogue).length;
-  document.getElementById('stat-routes').textContent = totalRoutes;
-  document.getElementById('stat-centres').textContent = liveCentres;
-
   buildTabs('peterborough');
   initMap('peterborough');
   const first = catalogue.peterborough?.[0];
@@ -1485,90 +1022,5 @@ function stopAnim(area) {
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5fde75a7a3e54255b4dd181e5d51e692"}'></script><!-- End Cloudflare Web Analytics -->
-<!-- chrome:footer -->
-<footer class="site-c site-foot"><div class="site-w site-cols">
-<div><p class="site-name">D4Driving School of Motoring</p>
-<p>Peterborough</p>
-<ul><li><a href="tel:07872347686">07872 347686</a></li>
-<li><a href="https://wa.me/447872347686" target="_blank" rel="noopener">WhatsApp</a></li>
-<li><a href="mailto:info@d4driving.co.uk">info@d4driving.co.uk</a></li></ul>
-<p class="site-soc"><a href="https://www.youtube.com/@d4drivingSOM" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@d4drivingsom" target="_blank" rel="noopener">TikTok</a></p></div>
-<div><h2>Lessons</h2><ul>
-<li><a href="/book-assessment.html">Your first assessment</a></li>
-<li><a href="/driving-lessons.html#manual">Manual lessons</a></li>
-<li><a href="/driving-lessons.html#automatic">Automatic lessons</a></li>
-<li><a href="/driving-lessons.html#test-preparation">Test preparation</a></li>
-<li><a href="/driving-lessons.html#semi-intensive">Semi-intensive course</a></li>
-<li><a href="/book.html">Book your next lesson</a></li>
-<li><a href="/waiting-list.html">Waiting list</a></li>
-<li><a href="/nauka-jazdy-peterborough.html">Lekcje po polsku</a></li>
-<li><a href="/prices.html">Prices</a></li>
-</ul></div>
-<div><h2>Free help</h2><ul>
-<li><a href="/theory-quiz.html">Theory quiz</a></li>
-<li><a href="/ready-check.html">Are you test-ready?</a></li>
-<li><a href="/routes.html" aria-current="page">Test routes</a></li>
-<li><a href="/manoeuvres-quiz.html">Manoeuvres quiz</a></li>
-<li><a href="/mock-test.html">Free mock test</a></li>
-<li><a href="/starter-pack.html">Starter pack</a></li>
-<li><a href="/blog.html">Driving tips</a></li>
-<li><a href="https://www.youtube.com/@d4drivingSOM" target="_blank" rel="noopener">YouTube channel</a></li>
-<li><a href="https://www.tiktok.com/@d4drivingsom" target="_blank" rel="noopener">TikTok</a></li>
-</ul></div>
-<div><h2>About</h2><ul>
-<li><a href="/instructors.html#robert">Robert</a></li>
-<li><a href="/stuart-janiak.html">Stuart</a></li>
-<li><a href="/driving-lessons.html#cars">The cars</a></li>
-<li><a href="/driving-lessons.html#areas">Areas we cover</a></li>
-<li><a href="/questions.html">Questions and answers</a></li>
-<li><a href="/questions.html#contact">Contact</a></li>
-<li><a href="/gift-cards.html">Gift cards</a></li>
-<li><a href="/reviews.html">Reviews</a></li>
-<li><a href="/terms.html">Terms</a></li>
-<li><a href="/privacy.html">Privacy</a></li>
-</ul></div>
-</div></footer>
-<div class="site-c site-sheet" id="site-more" role="dialog" aria-label="Menu" hidden><div class="site-sheet-top"><strong>Where to?</strong><button type="button" data-close>Close</button></div>
-<div class="site-panel"><ul class="site-one"><li><a href="/routes.html" aria-current="page">Test routes<small>27 filmed drives</small></a></li></ul>
-<details open><summary>Lessons</summary><ul>
-<li><a href="/book-assessment.html">Your first assessment<small>90 minutes, £45</small></a></li>
-<li><a href="/driving-lessons.html#manual">Manual lessons<small>Toyota Aygo X or Mini</small></a></li>
-<li><a href="/driving-lessons.html#automatic">Automatic lessons<small>Electric Toyota C-HR+</small></a></li>
-<li><a href="/driving-lessons.html#test-preparation">Test preparation<small>4 hours, £160</small></a></li>
-<li><a href="/driving-lessons.html#semi-intensive">Semi-intensive course<small>21.5 hours, £840</small></a></li>
-<li><a href="/book.html">Book your next lesson<small>For current learners</small></a></li>
-<li><a href="/waiting-list.html">Waiting list<small>Hear when a time comes up</small></a></li>
-<li><a href="/nauka-jazdy-peterborough.html">Lekcje po polsku<small>Nauka jazdy z Robertem</small></a></li>
-</ul></details>
-<details><summary>Free help</summary><ul>
-<li><a href="/theory-quiz.html">Theory quiz<small>Practice questions</small></a></li>
-<li><a href="/ready-check.html">Are you test-ready?<small>Two-minute check</small></a></li>
-<li><a href="/routes.html" aria-current="page">Test routes<small>27 filmed drives</small></a></li>
-<li><a href="/manoeuvres-quiz.html">Manoeuvres quiz<small>Bay parking and more</small></a></li>
-<li><a href="/mock-test.html">Free mock test<small>Filmed, selected Mondays</small></a></li>
-<li><a href="/starter-pack.html">Starter pack<small>Free PDF</small></a></li>
-<li><a href="/blog.html">Driving tips<small>74 articles</small></a></li>
-<li><a href="https://www.youtube.com/@d4drivingSOM" target="_blank" rel="noopener">YouTube channel<small>41,000+ subscribers</small></a></li>
-<li><a href="https://www.tiktok.com/@d4drivingsom" target="_blank" rel="noopener">TikTok<small>@d4drivingsom</small></a></li>
-</ul></details>
-<details><summary>About</summary><ul>
-<li><a href="/instructors.html#robert">Robert<small>Instructor since 2017</small></a></li>
-<li><a href="/stuart-janiak.html">Stuart<small>Trainee instructor</small></a></li>
-<li><a href="/driving-lessons.html#cars">The cars<small>Two Toyotas and a Mini</small></a></li>
-<li><a href="/driving-lessons.html#areas">Areas we cover<small>Peterborough and nearby</small></a></li>
-<li><a href="/questions.html">Questions and answers<small>Prices, areas, booking</small></a></li>
-<li><a href="/questions.html#contact">Contact<small>WhatsApp or call</small></a></li>
-<li><a href="/gift-cards.html">Gift cards<small>For lessons and blocks</small></a></li>
-</ul></details>
-<ul class="site-one"><li><a href="/reviews.html">Reviews<small>5.0 on Google</small></a></li>
-<li><a href="tel:07872347686">Call<small>07872 347686</small></a></li></ul></div></div>
-<nav class="site-c site-tabs" aria-label="Main, phone">
-<a href="/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
-<a href="/prices.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M18 7a4 4 0 0 0-7.6 1.7V20M7 13h7M7 20h11"/></svg>Prices</a>
-<a class="site-go" href="/book-assessment.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Book</a>
-<a href="https://wa.me/447872347686" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>WhatsApp</a>
-<button type="button" data-menu="site-more"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button>
-</nav>
-<!-- /chrome:footer -->
 </body>
 </html>

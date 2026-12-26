@@ -200,3 +200,42 @@ main>.ph1+section{margin-top:32px}
 .avail-grid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Filmed test routes: homepage and routes.html */
+.rgrid{display:grid;grid-template-columns:5fr 7fr;gap:40px}
+.rgrid.flip{grid-template-columns:7fr 5fr;margin-top:32px}
+.films{display:grid;gap:26px;align-content:start}
+.film{display:block;text-decoration:none}
+.film .im{position:relative;display:block;margin-bottom:12px}
+.film img{width:100%;aspect-ratio:2.2;object-fit:cover;border-radius:6px}
+.film .pl{position:absolute;right:18px;bottom:18px;width:60px;height:60px}
+.film strong{display:block;font-size:22px;line-height:1.25}
+.film:hover strong,.vl a:hover strong{text-decoration:underline}
+.ar{display:flex;flex-direction:column}
+.ar h2,.ar h3{font-size:30px}
+.areas{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;margin:14px 0 0}
+.areas a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;margin:0 -12px;padding:9px 12px;border-radius:8px;font-size:28px;font-weight:700;line-height:1.2;text-decoration:none}
+.areas a:hover{background:#fff;color:var(--slate)}
+.areas b{font-variant-numeric:tabular-nums}
+.ar .btn{align-self:start;margin-top:24px}
+.grp{margin-top:56px;scroll-margin-top:120px}
+.vl{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:14px}
+.vl li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.vl a[data-yt]{flex:1;display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:center;padding:14px 0;text-decoration:none}
+.vl strong{display:block;font-size:20px;line-height:1.25}
+.vl small{margin-top:3px}
+.vl a[data-map]{display:inline-flex;align-items:center;min-height:48px;font-weight:700;white-space:nowrap}
+.yt{flex:1;padding:14px 0}
+.yt iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:6px;background:var(--slate)}
+.yt p{display:flex;gap:24px;margin-top:4px}
+.yt button,.yt p a{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font-weight:700;text-decoration:underline}
+@media(max-width:860px){
+.rgrid,.rgrid.flip{grid-template-columns:1fr;gap:28px}
+.ar{margin:0 -12px}
+.ar .btn{width:100%}
+.areas a{font-size:21px}
+.film .pl{right:14px;bottom:14px;width:52px;height:52px}
+.vl{grid-template-columns:1fr}
+.vl li:has(.yt){flex-wrap:wrap}.vl .yt{flex-basis:100%}
+.grp{margin-top:44px;scroll-margin-top:16px}
+}
