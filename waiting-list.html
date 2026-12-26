@@ -208,6 +208,7 @@ p  { line-height: 1.75; }
 .join-note { margin-top: 28px; padding: 18px 20px; border-radius: 14px; background: #fff; border: 1px solid var(--border); }
 .join-note p { font-size: 14px; color: var(--ink-mid); }
 .join-note a, .join-alt a { color: var(--red); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.full-note { padding: 16px 18px; border-radius: 12px; background: #fff; border: 1.5px solid #c9d3de; font-size: 15px; line-height: 1.55; color: var(--ink); margin-bottom: 22px; }
 .join-alt { margin-top: 18px; font-size: 14px; color: var(--ink-mid); }
 
 .wl-form, .wl-done { padding: 34px 32px; }
@@ -402,6 +403,7 @@ footer { background: var(--slate); padding: 60px 0 32px; border-top: 1px solid r
 
       <div class="join-right reveal" style="transition-delay:.1s">
         <form id="wl-form" class="glass-card wl-form" novalidate>
+          <p class="full-note" id="full-note" hidden><strong>Robert has no free assessment times online for the next few weeks.</strong> Slots do come up, often from cancellations. Join the list and he'll WhatsApp you when one suits.</p>
           <div class="f-field">
             <label for="wl-name">Your name</label>
             <input id="wl-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="wl-name-err">
@@ -585,6 +587,19 @@ document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
     transmission: 'input[name="transmission"]', times: 'input[name="times"]', experience: 'input[name="experience"]',
   };
   const ERR_ID = { test_date: 'wl-test-err' };
+
+  // Sent here by book-assessment.html because the diary is full: say why, and keep their answers.
+  if (new URLSearchParams(location.search).get('from') === 'full') {
+    document.getElementById('full-note').hidden = false;
+    try {
+      const from = JSON.parse(sessionStorage.getItem('d4-diary-full') || 'null');
+      if (from) {
+        document.getElementById('wl-area').value = from.postcode || '';
+        const car = form.querySelector('input[name="transmission"][value="' + (from.car === 'manual' ? 'manual' : 'automatic') + '"]');
+        car.checked = true;
+      }
+    } catch (_) { /* nothing carried over */ }
+  }
 
   function clearErrors() {
     form.querySelectorAll('.f-err').forEach(e => { e.textContent = ''; });

@@ -152,6 +152,8 @@ p  { line-height: 1.75; }
   text-transform: uppercase; color: var(--sage-hi); margin-bottom: 16px;
 }
 .page-header-eyebrow::before { content: ''; display: block; width: 20px; height: 2px; background: var(--sage); border-radius: 2px; }
+#page-header .full-note { position: relative; max-width: 640px; margin-bottom: 28px; padding: 16px 18px; border-radius: 12px; background: #fff; color: #2C3E50; font-size: 15.5px; line-height: 1.55; }
+.full-note a { color: var(--red); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 #page-header h1 { font-size: clamp(36px,5vw,64px); font-weight: 800; line-height: 1.05; letter-spacing: -2px; color: #fff; margin-bottom: 16px; }
 #page-header p { font-size: 17px; color: rgba(255,255,255,0.7); max-width: 520px; }
 .header-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
@@ -361,6 +363,7 @@ footer { background: var(--slate); padding: 60px 0 32px; }
 <!-- ════ PAGE HEADER ════ -->
 <section id="page-header">
   <div class="wrap">
+    <p class="full-note" id="full-note" hidden><strong>Robert has no free assessment times online for the next few weeks.</strong> Stuart teaches manual lessons and can start now. Rather wait for Robert? <a href="waiting-list.html?from=full#wl-form">Join his waiting list</a>.</p>
     <div class="page-header-eyebrow">D4Driving · Peterborough</div>
     <h1>Driving Lessons with Stuart Janiak</h1>
     <p>Trainee driving instructor (PDI) with D4Driving · Manual tuition in a Mini · Available now in Peterborough and surrounding areas.</p>
@@ -487,6 +490,8 @@ footer { background: var(--slate); padding: 60px 0 32px; }
 <button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
 
 <script>
+// Sent here by book-assessment.html because Robert's diary is full: say why.
+if (new URLSearchParams(location.search).get('from') === 'full') document.getElementById('full-note').hidden = false;
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {
   nav.classList.toggle('stuck', window.scrollY > 10);

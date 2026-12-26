@@ -290,6 +290,7 @@ footer a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
           <p class="notice">Robert's online diary is full for the next few weeks. Slots do come up, often from cancellations.</p>
           <div class="actions">
             <a class="btn btn-red" href="waiting-list.html">Join the waiting list</a>
+            <a class="btn btn-outline" href="stuart-janiak.html" id="no-times-stuart" hidden>Start with Stuart, our trainee instructor</a>
             <a class="btn btn-outline" href="https://wa.me/447872347686" target="_blank" rel="noopener">Message Robert</a>
           </div>
         </div>
@@ -500,9 +501,19 @@ $('step-car').addEventListener('submit', (e) => {
   $('car-err').textContent = chosen ? '' : 'Please choose manual or automatic.';
   if (!chosen) { document.querySelector('input[name="car"]').focus(); return; }
   state.car = chosen.value;
+  if (!state.slots.length) { sendOn(); return; }
   renderTimes();
   show('time');
 });
+
+// Diary full: go straight to someone who can help, Stuart for manual or the waiting
+// list for automatic. The answers travel in this tab's storage, never in the address.
+function sendOn() {
+  try {
+    sessionStorage.setItem('d4-diary-full', JSON.stringify({ postcode: state.postcode, car: state.car }));
+  } catch { /* storage may be blocked; they can retype */ }
+  location.assign(state.car === 'manual' ? 'stuart-janiak.html?from=full' : 'waiting-list.html?from=full#wl-form');
+}
 
 // ── Times ──
 function timeButton(slot, day) {
@@ -550,6 +561,7 @@ function renderDay(day) {
 function renderTimes() {
   const days = groupByDate(state.slots);
   $('no-times').hidden = days.length > 0;
+  $('no-times-stuart').hidden = state.car !== 'manual';
   const shown = state.showAllDays ? days : days.slice(0, DAYS_SHOWN);
   $('days').replaceChildren(...shown.map(renderDay));
   $('more-days').hidden = shown.length === days.length;

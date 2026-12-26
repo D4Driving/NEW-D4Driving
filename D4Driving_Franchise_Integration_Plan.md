@@ -1422,6 +1422,16 @@ A searchable record of who has said yes to photos and video, beside the Formspre
 - Every "37,000+", "37k+", "37K+" and Polish "37 tys." on the site is now 41. The live count was 41,100 that day.
 - Article `dateModified` not bumped, as this is a site-wide sweep. Service worker `d4driving-v59`.
 
+## 55. Full Diary Sends Learners On — branch only, not live (26 December 2026)
+
+Asked for by Robert after the site audit found no free assessment times for 45 days.
+
+- `book-assessment.html`: when a covered postcode has no free times, choosing manual opens Stuart's page and choosing automatic opens the waiting list. Before, both ended on a "diary is full" message.
+- Each page shows a short note saying why (`?from=full`). Stuart's note also links to Robert's waiting list.
+- The postcode and car choice fill in the waiting list form. They travel in the tab's `sessionStorage` (`d4-diary-full`), never in the address.
+- If the last time goes while someone is booking, the message stays, with a link to Stuart added for manual.
+- Titles, canonicals and schema are unchanged. Service worker `d4driving-v60`.
+
 ---
 
 ## Pending Tasks
