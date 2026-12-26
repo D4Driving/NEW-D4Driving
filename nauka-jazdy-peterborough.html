@@ -784,7 +784,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     <p class="price-note reveal">
       Pakiety godzin już od <strong>£200 za 5 godzin</strong>, a przy 20 godzinach stawka spada do
       <strong>£37 za godzinę</strong>. Pełny cennik i płatność online znajdziesz na
-      <a href="index.html#prices">stronie głównej</a>.
+      <a href="/prices.html">stronie głównej</a>.
     </p>
   </div>
 </section>
@@ -943,27 +943,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('sw.js')); }
 </script>
 
-<!-- ════ ODDECH (breathe intro before booking) ════ -->
-<div class="breathe" id="breathe" role="dialog" aria-modal="true" aria-labelledby="breathe-h" hidden>
-  <div>
-    <div class="breathe-ring" aria-hidden="true"></div>
-    <h2 id="breathe-h">Weź głęboki oddech. Dasz radę.</h2>
-    <p>Za chwilę przejdziesz do rezerwacji.</p>
-    <button type="button" class="btn btn-red breathe-skip">Pomiń</button>
-  </div>
-</div>
-
-<!-- ════ KOMFORT (comfort panel) ════ -->
-<button type="button" class="comfort-btn" id="comfort-btn" aria-expanded="false" aria-controls="comfort-panel" aria-label="Ustawienia wygody">Aa Komfort</button>
-<div class="comfort-panel" id="comfort-panel" role="region" aria-labelledby="comfort-h" hidden>
-  <h2 id="comfort-h">Ustawienia wygody</h2>
-  <p>Ułatw sobie czytanie strony. Zapamiętamy to na tym urządzeniu.</p>
-  <label class="comfort-row">Większy tekst <input type="checkbox" data-pref="c-large"></label>
-  <label class="comfort-row">Wysoki kontrast <input type="checkbox" data-pref="c-contrast"></label>
-  <label class="comfort-row">Spokojny ruch <input type="checkbox" data-pref="c-calm"></label>
-  <button type="button" class="comfort-reset">Przywróć domyślne</button>
-</div>
 <script src="assets/js/redesign.js" defer></script>
+<script src="assets/js/ready-check.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5fde75a7a3e54255b4dd181e5d51e692"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- chrome:footer -->
 <footer class="site-c site-foot"><div class="site-w site-cols">

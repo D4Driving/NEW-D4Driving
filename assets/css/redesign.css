@@ -104,48 +104,19 @@
 .mem-card .back { font-size: 20px; color: var(--sage-hi); }
 .play-msg { min-height: 1.6em; margin-top: 12px; font-weight: 700; }
 
-/* ── Breathe intro before booking ── */
-.breathe { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; background: rgba(44,62,80,0.94); color: #fff; text-align: center; padding: 24px; opacity: 0; transition: opacity .5s var(--ease-calm); }
-.breathe.show { opacity: 1; }
-.breathe[hidden] { display: none; }
-.breathe-ring { width: 140px; height: 140px; margin: 0 auto 26px; border-radius: 50%; border: 2px solid var(--sage-hi); background: radial-gradient(circle, rgba(180,196,193,0.35), rgba(180,196,193,0.05) 70%); animation: breathe-in 3s var(--ease-calm) forwards; }
-@keyframes breathe-in { 0% { transform: scale(.55); } 60% { transform: scale(1); } 100% { transform: scale(.92); } }
-.breathe h2 { color: #fff; font-size: 26px; margin: 0 0 6px; }
-.breathe p { color: rgba(255,255,255,0.82); margin: 0 0 22px; }
-.breathe .btn { min-height: 44px; }
 
-/* ── Comfort panel ── */
-.comfort-btn { position: fixed; left: 16px; bottom: 16px; z-index: 1500; min-height: 44px; padding: 10px 16px; border-radius: 999px; border: 0; background: var(--slate); color: #fff; font: 700 13px var(--font); cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
-.comfort-btn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
-.comfort-panel { position: fixed; left: 16px; bottom: 72px; z-index: 1501; width: min(320px, calc(100vw - 32px)); background: var(--bg); color: var(--ink); border-radius: 18px; padding: 20px; box-shadow: 0 18px 50px rgba(0,0,0,0.25); border: 1px solid var(--slate-mid); }
-.comfort-panel[hidden] { display: none; }
-.comfort-panel h2 { font-size: 18px; margin: 0 0 4px; }
-.comfort-panel p { font-size: 13px; color: var(--ink-mid); margin: 0 0 14px; }
-.comfort-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--slate-mid); font-weight: 600; font-size: 15px; }
-.comfort-row input { width: 22px; height: 22px; accent-color: var(--red); }
-.comfort-reset { margin-top: 10px; background: none; border: 0; color: var(--ink-mid); text-decoration: underline; font: 600 13px var(--font); cursor: pointer; min-height: 44px; }
 
-html.c-large body { zoom: 1.12; }
-html.c-contrast { --ink-mid: #2C3E50; --ink-low: #3d5060; --slate-mid: rgba(44,62,80,0.45); }
-html.c-contrast .hero-grade, html.c-contrast .journey-bg::after { background: rgba(28,40,52,0.95); }
-html.c-calm *, html.c-calm *::before, html.c-calm *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-html.c-calm .hero-video, html.c-calm .journey-bg video { display: none; }
-html.c-calm .reveal, html.c-calm .j-stage { opacity: 1 !important; transform: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-video, .journey-bg video { display: none; }
-  .hotspot::after, .breathe-ring { animation: none; }
+  .hotspot::after { animation: none; }
   .j-stage { opacity: 1; }
 }
 
 /* Four test centres: 2 x 2 on tablets (phones stay 1 column via index.html) */
 @media (min-width: 761px) and (max-width: 1060px) { .centres-grid, .tp-grid { grid-template-columns: repeat(2, 1fr); } }
 
-/* Keep the sticky mobile CTA clear of the comfort button */
 @media (max-width: 760px) {
-  .comfort-btn { bottom: 84px; left: 12px; width: 44px; height: 44px; padding: 0; font-size: 0; opacity: .92; }
-  .comfort-btn::before { content: "Aa"; font-size: 14px; }
-  .comfort-panel { bottom: 140px; }
   .hotspot { width: 36px; height: 36px; margin: -18px 0 0 -18px; }
   .hotspot::before { width: 12px; height: 12px; box-shadow: 0 0 0 3px rgba(255,255,255,0.9); }
 }

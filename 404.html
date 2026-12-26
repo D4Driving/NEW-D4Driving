@@ -34,19 +34,19 @@
     '/one-to-one-driving-tuition-benefits': '/7-best-reasons-to-choose-onetoone-tuition.html',
     '/best-ways-to-practise-hazard-perception-driving': '/7-smart-ways-to-practise-hazard-perception.html',
     '/how-to-start-driving-lessons-as-a-beginner': '/your-first-driving-lesson-what-to-expect.html',
-    '/faq': '/#faq',
+    '/faq': '/questions.html',
     '/tips': '/blog.html',
-    '/book-online': '/#booking',
+    '/book-online': '/book.html',
     /* Old Wix pages on Search Console's Not found (404) list, 27 Sep 2026.
        Each also has a redirect page at its exact address, for Google; these
        entries catch variants of them, such as /About. */
-    '/about': '/#about',
-    '/contact': '/#contact',
-    '/testimonials': '/#reviews',
-    '/plans-pricing': '/#prices',
-    '/lessons': '/#prices',
+    '/about': '/instructors.html',
+    '/contact': '/questions.html#contact',
+    '/testimonials': '/reviews.html',
+    '/plans-pricing': '/prices.html',
+    '/lessons': '/prices.html',
     '/news': '/blog.html',
-    '/news/check-my-you-tube-channel-!': '/#youtube',
+    '/news/check-my-you-tube-channel-!': '/routes.html',
     '/post/hands-on-driving-lessons-practical-driving-lessons-for-real-confidence-1': '/confidence-driving-lessons-for-adults.html'
   };
   var path;
@@ -54,7 +54,7 @@
   path = path.toLowerCase().replace(/\/+$/, '').replace(/\.html$/, '');
 
   if (MOVED[path]) { location.replace(MOVED[path]); return; }
-  if (/^\/service-page\/[^\/]+$/.test(path)) { location.replace('/#prices'); return; }
+  if (/^\/service-page\/[^\/]+$/.test(path)) { location.replace('/prices.html'); return; }
   if (path === '/blog' || path.indexOf('/blog/') === 0) { location.replace('/blog.html'); return; }
 
   var post = /^\/post\/([a-z0-9-]+)$/.exec(path);
@@ -329,13 +329,13 @@ footer { background: var(--slate); padding: 60px 0 32px; }
     <h2 class="next-h" id="next-heading">Where to go next</h2>
     <ul class="next-grid">
       <li>
-        <a class="next-card" href="/#prices">
+        <a class="next-card" href="/prices.html">
           <span class="next-title">Lesson prices <span class="arrow" aria-hidden="true">→</span></span>
           <span class="next-desc">Assessment, single lessons, block bookings and test preparation.</span>
         </a>
       </li>
       <li>
-        <a class="next-card" href="/#availability">
+        <a class="next-card" href="/book.html">
           <span class="next-title">Check availability &amp; book <span class="arrow" aria-hidden="true">→</span></span>
           <span class="next-desc">See the next free lesson slots and book online.</span>
         </a>

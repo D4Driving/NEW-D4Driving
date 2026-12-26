@@ -43,11 +43,7 @@ function serve() {
 }
 
 /* Outside scripts the pages call at load, replaced by harmless stand-ins. */
-const STUB = `
-  window.supabase = { createClient: () => ({ auth: { getSession: async () => ({ data: { session: null } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) },
-    from: () => new Proxy(function () {}, { get: (t, k, r) => k === 'then' ? (ok) => ok({ data: [], error: null }) : () => r }) }) };
-  (() => { const chain = () => new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => 0 : k === 'then' ? undefined : chain(), apply: () => chain(), construct: () => chain() });
-    window.L = chain(); window.maplibregl = chain(); })();`;
+const { STUB } = require('./browser');
 
 (async () => {
   const wanted = process.argv.slice(2);

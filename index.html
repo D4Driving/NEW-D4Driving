@@ -3,6 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+/* Sections of the old one-page homepage now have pages of their own. */
+(function () {
+  var to = { prices: 'prices.html', booking: 'book.html', availability: 'book.html', fleet: 'driving-lessons.html#cars', coverage: 'driving-lessons.html#areas',
+    about: 'instructors.html', reviews: 'reviews.html', passes: 'reviews.html#passes', faq: 'questions.html', contact: 'questions.html#contact', youtube: 'routes.html',
+    blog: 'blog.html', 'theory-quiz-promo': 'theory-quiz.html', ready: 'ready-check.html', play: 'ready-check.html#play', journey: 'driving-lessons.html#steps', car: 'ready-check.html#examiner' };
+  function go() { var t = to[location.hash.slice(1)]; if (t) location.replace('/' + t); }
+  addEventListener('hashchange', go); go();
+})();
+</script>
 <title>D4Driving Peterborough | Top-Rated Driving Lessons</title>
 <meta name="description" content="DVSA Approved driving lessons in Peterborough, manual or automatic, including the electric Toyota C-HR+. Grantham, Kettering & Boston test prep. Book online instantly.">
 <link rel="canonical" href="https://d4driving.co.uk/">

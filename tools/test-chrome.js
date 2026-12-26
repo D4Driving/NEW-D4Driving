@@ -1,38 +1,7 @@
-/* Checks the shared menu in a real browser: node tools/test-chrome.js
-   Needs playwright. Every outside address is blocked. */
+/* Checks the shared menu in a real browser: node tools/test-chrome.js */
 'use strict';
-const fs = require('fs');
-const http = require('http');
-const path = require('path');
 const assert = require('assert');
-const { chromium } = require('playwright');
-const ROOT = path.join(__dirname, '..');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json' };
-const server = http.createServer((q, r) => {
-  let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
-  fs.readFile(path.join(ROOT, path.normalize(p)), (e, d) => {
-    // like GitHub Pages: a missing address is answered with 404.html
-    r.writeHead(e ? 404 : 200, { 'content-type': e ? 'text/html' : TYPES[path.extname(p)] || 'application/octet-stream' });
-    r.end(e ? fs.readFileSync(path.join(ROOT, '404.html')) : d);
-  });
-});
-let failed = 0, passed = 0;
-
-server.listen(0, async () => {
-  const base = `http://localhost:${server.address().port}`;
-  const browser = await chromium.launch();
-  const PAGES = ['terms.html', 'book-assessment.html', 'routes.html', 'nauka-jazdy-peterborough.html', '10-driving-test-day-tips-that-really-help.html', 'theory-quiz.html', 'some/dead/address'];
-  async function open(url, width, fn) {
-    const ctx = await browser.newContext({ viewport: { width, height: 800 }, serviceWorkers: 'block' });
-    ctx.setDefaultTimeout(6000);
-    const page = await ctx.newPage();
-    await page.route((u) => !u.href.startsWith(base), (r) => r.abort());
-    await page.goto(`${base}/${url}`, { waitUntil: 'load' });
-    try { await fn(page); } finally { await ctx.close(); }
-  }
-  async function test(name, fn) {
-    try { await fn(); passed++; } catch (e) { failed++; console.log(`FAIL ${name}: ${e.message.split('\n').slice(0, 3).join(' ')}`); }
-  }
+const PAGES = ['terms.html', 'book-assessment.html', 'routes.html', 'nauka-jazdy-peterborough.html', '10-driving-test-day-tips-that-really-help.html', 'theory-quiz.html', 'some/dead/address'];
   const state = (p) => p.evaluate(() => {
     const s = document.getElementById('site-more'), r = s.getBoundingClientRect(), t = document.querySelector('.site-tabs').getBoundingClientRect();
     return { hidden: s.hidden, top: r.top, left: r.left, right: r.right, bottom: r.bottom, tabsTop: t.top, tabsBottom: t.bottom, focus: document.activeElement.textContent.trim(),
@@ -40,7 +9,8 @@ server.listen(0, async () => {
       onTop: s.hidden || s.contains(document.elementFromPoint(100, 300)), inert: document.querySelectorAll('body > [inert]').length };
   });
 
-  await Promise.all(PAGES.flatMap((url) => [
+
+require('./browser')('menu', ({ test, open }) => PAGES.flatMap((url) => [
     test(`${url}: phone menu covers the screen halfway down the page`, () => open(url, 390, async (p) => {
       await p.evaluate(() => window.scrollTo({ top: document.body.scrollHeight / 2, behavior: 'instant' }));
       const more = p.locator('.site-tabs [data-menu]');
@@ -85,17 +55,8 @@ server.listen(0, async () => {
       assert.deepStrictEqual(bad, []);
       assert(await p.evaluate(() => document.querySelector('.site-logo img').naturalWidth > 0), 'logo missing');
     })),
-    test('without JavaScript the footer still has every link', async () => {
-      const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 800 } });
-      const p = await ctx.newPage();
-      await p.route((u) => !u.href.startsWith(base), (r) => r.abort());
-      await p.goto(`${base}/terms.html`);
+    test('without JavaScript the footer still has every link', () => open('terms.html', 390, async (p) => {
       assert(await p.locator('.site-foot a').count() > 25);
       assert(await p.locator('.site-foot a[href="/prices.html"]').isVisible());
-      await ctx.close();
-    }),
+    }, { js: false })),
   ]));
-  await browser.close(); server.close();
-  console.log(failed ? `${failed} failed, ${passed} passed` : `OK: ${passed} menu checks`);
-  process.exit(failed ? 1 : 0);
-});
