@@ -1,0 +1,47 @@
+/* The maps on routes.html: test centre buttons, map, route details, sign-in. */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chips button{min-height:48px;padding:6px 18px;border:2px solid var(--slate);border-radius:6px;background:#fff;font-weight:700;text-align:left}
+.chips button:hover{background:var(--mist)}
+.chips button.active{background:var(--slate);color:#fff}
+.route-tabs button{font-size:17px;font-weight:500;border-width:1px}
+.route-tab.locked::after{content:" (locked)"}
+.auth-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:16px}
+.auth-strip button,.route-lock button{min-height:44px;padding:0;border:0;background:none;font-weight:700;text-decoration:underline}
+.routes-layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;margin-top:28px;align-items:start}
+.routes-layout h3{font-size:24px}
+.routes-layout h3+*{margin-top:10px}
+.routes-layout .blk{margin-top:36px}
+.map-wrap{position:relative;isolation:isolate;border:5px solid var(--slate);border-radius:18px;background:var(--mist);overflow:hidden}
+.map{height:560px;width:100%}
+.map-controls{position:absolute;inset:auto 14px 26px;z-index:800;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+.map-controls>*{pointer-events:auto}
+.map-btn{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;padding:6px 16px;border:2px solid var(--slate);border-radius:6px;background:#fff;color:var(--slate);font-size:17px;font-weight:700}
+.map-btn:hover{background:var(--mist)}
+.map-btn-red{border-color:var(--red);background:var(--red);color:#fff}
+.map-btn-red:hover{background:var(--red-h)}
+.map-btn svg{width:20px;height:20px}
+.anim-counter{position:absolute;top:12px;right:12px;z-index:800;max-width:calc(100% - 80px);padding:10px 14px;border-radius:6px;background:var(--slate);color:#fff;font-weight:700;line-height:1.35}
+.leaflet-container{font-family:inherit}
+.route-lock{position:absolute;inset:0;z-index:900;display:grid;place-content:center;padding:24px;text-align:center;background:rgba(251,253,255,.94)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:10px}
+.facts div{display:grid}
+.facts dt{color:var(--mid);font-size:16px}
+.facts dd{font-size:24px;font-weight:800}
+.waypoint-list{max-height:560px;overflow:auto;border-top:1px solid var(--line)}
+.waypoint-item{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:center;width:100%;min-height:48px;padding:6px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+.waypoint-item:hover span{text-decoration:underline}
+.waypoint-num{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--slate);color:#fff;font-size:15px;font-weight:700}
+.note-list li{margin:8px 0 0 22px;list-style:disc;max-width:42em}
+.note-list p{margin-top:8px}
+.soon{margin-top:28px;max-width:40em}
+.auth-modal{width:min(440px,100% - 32px);padding:32px;border:5px solid var(--slate);border-radius:18px;color:var(--slate);background:#fff}
+.auth-modal::backdrop{background:rgba(44,62,80,.7)}
+.auth-modal p{margin-top:10px}
+.auth-modal label{display:block;margin-top:18px;font-weight:500}
+.auth-modal input{display:block;width:100%;height:52px;margin-top:6px;padding:0 14px;border:2px solid var(--slate);border-radius:6px}
+.auth-msg{min-height:1.55em;font-weight:700}
+.auth-msg.err{color:var(--red)}
+.auth-msg.ok{color:#2e7d4f}
+@media(max-width:1000px){.routes-layout{grid-template-columns:minmax(0,1fr);gap:32px}}
+@media(max-width:860px){.map{height:440px}.map-wrap{margin:0 -8px}.waypoint-list{max-height:360px}}
+.vl.one{grid-template-columns:1fr}

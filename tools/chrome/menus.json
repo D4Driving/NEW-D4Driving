@@ -1,0 +1,32 @@
+{
+  "lessons": [
+    ["assessment", "/book-assessment.html", "Your first assessment", "90 minutes, £45"],
+    ["", "/driving-lessons.html#manual", "Manual lessons", "Toyota Aygo X or Mini"],
+    ["", "/driving-lessons.html#automatic", "Automatic lessons", "Electric Toyota C-HR+"],
+    ["", "/driving-lessons.html#test-preparation", "Test preparation", "4 hours, £160"],
+    ["", "/driving-lessons.html#semi-intensive", "Semi-intensive course", "21.5 hours, £840"],
+    ["book", "/book.html", "Book your next lesson", "For current learners"],
+    ["waiting", "/waiting-list.html", "Waiting list", "Hear when a time comes up"],
+    ["pl", "/nauka-jazdy-peterborough.html", "Lekcje po polsku", "Nauka jazdy z Robertem"]
+  ],
+  "free": [
+    ["theory", "/theory-quiz.html", "Theory quiz", "Practice questions"],
+    ["ready", "/ready-check.html", "Are you test-ready?", "Two-minute check"],
+    ["routes", "/routes.html", "Test routes", "27 filmed drives"],
+    ["manoeuvres", "/manoeuvres-quiz.html", "Manoeuvres quiz", "Bay parking and more"],
+    ["mock", "/mock-test.html", "Free mock test", "Filmed, selected Mondays"],
+    ["starter", "/starter-pack.html", "Starter pack", "Free PDF"],
+    ["tips", "/blog.html", "Driving tips", "74 articles"],
+    ["", "https://www.youtube.com/@d4drivingSOM", "YouTube channel", "41,000+ subscribers"],
+    ["", "https://www.tiktok.com/@d4drivingsom", "TikTok", "@d4drivingsom"]
+  ],
+  "about": [
+    ["", "/instructors.html#robert", "Robert", "Instructor since 2017"],
+    ["stuart", "/stuart-janiak.html", "Stuart", "Trainee instructor"],
+    ["", "/driving-lessons.html#cars", "The cars", "Two Toyotas and a Mini"],
+    ["", "/driving-lessons.html#areas", "Areas we cover", "Peterborough and nearby"],
+    ["questions", "/questions.html", "Questions and answers", "Prices, areas, booking"],
+    ["", "/questions.html#contact", "Contact", "WhatsApp or call"],
+    ["gifts", "/gift-cards.html", "Gift cards", "For lessons and blocks"]
+  ]
+}

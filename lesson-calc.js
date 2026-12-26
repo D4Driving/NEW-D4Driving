@@ -1,5 +1,5 @@
 /* Lesson cost calculator: the cheapest way to buy a number of hours.
-   PRICES LIVE HERE AND IN THE PRICE CARDS IN index.html. Change one, change both. */
+   PRICES LIVE HERE AND IN prices.html, driving-lessons.html AND index.html. Change one, change both. */
 (function (root) {
   var SINGLE_RATE = 42; // £ per hour for a 1-hour lesson; savings are measured against it
   var MIN_HOURS = 1, MAX_HOURS = 40;
