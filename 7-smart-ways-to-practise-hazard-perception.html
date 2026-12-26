@@ -318,21 +318,62 @@ footer { background: var(--slate); padding: 48px 0 28px; }
 .footer-links-row a { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.5); transition: color .2s; }
 .footer-links-row a:hover { color: #fff; }
 </style>
+<!-- chrome:head -->
+<link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/chrome.css">
+<script src="/assets/js/chrome.js" defer></script>
+<!-- /chrome:head -->
 </head>
 <body>
-
-<!-- NAV -->
-<nav id="nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo">
-      <img src="https://d4driving.co.uk/400dpiLogoCropped.png" alt="D4Driving School of Motoring">
-    </a>
-    <div class="nav-right">
-      <a href="blog.html" class="nav-back">← All Articles</a>
-      <a href="tel:07872347686" class="nav-phone">📞 07872 347686</a>
-    </div>
-  </div>
+<!-- chrome:header -->
+<a class="site-c site-skip" href="#site-content">Skip to content</a>
+<header class="site-c site-top"><div class="site-w site-bar">
+<a class="site-logo" href="/"><img src="/SVGLogo.svg" alt="D4Driving, your local driving school: home" width="104" height="81"></a>
+<nav class="site-nav" aria-label="Main">
+<button type="button" data-menu="site-lessons">Lessons</button>
+<a href="/prices.html">Prices</a>
+<a href="/routes.html">Test routes</a>
+<a href="/reviews.html">Reviews</a>
+<button type="button" data-menu="site-free" class="site-in">Free help</button>
+<button type="button" data-menu="site-about">About</button>
 </nav>
+<a class="site-tel" href="tel:07872347686">07872 347686</a>
+<a class="site-btn" href="/book-assessment.html">Check free times</a>
+</div>
+<div class="site-drop" id="site-lessons" hidden><div class="site-w site-sign"><ul>
+<li><a href="/book-assessment.html">Your first assessment<small>90 minutes, £45</small></a></li>
+<li><a href="/driving-lessons.html#manual">Manual lessons<small>Toyota Aygo X or Mini</small></a></li>
+<li><a href="/driving-lessons.html#automatic">Automatic lessons<small>Electric Toyota C-HR+</small></a></li>
+<li><a href="/driving-lessons.html#test-preparation">Test preparation<small>4 hours, £160</small></a></li>
+<li><a href="/driving-lessons.html#semi-intensive">Semi-intensive course<small>21.5 hours, £840</small></a></li>
+<li><a href="/book.html">Book your next lesson<small>For current learners</small></a></li>
+<li><a href="/waiting-list.html">Waiting list<small>Hear when a time comes up</small></a></li>
+<li><a href="/nauka-jazdy-peterborough.html">Lekcje po polsku<small>Nauka jazdy z Robertem</small></a></li>
+</ul></div></div>
+<div class="site-drop" id="site-free" hidden><div class="site-w site-sign"><ul>
+<li><a href="/theory-quiz.html">Theory quiz<small>Practice questions</small></a></li>
+<li><a href="/ready-check.html">Are you test-ready?<small>Two-minute check</small></a></li>
+<li><a href="/routes.html">Test routes<small>27 filmed drives</small></a></li>
+<li><a href="/manoeuvres-quiz.html">Manoeuvres quiz<small>Bay parking and more</small></a></li>
+<li><a href="/mock-test.html">Free mock test<small>Filmed, selected Mondays</small></a></li>
+<li><a href="/starter-pack.html">Starter pack<small>Free PDF</small></a></li>
+<li><a href="/blog.html">Driving tips<small>74 articles</small></a></li>
+<li><a href="https://www.youtube.com/@d4drivingSOM" target="_blank" rel="noopener">YouTube channel<small>41,000+ subscribers</small></a></li>
+<li><a href="https://www.tiktok.com/@d4drivingsom" target="_blank" rel="noopener">TikTok<small>@d4drivingsom</small></a></li>
+</ul></div></div>
+<div class="site-drop" id="site-about" hidden><div class="site-w site-sign"><ul>
+<li><a href="/instructors.html#robert">Robert<small>Instructor since 2017</small></a></li>
+<li><a href="/stuart-janiak.html">Stuart<small>Trainee instructor</small></a></li>
+<li><a href="/driving-lessons.html#cars">The cars<small>Two Toyotas and a Mini</small></a></li>
+<li><a href="/driving-lessons.html#areas">Areas we cover<small>Peterborough and nearby</small></a></li>
+<li><a href="/questions.html">Questions and answers<small>Prices, areas, booking</small></a></li>
+<li><a href="/questions.html#contact">Contact<small>WhatsApp or call</small></a></li>
+<li><a href="/gift-cards.html">Gift cards<small>For lessons and blocks</small></a></li>
+</ul></div></div>
+</header>
+<div id="site-content" tabindex="-1"></div>
+<!-- /chrome:header -->
+
 
 <!-- ARTICLE HERO -->
 <div class="article-hero">
@@ -504,33 +545,94 @@ footer { background: var(--slate); padding: 48px 0 28px; }
   </div>
 </div>
 
-<!-- FOOTER -->
-<footer>
-  <div class="wrap">
-    <div class="footer-links-row">
-      <a href="index.html">Home</a>
-      <a href="index.html#fleet">Our Cars</a>
-      <a href="index.html#prices">Prices</a>
-      <a href="https://cal.com/d4driving" target="_blank">Book Online</a>
-      <a href="blog.html">Driving Tips</a>
-      <a href="index.html#contact">Contact</a>
-      <a href="https://www.youtube.com/@d4drivingSOM" target="_blank">YouTube</a>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2026 D4Driving School of Motoring. All rights reserved.</p>
-      <p><a href="index.html">← Back to Homepage</a></p>
-    </div>
-  </div>
-</footer>
 
-<!-- WhatsApp -->
-<a href="https://wa.me/447872347686" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-  </svg>
-</a>
 
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));}</script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5fde75a7a3e54255b4dd181e5d51e692"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- chrome:footer -->
+<footer class="site-c site-foot"><div class="site-w site-cols">
+<div><p class="site-name">D4Driving School of Motoring</p>
+<p>Peterborough</p>
+<ul><li><a href="tel:07872347686">07872 347686</a></li>
+<li><a href="https://wa.me/447872347686" target="_blank" rel="noopener">WhatsApp</a></li>
+<li><a href="mailto:info@d4driving.co.uk">info@d4driving.co.uk</a></li></ul>
+<p class="site-soc"><a href="https://www.youtube.com/@d4drivingSOM" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@d4drivingsom" target="_blank" rel="noopener">TikTok</a></p></div>
+<div><h2>Lessons</h2><ul>
+<li><a href="/book-assessment.html">Your first assessment</a></li>
+<li><a href="/driving-lessons.html#manual">Manual lessons</a></li>
+<li><a href="/driving-lessons.html#automatic">Automatic lessons</a></li>
+<li><a href="/driving-lessons.html#test-preparation">Test preparation</a></li>
+<li><a href="/driving-lessons.html#semi-intensive">Semi-intensive course</a></li>
+<li><a href="/book.html">Book your next lesson</a></li>
+<li><a href="/waiting-list.html">Waiting list</a></li>
+<li><a href="/nauka-jazdy-peterborough.html">Lekcje po polsku</a></li>
+<li><a href="/prices.html">Prices</a></li>
+</ul></div>
+<div><h2>Free help</h2><ul>
+<li><a href="/theory-quiz.html">Theory quiz</a></li>
+<li><a href="/ready-check.html">Are you test-ready?</a></li>
+<li><a href="/routes.html">Test routes</a></li>
+<li><a href="/manoeuvres-quiz.html">Manoeuvres quiz</a></li>
+<li><a href="/mock-test.html">Free mock test</a></li>
+<li><a href="/starter-pack.html">Starter pack</a></li>
+<li><a href="/blog.html">Driving tips</a></li>
+<li><a href="https://www.youtube.com/@d4drivingSOM" target="_blank" rel="noopener">YouTube channel</a></li>
+<li><a href="https://www.tiktok.com/@d4drivingsom" target="_blank" rel="noopener">TikTok</a></li>
+</ul></div>
+<div><h2>About</h2><ul>
+<li><a href="/instructors.html#robert">Robert</a></li>
+<li><a href="/stuart-janiak.html">Stuart</a></li>
+<li><a href="/driving-lessons.html#cars">The cars</a></li>
+<li><a href="/driving-lessons.html#areas">Areas we cover</a></li>
+<li><a href="/questions.html">Questions and answers</a></li>
+<li><a href="/questions.html#contact">Contact</a></li>
+<li><a href="/gift-cards.html">Gift cards</a></li>
+<li><a href="/reviews.html">Reviews</a></li>
+<li><a href="/terms.html">Terms</a></li>
+<li><a href="/privacy.html">Privacy</a></li>
+</ul></div>
+</div></footer>
+<div class="site-c site-sheet" id="site-more" role="dialog" aria-label="Menu" hidden><div class="site-sheet-top"><strong>Where to?</strong><button type="button" data-close>Close</button></div>
+<div class="site-panel"><ul class="site-one"><li><a href="/routes.html">Test routes<small>27 filmed drives</small></a></li></ul>
+<details open><summary>Lessons</summary><ul>
+<li><a href="/book-assessment.html">Your first assessment<small>90 minutes, £45</small></a></li>
+<li><a href="/driving-lessons.html#manual">Manual lessons<small>Toyota Aygo X or Mini</small></a></li>
+<li><a href="/driving-lessons.html#automatic">Automatic lessons<small>Electric Toyota C-HR+</small></a></li>
+<li><a href="/driving-lessons.html#test-preparation">Test preparation<small>4 hours, £160</small></a></li>
+<li><a href="/driving-lessons.html#semi-intensive">Semi-intensive course<small>21.5 hours, £840</small></a></li>
+<li><a href="/book.html">Book your next lesson<small>For current learners</small></a></li>
+<li><a href="/waiting-list.html">Waiting list<small>Hear when a time comes up</small></a></li>
+<li><a href="/nauka-jazdy-peterborough.html">Lekcje po polsku<small>Nauka jazdy z Robertem</small></a></li>
+</ul></details>
+<details><summary>Free help</summary><ul>
+<li><a href="/theory-quiz.html">Theory quiz<small>Practice questions</small></a></li>
+<li><a href="/ready-check.html">Are you test-ready?<small>Two-minute check</small></a></li>
+<li><a href="/routes.html">Test routes<small>27 filmed drives</small></a></li>
+<li><a href="/manoeuvres-quiz.html">Manoeuvres quiz<small>Bay parking and more</small></a></li>
+<li><a href="/mock-test.html">Free mock test<small>Filmed, selected Mondays</small></a></li>
+<li><a href="/starter-pack.html">Starter pack<small>Free PDF</small></a></li>
+<li><a href="/blog.html">Driving tips<small>74 articles</small></a></li>
+<li><a href="https://www.youtube.com/@d4drivingSOM" target="_blank" rel="noopener">YouTube channel<small>41,000+ subscribers</small></a></li>
+<li><a href="https://www.tiktok.com/@d4drivingsom" target="_blank" rel="noopener">TikTok<small>@d4drivingsom</small></a></li>
+</ul></details>
+<details><summary>About</summary><ul>
+<li><a href="/instructors.html#robert">Robert<small>Instructor since 2017</small></a></li>
+<li><a href="/stuart-janiak.html">Stuart<small>Trainee instructor</small></a></li>
+<li><a href="/driving-lessons.html#cars">The cars<small>Two Toyotas and a Mini</small></a></li>
+<li><a href="/driving-lessons.html#areas">Areas we cover<small>Peterborough and nearby</small></a></li>
+<li><a href="/questions.html">Questions and answers<small>Prices, areas, booking</small></a></li>
+<li><a href="/questions.html#contact">Contact<small>WhatsApp or call</small></a></li>
+<li><a href="/gift-cards.html">Gift cards<small>For lessons and blocks</small></a></li>
+</ul></details>
+<ul class="site-one"><li><a href="/reviews.html">Reviews<small>5.0 on Google</small></a></li>
+<li><a href="tel:07872347686">Call<small>07872 347686</small></a></li></ul></div></div>
+<nav class="site-c site-tabs" aria-label="Main, phone">
+<a href="/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+<a href="/prices.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M18 7a4 4 0 0 0-7.6 1.7V20M7 13h7M7 20h11"/></svg>Prices</a>
+<a class="site-go" href="/book-assessment.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Book</a>
+<a href="https://wa.me/447872347686" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>WhatsApp</a>
+<button type="button" data-menu="site-more"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button>
+</nav>
+<!-- /chrome:footer -->
 </body>
 </html>
