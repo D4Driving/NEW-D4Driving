@@ -1,7 +1,8 @@
 # D4Driving website — working notes
 
 Static site for D4Driving School of Motoring, Peterborough. Plain HTML/CSS/JS,
-single-file pages, **no build step**, served by GitHub Pages from `main`.
+served by GitHub Pages from `main` exactly as committed. The only generated part is
+the shared menu and footer: edit `tools/chrome/`, then run `node tools/build-chrome.js`.
 
 **This file is read automatically at the start of every session. Keep it short.**
 Detail belongs in the private ops repo, not here.
@@ -24,6 +25,7 @@ Detail belongs in the private ops repo, not here.
 |---|---|---|
 | `lesson-credit-ledger` | Supabase lesson-credit ledger — migrations, instructors table | Database is on the live project (7 Nov 2026); student pages and opening balances are not. Do not ship the rest without asking Robert |
 | `new-learner-booking` | Online assessment booking: **live since 7 Nov 2026** (Integration Plan §43). The Edge Functions and migrations are on this branch, not `main`. Keep Cal.com's assessment event until at least 21 Nov 2026 | Live; branch not merged |
+| `claude/stoic-pasteur-sd54kc` | **Website redesign** (Integration Plan §57). Stage 1 live 26 Dec 2026: homepage, prices, lessons, routes, instructors, reviews, questions, ready check, menu everywhere. Stage 2 (booking, waiting list, Stuart, quizzes, offers, Polish page) and stage 3 (blog and articles) not started; each needs a preview and Robert's yes | In progress |
 | — (ops repo) | **Local SEO:** executing since 25 Sep 2026, at Robert's pace. Will rewrite the article bodies of the 23 location pages with his sourced local detail, fixing the 27 broken links inside them — **don't edit those bodies in other work**. Resume from `LOCAL-SEO-STATE.md` in the ops repo | In progress |
 
 `main` is live. Anything merged to `main` is on the public site within ~2 minutes.
@@ -53,9 +55,15 @@ Detail belongs in the private ops repo, not here.
 
 - **Canonical domain is non-www** (`d4driving.co.uk`); www 301-redirects.
   Machine-readable URLs — sitemap, schema, hreflang — must all use non-www.
-- **The mobile menu (`#mnav`) must live OUTSIDE `<nav>`.** The sticky nav's
-  `backdrop-filter` creates a containing block that traps `position: fixed`
-  descendants inside the 68px bar, making the menu invisible when scrolled.
+- **The menu and footer are the same on every public page.** Never edit them between
+  the `<!-- chrome:… -->` markers in a page: change `tools/chrome/menus.json` (Polish
+  wording in `pl.json`) and run `node tools/build-chrome.js`. A new page needs the
+  markers and, to highlight its menu entry, a line in `tools/chrome/pages.json`. Never
+  put the phone menu inside an element with `backdrop-filter`: it traps `position: fixed`.
+- **Before pushing page changes**, run `node tools/check-site.js --bodies` (links, SEO,
+  prices, payment links, article texts unchanged) and the browser tests `test-home`,
+  `test-pages`, `test-chrome` and `test-routes-page` in `tools/`. Page styles are in
+  `assets/css/site.css`; pages not yet redesigned keep their own inline styles.
 - **GitHub Pages is case-sensitive.** `Robert.webp` ≠ `robert.webp`.
 - **The electric car claim is deliberately narrow.** Robert's automatic car is
   a Toyota C-HR+ (from 20 Sep 2026). Say "one of very few electric tuition cars
@@ -77,29 +85,28 @@ Detail belongs in the private ops repo, not here.
   mention him; `rakesh.d4driving.html` forwards to the homepage. Terms/Privacy
   franchisee clauses stay. Robert's Cal.com is authoritative for his availability.
 - **The headline stats live in several places; update them all together.**
-  - **YouTube subscribers:** currently **41,000+** (25 Dec 2026; was 37,000+). It
-    appears twice in each remaining article (the author bio and the YouTube box),
-    including `article-template.html`, plus `index.html` and `mock-test.html`. The
-    homepage hero writes it as `41<span>k+</span>` and the mock test offer box as
-    `41K+`, so search for all three forms. The Polish page's proof row writes it as
-    `41<span>tys.</span>`; it was missed in the Oct sweeps and still said 25 tys.
-    until 1 Nov 2026.
-  - **Local passes:** **440+**. **First-time pass rate:** **84%**.
-  - Both of those appear in the `index.html` hero (`440<span>+</span>`,
-    `84<span>%</span>`), its meta and og descriptions, two FAQ answers and their
-    FAQ schema, and in `nauka-jazdy-peterborough.html` (the badge, the proof row
-    and the meta description).
+  - **YouTube subscribers:** currently **41,000+** (25 Dec 2026; was 37,000+). It is in
+    `tools/chrome/menus.json` (then rebuild), `index.html`, `instructors.html`, twice in
+    each remaining article (author bio and YouTube box) and `article-template.html`. The
+    mock test page also writes `41K+`, and the Polish page `41<span>tys.</span>`.
+  - **Local passes:** **440+**. **First-time pass rate:** **84%**, on the homepage also
+    "84 in 100". Both are in `index.html` (text, bars and its og/twitter descriptions),
+    `reviews.html`, `questions.html`, `driving-lessons.html` and the Polish page (badge,
+    proof row, meta description).
+  - **Counts:** "74 articles" and "27 filmed drives" are in `menus.json` and `index.html`;
+    the 27 also in `routes.html`, whose area counts must match its lists (tested).
   - Never replace a bare "430": image file names contain it. Match "430+" and
     "430<span>" only.
 - **Article pages are static and hand-maintained.** Nothing regenerates them
   since Soro was cancelled. Re-run `tools/gen-articles.js` if articles change.
 - **Availability comes from Cal.com via a Cloudflare Worker, not the GitHub
   Action.** `tools/availability-worker.js` (deployed to a `*.workers.dev` URL,
-  set as `AVAIL_LIVE_URL` in `index.html`) proxies Cal.com's public
+  set as `AVAIL_LIVE_URL` in `assets/js/free-times.js`, used by `book.html`) proxies Cal.com's public
   `slots/getSchedule`, which is authoritative — it applies Robert's buffers and
   minimum notice, so it never offers a slot it would refuse to book. Cal.com
   sends no CORS headers, hence the proxy. The page fetches it per load, so the
-  section is always live. `availability.json` is only the fallback now.
+  section is always live. `availability.json` is only the fallback now. The homepage's
+  "Next free time" line is different: it asks the assessment booking diary (`start-box.js`).
 - **GitHub's `schedule` trigger cannot be relied on here — do not try to fix it
   with the cron expression.** The availability sync decayed from 23 runs/day to
   ~3 from 26 Aug 2026. Moving it off the hour (`0` -> `23`) was tried on 28 Aug
@@ -124,6 +131,8 @@ Detail belongs in the private ops repo, not here.
 - **Deleting a code block:** read the whole region first. The Soro loader shared
   a `<script>` tag with the nav, burger and reveal JS; cutting to the closing
   tag destroyed all of it.
+- **Old homepage links such as `/#prices` are forwarded** by the small script at the top
+  of `index.html` to the pages that replaced them. Keep it: old posts and Google use them.
 - **`404.html` is served at whatever dead address was requested** (e.g.
   `/post/…`), so every link and asset in it must be root-relative (`/…`); a
   relative link breaks there. Its `old-address-forwarder` script sends visitors
@@ -137,13 +146,14 @@ Detail belongs in the private ops repo, not here.
   (`#8fa3a0`) as text, white below 70% on slate, and red on slate all fail WCAG
   AA. Use Ink Mid, `--sage-hi` (`#b4c4c1`) and white at 70–85% (Integration
   Plan §30). Over a dark header the menu must be light until `.stuck`. The
-  homepage and article pages still have the old colours (Pending).
-- **Prices live in two places on the homepage:** the price cards in `index.html`
-  and `lesson-calc.js`, which drives the lesson cost calculator under the block
-  cards. Change one, change both, then run `node tools/test-lesson-calc.js`.
-  The calculator reads the block payment links from the cards themselves.
+  pages of redesign stages 2 and 3 still have the old colours.
+- **Prices live in several places; change them together.** `prices.html`,
+  `lesson-calc.js` (drives the block picker; run `node tools/test-lesson-calc.js`),
+  `driving-lessons.html`, `questions.html`, the board and answers on `index.html`, and
+  `tools/chrome/menus.json` (£45, £160, £840). `check-site.js` fails on an unknown price.
+  The block picker reads the payment links from the table on `prices.html`.
   The booking card on every article (and `article-template.html`) also shows the £42,
-  £37 and £45 prices, as do the homepage calendar badge and sticky phone button.
+  £37 and £45 prices.
   `gift-cards.html` repeats the lesson and block prices too. Each gift card is
   its own Stripe Payment Link, so a price change there also needs the Stripe link
   changed. Robert makes cards and keeps the list in admin.html's Gift cards

@@ -1,5 +1,5 @@
 # D4Driving — Franchise Integration Plan
-_Last updated: 9 October 2026_
+_Last updated: 26 December 2026_
 
 > **This is the build history** — what was done, when, and why. For a quick
 > orientation at the start of a session, read `CLAUDE.md` instead: it is one
@@ -1441,12 +1441,26 @@ Asked for by Robert after the site audit found no free assessment times for 45 d
 - The "Notify me" boxes for Boston and King's Lynn on `routes.html` did the same. They now open WhatsApp with the question filled in.
 - New check: `node tools/check-site.js` fails if a form on any page sends nothing. Service worker `d4driving-v61`.
 
+## 57. Website Redesign, Stage 1 — ✅ 26 December 2026
+
+Robert chose the design (road signs and price boards, his own photo at the wheel), approved the plan, tried a private preview and said yes.
+
+- **New homepage:** "When can you start?" (car and postcode, handed to `book-assessment.html` in the tab's storage, never in the address), "Where are you starting from?", filmed routes, pass rate, prices, instructors, passes and reviews. It says when Robert is next free, or that he is full, only when the booking diary has answered.
+- **New pages** for what used to be homepage sections: `prices.html`, `book.html`, `driving-lessons.html`, `instructors.html`, `reviews.html`, `questions.html`, `ready-check.html`. `/#prices` and the other old addresses, the old Wix folders and the 404 page all lead to them.
+- **`routes.html`:** 27 filmed drives by area and 5 roundabout guides, played on the page from youtube-nocookie.com only when pressed. The maps, playback, GPX and sign-in are below them, unchanged in function.
+- **One menu and footer** on every public page, built from `tools/chrome/` by `tools/build-chrome.js`; bottom bar on phones; TikTok link; font Hanken Grotesk served from this site instead of Google.
+- **Removed:** the "Breathe in" screen, the "Aa Comfort" button, the studio car picture and AI films (the films stay on the Polish page until stage 2), the Christmas banner.
+- **Checks:** `check-site.js`, `check-pages.js` (layout and accessibility), and browser tests `test-home`, `test-pages`, `test-chrome`, `test-routes-page`. Service worker `d4driving-v63`.
+- **To undo:** `git revert -m 1` the merge commit named "Redesign stage 1" on `main`, then bump the cache version.
+
 ---
 
 ## Pending Tasks
 
 | Item | Owner | Notes |
 |---|---|---|
+| **Redesign stage 2** | Claude, then Robert approves | Booking, waiting list, Stuart, quizzes, mock test, gift cards, starter pack, Polish page (§57). Includes known faults: no main heading on `manoeuvres-quiz.html`, weak contrast on several of these pages, an unlabelled list on `mock-test.html` |
+| **Redesign stage 3** | Claude, then Robert approves | `blog.html` and the article pages, without changing article texts (§57). Replaces "Readable text on the homepage and article pages" below; the homepage part is done |
 | **Local SEO — real links + genuinely local pages** | Robert + Claude | Spec and 17-task plan in the private ops repo (`specs/` and `plans/2026-09-24-local-seo*`). Executing since 25 Sep 2026, at Robert's pace. Pilot page live 3 Oct (§31). Batch 2, the six Peterborough route and test pages, is complete: all 6 live by 25 Oct (§32). Next is batch 3 (Peterborough general pages). Resume from `LOCAL-SEO-STATE.md` in the ops repo. The 23 location pages' article bodies will be rewritten — don't edit them in other work |
 | **Cal.com T&C checkboxes** | Robert + Rakesh | Add required booking question to every event type: "I agree to D4Driving's Terms & Conditions: d4driving.co.uk/terms.html" |
 | **Rakesh's Cal.com assessment price** | Rakesh | His 1.5hr assessment event displays no price — should show £45 |
@@ -1475,7 +1489,7 @@ Asked for by Robert after the site audit found no free assessment times for 45 d
 | Text on slate | White at 70% or more; menu 85% (§30) |
 | Background | `#fbfdff` |
 | Background 2 | `#f3f7fb` |
-| Font | Plus Jakarta Sans |
+| Font | Hanken Grotesk, `assets/fonts/` (older pages still Plus Jakarta Sans, §57) |
 | Border radius | 16px |
 | Glass card | `backdrop-filter: blur`, `rgba` white bg |
 
@@ -1483,7 +1497,7 @@ Asked for by Robert after the site audit found no free assessment times for 45 d
 
 ## Architecture Notes
 
-- All pages: **single-file HTML with inline CSS/JS** — no build tools, no bundler
+- Static HTML, no bundler. Redesigned pages share `assets/css/site.css`; older pages keep inline CSS/JS. The menu and footer come from `tools/chrome/` (§57)
 - Hosting: **GitHub Pages** — `CNAME` contains `d4driving.co.uk`, branch: `main`
 - **Canonical domain is non-www**; `www` 301-redirects to it. Every machine-readable URL — sitemap, schema, hreflang, canonical tags — must use the bare domain. Getting this wrong is what made Search Console report "couldn't fetch" for the sitemap in July 2026
 - GitHub Pages runs on Linux → **case-sensitive filenames** (e.g. `Rakesh.webp` ≠ `rakesh.webp`)
@@ -1492,4 +1506,4 @@ Asked for by Robert after the site audit found no free assessment times for 45 d
 - Cal.com embed (Robert): `calLink: "d4driving"`, `month_view`, inline
 - Cal.com links (Rakesh): direct URL links, no embed
 - **Supabase** is the only dynamic data source on the site — project `d4driving-routes`, ref `zzgmwdbvboalehafyict`, London, free tier. Only `routes.html` and `admin.html` talk to it; every other page is static. Access control is Row Level Security, because the key in the page is publishable by design (§34)
-- `sw.js` serves navigations and `*.json` network-first and **everything else cache-first**, so any new dynamic endpoint must be added to its bypass list or the first response will be served for ever. Supabase is already bypassed (§34). Bump `CACHE` on significant changes — currently `d4driving-v29`
+- `sw.js` serves navigations and `*.json` network-first and **everything else cache-first**, so any new dynamic endpoint must be added to its bypass list or the first response will be served for ever. Supabase is already bypassed (§34). Bump `CACHE` on significant changes — the current number is in the file
