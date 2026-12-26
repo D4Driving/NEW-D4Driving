@@ -20,410 +20,13 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-
-<style>
-/* ─── TOKENS ─────────────────────────────── */
-:root {
-  --red:        #BD2026;
-  --red-hi:     #d4252c;
-  --red-lo:     rgba(189,32,38,0.08);
-  --red-border: rgba(189,32,38,0.2);
-  --slate:      #2C3E50;
-  --slate-hi:   #374f65;
-  --slate-lo:   rgba(44,62,80,0.06);
-  --slate-mid:  rgba(44,62,80,0.12);
-  --sage:       #8fa3a0;
-  --sage-hi:    #b4c4c1;
-  --bg:         #fbfdff;
-  --bg2:        #f3f7fb;
-  --glass-bg:   rgba(255,255,255,0.9);
-  --glass-border: rgba(226,232,240,0.8);
-  --glass-shadow: 0 20px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.03);
-  --ink:        #2C3E50;
-  --ink-mid:    #536878;
-  --ink-low:    #94a3b4;
-  --border:     rgba(226,232,240,0.8);
-  --font: 'Plus Jakarta Sans', sans-serif;
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-/* scroll-padding-top offsets the 68px fixed nav so anchor links land on the
-   section heading instead of hiding it behind the bar. */
-html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-body { font-family: var(--font); background: var(--bg); color: var(--ink); overflow-x: hidden; line-height: 1.6; }
-img  { display: block; max-width: 100%; }
-a    { color: inherit; text-decoration: none; }
-ul   { list-style: none; }
-
-/* ─── LAYOUT ─────────────────────────────── */
-.wrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
-.sec  { padding: 96px 0; }
-
-/* ─── GLASS CARD ─────────────────────────── */
-.glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-  border-radius: 16px;
-}
-
-/* ─── TYPE ───────────────────────────────── */
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 11px; font-weight: 700; letter-spacing: 3px;
-  text-transform: uppercase; color: var(--red); margin-bottom: 14px;
-}
-.eyebrow::before {
-  content: ''; display: block; width: 20px; height: 2px;
-  background: var(--red); flex-shrink: 0; border-radius: 2px;
-}
-h1 { font-size: clamp(40px,6vw,78px); font-weight: 800; line-height: 1.0; letter-spacing: -2px; color: #fff; }
-h2 { font-size: clamp(28px,4vw,48px); font-weight: 800; line-height: 1.08; letter-spacing: -1.5px; color: var(--slate); }
-h3 { font-size: clamp(17px,2vw,22px); font-weight: 700; color: var(--slate); }
-p  { line-height: 1.75; }
-
-/* ─── BUTTONS ────────────────────────────── */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  font-family: var(--font); font-size: 14px; font-weight: 700;
-  padding: 14px 28px; border: none; cursor: pointer; border-radius: 12px;
-  transition: all .22s; white-space: nowrap;
-}
-.btn:hover { transform: translateY(-2px); }
-.btn-red {
-  background: var(--red); color: #fff;
-  box-shadow: 0 4px 14px rgba(189,32,38,0.25);
-}
-.btn-red:hover { box-shadow: 0 8px 24px rgba(189,32,38,0.38); background: var(--red-hi); }
-.btn-slate {
-  background: var(--slate); color: #fff;
-  box-shadow: 0 4px 14px rgba(44,62,80,0.2);
-}
-.btn-slate:hover { box-shadow: 0 8px 24px rgba(44,62,80,0.32); background: var(--slate-hi); }
-.btn-ghost {
-  background: rgba(255,255,255,0.12); color: #fff;
-  border: 1.5px solid rgba(255,255,255,0.3);
-  backdrop-filter: blur(6px);
-}
-.btn-ghost:hover { background: rgba(255,255,255,0.22); }
-.btn-outline {
-  background: transparent; color: var(--slate);
-  border: 1.5px solid var(--border);
-}
-.btn-outline:hover { border-color: var(--red); color: var(--red); background: var(--red-lo); }
-
-/* ─── NAV ────────────────────────────────── */
-#nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
-  padding: 12px 0; transition: all .3s;
-}
-#nav.stuck {
-  background: rgba(251,253,255,0.95);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 1px 0 var(--border), 0 4px 20px rgba(44,62,80,0.06);
-  padding: 0;
-}
-.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-.nav-logo img { height: 42px; width: auto; }
-.nav-links { display: flex; gap: 6px; }
-.nav-links a {
-  font-size: 13px; font-weight: 600; color: var(--ink-mid);
-  padding: 8px 14px; border-radius: 8px; transition: all .2s;
-}
-.nav-links a:hover { color: var(--slate); background: var(--slate-lo); }
-.nav-links a[aria-current="page"] { color: var(--red); font-weight: 700; }
-/* Over the dark hero the links are light, so they can be read before scrolling */
-#nav:not(.stuck) .nav-links a { color: rgba(255,255,255,0.85); }
-#nav:not(.stuck) .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.1); }
-#nav:not(.stuck) .nav-links a[aria-current="page"] { color: #fff; }
-.nav-right { display: flex; align-items: center; gap: 12px; }
-.burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 8px; }
-.burger span { display: block; width: 22px; height: 2px; background: var(--slate); border-radius: 2px; transition: all .3s; }
-/* Burger is white over the dark hero, slate once the bar turns light on scroll */
-#nav:not(.stuck) .burger span { background: #fff; }
-/* Over the dark hero the logo sits on a white card so its red and slate stay visible.
-   content-box keeps the logo itself the same size; the card is the padding. */
-#nav:not(.stuck) .nav-logo img {
-  box-sizing: content-box; padding: 4px 9px; background: #fff; border-radius: 10px;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
-}
-.burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.burger.open span:nth-child(2) { opacity: 0; }
-.burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-.mobile-nav {
-  display: none; position: fixed; inset: 68px 0 0;
-  background: rgba(251,253,255,0.99); z-index: 899;
-  padding: 24px 28px; flex-direction: column;
-  border-top: 1px solid var(--border); overflow-y: auto;
-}
-.mobile-nav.open { display: flex; }
-.mobile-nav a {
-  font-size: 20px; font-weight: 700; color: var(--slate);
-  padding: 16px 0; border-bottom: 1px solid var(--border);
-  transition: color .2s;
-}
-.mobile-nav a:hover { color: var(--red); }
-.mobile-nav a[aria-current="page"] { color: var(--red); }
-
-/* ─── HERO ───────────────────────────────── */
-#hero {
-  min-height: 90vh; position: relative;
-  display: flex; align-items: center; overflow: hidden;
-  background: var(--slate); padding-top: 68px;
-}
-.hero-bg {
-  position: absolute; inset: 0;
-  background: url('chr-plus-roof-sign.webp') center 35% / cover no-repeat;
-  filter: brightness(0.12) saturate(0.3);
-}
-.hero-grade {
-  position: absolute; inset: 0;
-  background: linear-gradient(120deg,
-    rgba(44,62,80,0.97) 0%,
-    rgba(44,62,80,0.75) 55%,
-    rgba(44,62,80,0.3) 100%);
-}
-.hero-stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--red); border-radius: 0 2px 2px 0; }
-.hero-content { position: relative; z-index: 2; max-width: 740px; padding: 80px 0; }
-.hero-eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 11px; font-weight: 700; letter-spacing: 3px;
-  text-transform: uppercase; color: var(--sage-hi); margin-bottom: 20px;
-}
-.hero-eyebrow::before { content: ''; display: block; width: 20px; height: 2px; background: var(--sage); border-radius: 2px; }
-.hero-title { margin-bottom: 8px; }
-.hero-title .free {
-  display: inline-block;
-  background: var(--red); color: #fff;
-  padding: 0 18px; border-radius: 8px;
-  font-size: clamp(38px,5.5vw,72px);
-  line-height: 1.15;
-}
-.hero-sub { font-size: 18px; color: rgba(255,255,255,0.82); margin: 20px 0 36px; max-width: 560px; }
-.hero-sub strong { color: #fff; font-weight: 700; }
-.hero-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
-.hero-pill {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
-  padding: 7px 14px; border-radius: 99px;
-  background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85);
-  border: 1px solid rgba(255,255,255,0.18);
-}
-.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-
-/* ─── HOW IT WORKS ───────────────────────── */
-#how { background: var(--bg2); }
-.steps-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 52px; }
-.step-card { padding: 36px 28px; position: relative; }
-.step-num {
-  font-size: 56px; font-weight: 800; color: var(--red);
-  opacity: 0.12; line-height: 1; position: absolute;
-  top: 20px; right: 24px; font-variant-numeric: tabular-nums;
-}
-.step-icon { font-size: 32px; margin-bottom: 16px; }
-.step-card h3 { margin-bottom: 10px; }
-.step-card p { font-size: 14.5px; color: var(--ink-mid); }
-
-/* ─── DEAL BANNER ────────────────────────── */
-#deal {
-  background: var(--slate);
-  padding: 72px 0;
-}
-.deal-inner {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
-  align-items: center;
-}
-.deal-left .eyebrow { color: var(--sage-hi); }
-.deal-left .eyebrow::before { background: var(--sage); }
-.deal-left h2 { color: #fff; margin-bottom: 20px; }
-.deal-left p { color: rgba(255,255,255,0.72); font-size: 15.5px; margin-bottom: 14px; }
-.deal-checks { margin: 24px 0 0; display: flex; flex-direction: column; gap: 12px; }
-.deal-chk { display: flex; align-items: flex-start; gap: 12px; color: rgba(255,255,255,0.82); font-size: 14.5px; }
-.deal-dot {
-  width: 22px; height: 22px; border-radius: 99px; flex-shrink: 0;
-  background: rgba(189,32,38,0.25); border: 1.5px solid rgba(189,32,38,0.5);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 10px; color: #ff8080; font-weight: 800; margin-top: 2px;
-}
-.deal-right {
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 20px; padding: 36px;
-  display: flex; flex-direction: column; gap: 20px;
-}
-.deal-stat {
-  display: flex; align-items: center; gap: 18px;
-  padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1);
-}
-.deal-stat:last-child { border-bottom: none; padding-bottom: 0; }
-.deal-stat-icon {
-  width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
-  background: rgba(189,32,38,0.2); border: 1px solid rgba(189,32,38,0.3);
-  display: flex; align-items: center; justify-content: center; font-size: 24px;
-  color: #fff; /* a plain-text glyph such as ▶ draws in this colour; emoji keep their own */
-}
-.deal-stat-num { font-size: 28px; font-weight: 800; color: #fff; line-height: 1; }
-.deal-stat-label { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 3px; text-transform: uppercase; letter-spacing: 1px; }
-
-/* ─── VIDEOS ─────────────────────────────── */
-#videos { background: var(--bg); }
-.videos-intro { text-align: center; max-width: 600px; margin: 0 auto 52px; }
-.videos-intro p { color: var(--ink-mid); margin-top: 14px; font-size: 15.5px; }
-.videos-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 24px; }
-.video-wrap {
-  position: relative; border-radius: 16px; overflow: hidden;
-  box-shadow: 0 12px 30px rgba(44,62,80,0.12);
-}
-.video-wrap iframe { width: 100%; aspect-ratio: 16/9; border: none; display: block; }
-
-/* ─── FORM ───────────────────────────────── */
-#apply { background: var(--bg2); }
-.apply-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-.apply-left p { color: var(--ink-mid); font-size: 15.5px; margin-bottom: 16px; }
-.apply-note {
-  margin-top: 28px; padding: 20px 22px; border-radius: 14px;
-  background: var(--red-lo); border: 1px solid var(--red-border);
-}
-.apply-note p { font-size: 13.5px; color: var(--slate); margin: 0; }
-.apply-note strong { color: var(--red); }
-.apply-terms-link {
-  display: inline-flex; align-items: center; gap: 7px;
-  margin-top: 16px; font-size: 13px; font-weight: 700;
-  color: var(--ink-mid); text-decoration: underline; text-underline-offset: 3px;
-  transition: color .2s;
-}
-.apply-terms-link:hover { color: var(--red); }
-
-/* Form styling */
-.mt-form { padding: 36px; }
-.f-field { margin-bottom: 20px; }
-.f-field label {
-  display: block; font-size: 12px; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 1px;
-  color: var(--slate); margin-bottom: 7px;
-}
-.f-field input,
-.f-field select,
-.f-field textarea {
-  width: 100%; padding: 12px 16px; border-radius: 10px;
-  border: 1.5px solid var(--border); background: #fff;
-  font-family: var(--font); font-size: 14.5px; color: var(--ink);
-  outline: none; transition: border-color .2s, box-shadow .2s;
-}
-.f-field input:focus,
-.f-field select:focus,
-.f-field textarea:focus {
-  border-color: var(--red);
-  box-shadow: 0 0 0 3px rgba(189,32,38,0.1);
-}
-.f-field textarea { resize: vertical; min-height: 90px; }
-.f-field select { appearance: none; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238fa3a0' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
-
-/* Radio group */
-.radio-group { display: flex; gap: 12px; flex-wrap: wrap; }
-.radio-option { position: relative; flex: 1; min-width: 100px; }
-.radio-option input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
-.radio-label {
-  display: flex; align-items: center; justify-content: center; gap: 7px;
-  padding: 11px 16px; border-radius: 10px; border: 1.5px solid var(--border);
-  font-size: 13px; font-weight: 700; color: var(--ink-mid);
-  cursor: pointer; transition: all .18s; background: #fff;
-}
-.radio-option input[type="radio"]:checked + .radio-label {
-  border-color: var(--red); color: var(--red);
-  background: var(--red-lo); box-shadow: 0 0 0 3px rgba(189,32,38,0.1);
-}
-
-/* Consent checkbox */
-.consent-block {
-  padding: 18px 20px; border-radius: 12px;
-  background: var(--slate-lo); border: 1.5px solid var(--slate-mid);
-  margin-bottom: 20px;
-}
-.consent-row { display: flex; align-items: flex-start; gap: 12px; }
-.consent-row input[type="checkbox"] {
-  width: 20px; height: 20px; flex-shrink: 0;
-  accent-color: var(--red); cursor: pointer; margin-top: 3px;
-}
-.consent-row label {
-  font-size: 13px; font-weight: 500; color: var(--slate);
-  cursor: pointer; line-height: 1.6;
-}
-.consent-row label a { color: var(--red); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
-
-/* Form success */
-#form-ok {
-  display: none; margin-top: 16px; padding: 14px 20px;
-  background: rgba(37,211,102,0.1); border: 1px solid rgba(37,211,102,0.3);
-  border-radius: 10px; font-size: 14px; font-weight: 600; color: #1a7a3d;
-}
-
-/* ─── FOOTER ─────────────────────────────── */
-footer { background: var(--slate); padding: 60px 0 32px; }
-.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
-.footer-tag { font-size: 14px; color: rgba(255,255,255,0.7); margin-top: 16px; line-height: 1.7; }
-.footer-h { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 16px; }
-.footer-links { display: flex; flex-direction: column; gap: 10px; }
-.footer-links a { font-size: 14px; color: rgba(255,255,255,0.75); transition: color .2s; }
-.footer-links a:hover { color: #fff; }
-.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.7); }
-.footer-bottom a { color: rgba(255,255,255,0.75); transition: color .2s; }
-.footer-bottom a:hover { color: #fff; }
-
-/* ─── WA FLOAT ───────────────────────────── */
-.wa-float {
-  position: fixed; bottom: 24px; right: 24px; z-index: 800;
-  width: 56px; height: 56px; border-radius: 50%;
-  background: #25d366; display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 6px 20px rgba(37,211,102,0.4);
-  transition: transform .25s, box-shadow .25s;
-}
-.wa-float:hover { transform: translateY(-3px) scale(1.06); box-shadow: 0 10px 28px rgba(37,211,102,0.5); }
-.wa-float svg { width: 28px; height: 28px; fill: #fff; }
-
-#btt {
-  position: fixed; bottom: 92px; right: 24px; z-index: 800;
-  width: 44px; height: 44px; border-radius: 12px;
-  background: var(--glass-bg); backdrop-filter: blur(10px);
-  border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
-  font-size: 16px; cursor: pointer; color: var(--slate);
-  display: none; align-items: center; justify-content: center;
-  transition: all .2s; font-family: var(--font);
-}
-#btt:hover { background: var(--red); color: #fff; border-color: var(--red); }
-
-/* ─── REVEAL ANIMATION ───────────────────── */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
-.reveal.visible { opacity: 1; transform: none; }
-
-/* ─── RESPONSIVE ─────────────────────────── */
-@media(max-width:960px){
-  .nav-links,.nav-phone{ display:none; }
-  .burger{ display:flex; }
-  .steps-grid { grid-template-columns: 1fr; gap: 16px; }
-  .deal-inner { grid-template-columns: 1fr; gap: 40px; }
-  .videos-grid { grid-template-columns: 1fr; }
-  .apply-grid { grid-template-columns: 1fr; gap: 40px; }
-  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
-}
-@media(max-width:640px){
-  .hero-pills { gap: 8px; }
-  .hero-btns { flex-direction: column; }
-  .mt-form { padding: 24px 20px; }
-}
-</style>
 <!-- chrome:head -->
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/chrome.css">
 <script src="/assets/js/chrome.js" defer></script>
 <!-- /chrome:head -->
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/forms.css">
 </head>
 <body>
 <!-- chrome:header -->
@@ -474,315 +77,114 @@ footer { background: var(--slate); padding: 60px 0 32px; }
 </header>
 <div id="site-content" tabindex="-1"></div>
 <!-- /chrome:header -->
-
-
-
-
-<!-- ════ HERO ════ -->
-<section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grade"></div>
-  <div class="hero-stripe"></div>
-  <div class="wrap">
-    <div class="hero-content">
-      <div class="hero-eyebrow">D4Driving · Peterborough</div>
-      <h1 class="hero-title">
-        Get a<br>
-        <span class="free">FREE</span><br>
-        Mock Driving Test
-      </h1>
-      <p class="hero-sub">
-        A full mock driving test — completely free of charge. All we ask is that you
-        <strong>agree to be filmed for our YouTube channel</strong> with 41,000+ subscribers.
-        You'll get honest, detailed feedback just like the real test.
-      </p>
-      <div class="hero-pills">
-        <span class="hero-pill">📍 Peterborough Only</span>
-        <span class="hero-pill">🚗 Manual &amp; Automatic</span>
-        <span class="hero-pill">📅 Monday Slots Only</span>
-        <span class="hero-pill">⚡ Limited — Max 3 Per Fortnight</span>
-      </div>
-      <div class="hero-btns">
-        <a href="#apply" class="btn btn-red">Apply for a Free Slot →</a>
-        <a href="#videos" class="btn btn-ghost">See Example Videos ▶</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════ HOW IT WORKS ════ -->
-<section id="how" class="sec">
-  <div class="wrap">
-    <div class="reveal" style="text-align:center;max-width:580px;margin:0 auto 0;">
-      <div class="eyebrow">Simple Process</div>
-      <h2>How It Works</h2>
-      <p style="color:var(--ink-mid);margin-top:14px;font-size:15.5px;">Three easy steps between you and a completely free mock test with detailed feedback.</p>
-    </div>
-    <div class="steps-grid">
-      <div class="glass-card step-card reveal">
-        <div class="step-num">1</div>
-        <div class="step-icon">📝</div>
-        <h3>Apply Below</h3>
-        <p>Fill in the short form at the bottom of this page. Tell us your transmission preference and roughly where you're at with your driving.</p>
-      </div>
-      <div class="glass-card step-card reveal" style="transition-delay:.1s">
-        <div class="step-num">2</div>
-        <div class="step-icon">📱</div>
-        <h3>Robert Confirms Your Slot</h3>
-        <p>Robert will review your application and contact you via WhatsApp to confirm a Monday morning slot. Slots are limited to 3 per fortnight.</p>
-      </div>
-      <div class="glass-card step-card reveal" style="transition-delay:.2s">
-        <div class="step-num">3</div>
-        <div class="step-icon">🎬</div>
-        <h3>Take the Mock Test &amp; Get Filmed</h3>
-        <p>Complete a full mock driving test. The session is filmed for our YouTube channel. You get genuine, detailed debrief feedback — just like the real thing.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════ THE DEAL ════ -->
-<section id="deal">
-  <div class="wrap">
-    <div class="deal-inner">
-      <div class="deal-left reveal">
-        <div class="eyebrow">The Exchange</div>
-        <h2>What You Give &amp; What You Get</h2>
-        <p>This is a genuine exchange — not a gimmick. You get real value, we get authentic content for our channel. Here's exactly what's involved.</p>
-        <div class="deal-checks">
-          <div class="deal-chk"><div class="deal-dot">✓</div><span><strong style="color:#fff;">You give:</strong> Consent to be filmed and for the video to be published on YouTube and social media</span></div>
-          <div class="deal-chk"><div class="deal-dot">✓</div><span><strong style="color:#fff;">You get:</strong> A full mock driving test at no cost — normally worth the price of a lesson</span></div>
-          <div class="deal-chk"><div class="deal-dot">✓</div><span><strong style="color:#fff;">You get:</strong> A genuine debrief from an experienced DVSA Approved instructor</span></div>
-          <div class="deal-chk"><div class="deal-dot">✓</div><span><strong style="color:#fff;">You get:</strong> Your session potentially seen by 41,000+ subscribers — helping other learners learn from your drive</span></div>
-          <div class="deal-chk"><div class="deal-dot">✓</div><span><strong style="color:#fff;">No obligation</strong> to book lessons after — though many students do!</span></div>
-        </div>
-      </div>
-      <div class="deal-right reveal" style="transition-delay:.15s">
-        <div class="deal-stat">
-          <div class="deal-stat-icon">🎯</div>
-          <div>
-            <div class="deal-stat-num">FREE</div>
-            <div class="deal-stat-label">Full Mock Test · No Charge</div>
-          </div>
-        </div>
-        <div class="deal-stat">
-          <div class="deal-stat-icon">📅</div>
-          <div>
-            <div class="deal-stat-num">Every Other Monday</div>
-            <div class="deal-stat-label">Up to 3 slots per fortnight</div>
-          </div>
-        </div>
-        <div class="deal-stat">
-          <div class="deal-stat-icon">📍</div>
-          <div>
-            <div class="deal-stat-num">Peterborough</div>
-            <div class="deal-stat-label">Peterborough Test Centre only</div>
-          </div>
-        </div>
-        <div class="deal-stat">
-          <div class="deal-stat-icon">▶</div>
-          <div>
-            <div class="deal-stat-num">41K+</div>
-            <div class="deal-stat-label">YouTube Subscribers watching</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════ VIDEOS ════ -->
-<section id="videos" class="sec">
-  <div class="wrap">
-    <div class="videos-intro reveal">
-      <div class="eyebrow">Real Examples</div>
-      <h2>See What a Mock Test Looks Like</h2>
-      <p>These are real mock test sessions filmed with previous students on our channel. Your session would look just like this.</p>
-    </div>
-    <div class="videos-grid">
-      <div class="video-wrap reveal">
-        <iframe src="https://www.youtube-nocookie.com/embed/e4VY09FfbAg"
-          title="D4Driving Mock Test Video 1"
-          allowfullscreen loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
-        </iframe>
-      </div>
-      <div class="video-wrap reveal" style="transition-delay:.1s">
-        <iframe src="https://www.youtube-nocookie.com/embed/i404vDomeWw"
-          title="D4Driving Mock Test Video 2"
-          allowfullscreen loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
-        </iframe>
-      </div>
-      <div class="video-wrap reveal" style="transition-delay:.15s">
-        <iframe src="https://www.youtube-nocookie.com/embed/Sd4eUE5rS_E"
-          title="D4Driving Mock Test Video 3"
-          allowfullscreen loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
-        </iframe>
-      </div>
-      <div class="video-wrap reveal" style="transition-delay:.2s">
-        <iframe src="https://www.youtube-nocookie.com/embed/KMEUD5GiniY"
-          title="D4Driving Mock Test Video 4"
-          allowfullscreen loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
-        </iframe>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:36px;" class="reveal">
-      <a href="https://www.youtube.com/@d4drivingSOM" target="_blank" rel="noopener" class="btn btn-slate">▶ See All Videos on YouTube</a>
-    </div>
-  </div>
-</section>
-
-<!-- ════ APPLICATION FORM ════ -->
-<section id="apply" class="sec">
-  <div class="wrap">
-    <div class="apply-grid">
-
-      <!-- Left: info -->
-      <div class="reveal">
-        <div class="eyebrow">Apply Now</div>
-        <h2>Ready for Your Free Mock Test?</h2>
-        <p style="margin-top:16px;">Fill in the form and Robert will get back to you via WhatsApp to confirm your Monday slot. Slots fill fast — apply early.</p>
-        <p><strong>Before submitting</strong>, please read and download the <a href="mock-test-consent.html" target="_blank" style="color:var(--red);font-weight:700;text-decoration:underline;">Filming Consent &amp; Terms document</a>. By ticking the consent box in the form you are agreeing to those terms.</p>
-
-        <div class="apply-note">
-          <p><strong>Availability:</strong> Slots are available on <strong>alternating Mondays</strong>, up to 3 students per session. Peterborough test centre area only. Robert will confirm your specific date by WhatsApp after reviewing your application.</p>
-        </div>
-
-        <a href="mock-test-consent.html" target="_blank" class="apply-terms-link">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          Download Filming Consent &amp; Terms (PDF-ready)
-        </a>
-      </div>
-
-      <!-- Right: form -->
-      <form class="glass-card mt-form reveal" style="transition-delay:.12s"
-            action="https://formspree.io/f/mwvzyrzz"
-            method="POST">
-
-        <!-- Hidden subject line for Formspree -->
-        <input type="hidden" name="_subject" value="New Free Mock Test Application — D4Driving">
-        <input type="hidden" name="consent_version" value="v1.1 December 2026">
-
-        <div class="f-field">
-          <label>Full Name *</label>
-          <input type="text" name="name" placeholder="e.g. Sarah Johnson" required>
-        </div>
-
-        <div class="f-field">
-          <label>Mobile Number *</label>
-          <input type="tel" name="phone" placeholder="e.g. 07700 900000" required>
-        </div>
-
-        <div class="f-field">
-          <label>Email Address *</label>
-          <input type="email" name="email" placeholder="your@email.com" required>
-        </div>
-
-        <div class="f-field">
-          <label>Transmission Preference *</label>
-          <div class="radio-group">
-            <div class="radio-option">
-              <input type="radio" name="transmission" id="manual" value="Manual" required>
-              <label class="radio-label" for="manual">🚗 Manual</label>
-            </div>
-            <div class="radio-option">
-              <input type="radio" name="transmission" id="auto" value="Automatic">
-              <label class="radio-label" for="auto">⚡ Automatic</label>
-            </div>
-          </div>
-        </div>
-
-        <div class="f-field">
-          <label>Your Experience Level *</label>
-          <select name="experience" required>
-            <option value="">Select…</option>
-            <option>Beginner — just starting out</option>
-            <option>Intermediate — some lessons done</option>
-            <option>Nearly test-ready — approaching test standard</option>
-            <option>Test-ready — ready to book my test</option>
-          </select>
-        </div>
-
-        <div class="f-field">
-          <label>Anything else to tell us? (optional)</label>
-          <textarea name="message" placeholder="e.g. areas you're less confident in, any previous test attempts, preferred time of day…"></textarea>
-        </div>
-
-        <!-- Consent -->
-        <div class="consent-block">
-          <div class="consent-row">
-            <input type="checkbox" id="consent" name="consent" value="agreed" required>
-            <label for="consent">
-              I have read the <a href="mock-test-consent.html" target="_blank">Filming Consent &amp; Terms</a> and I agree to be filmed during my mock test session. I consent to D4Driving publishing the recording on its website, YouTube, Facebook, Instagram and TikTok. I can withdraw my consent at any time by emailing info@d4driving.co.uk. I understand there is no cash alternative.
-            </label>
-          </div>
-        </div>
-
-        <button type="submit" class="btn btn-red" style="width:100%;font-size:15px;padding:16px;">
-          Submit My Application →
-        </button>
-        <div id="form-ok">✓ Application received! Robert will be in touch via WhatsApp soon.</div>
-      </form>
-
-    </div>
-  </div>
-</section>
-
-
-
-<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
-
-<script>
-window.addEventListener('scroll', () => {
-  document.getElementById('btt').style.display = window.scrollY > 400 ? 'flex' : 'none';
-}, { passive: true });
-
-
-// ── Reveal on scroll ──
-const ro = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
-
-// ── Form success state ──
-const frm = document.querySelector('form[action*="formspree"]');
-if (frm) {
-  frm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const data = new FormData(frm);
-    const btn = frm.querySelector('button[type="submit"]');
-    btn.disabled = true;
-    // Keep a copy of the filming consent in the admin page's Consents tab. The application
-    // itself goes by email, so that is what decides whether it worked.
-    let saved = false;
-    try {
-      const r = await fetch('https://zzgmwdbvboalehafyict.supabase.co/functions/v1/consent-submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kind: 'mock_test', version: data.get('consent_version'), agreed: data.get('consent') === 'agreed',
-          name: data.get('name'), email: data.get('email'), phone: data.get('phone') })
-      });
-      saved = r.ok;
-    } catch { /* the email still records it */ }
-    data.append('admin_record', saved ? 'Saved in the Consents tab' : 'NOT SAVED - please add it to the Consents tab by hand');
-    const resp = await fetch(frm.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } }).catch(() => ({ ok: false }));
-    if (!resp.ok) {
-      btn.disabled = false;
-      alert('Something went wrong. Please try again, or message Robert on 07872 347686.');
-    }
-    if (resp.ok) {
-      frm.reset();
-      document.getElementById('form-ok').style.display = 'block';
-      frm.querySelector('button[type="submit"]').disabled = true;
-    }
-  });
-}
-</script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));}</script>
-<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5fde75a7a3e54255b4dd181e5d51e692"}'></script><!-- End Cloudflare Web Analytics -->
+<main>
+<div class="w ph1"><h1>Get a FREE mock driving test</h1>
+<p>A full mock driving test, completely free of charge. All we ask is that you <strong>agree to be filmed for our YouTube channel</strong> with 41,000+ subscribers. You'll get honest, detailed feedback just like the real test.</p>
+<ul class="ticks row"><li>Peterborough only</li><li>Manual &amp; automatic</li><li>Monday slots only</li><li>Limited: max 3 per fortnight</li></ul>
+<p class="acts"><a class="btn" href="#apply">Apply for a free slot</a><a class="btn alt" href="#videos">See example videos</a></p></div>
+<section class="w two" id="how"><div><h2>How it works</h2>
+<p>Three easy steps between you and a completely free mock test with detailed feedback.</p>
+<ol class="steps">
+<li><h3>Apply Below</h3><p>Fill in the short form at the bottom of this page. Tell us your transmission preference and roughly where you're at with your driving.</p></li>
+<li><h3>Robert Confirms Your Slot</h3><p>Robert will review your application and contact you via WhatsApp to confirm a Monday morning slot. Slots are limited to 3 per fortnight.</p></li>
+<li><h3>Take the Mock Test &amp; Get Filmed</h3><p>Complete a full mock driving test. The session is filmed for our YouTube channel. You get genuine, detailed debrief feedback — just like the real thing.</p></li></ol></div>
+<div class="board"><table><tbody>
+<tr><th scope="row">Full mock test<small>No charge</small></th><td>FREE</td></tr>
+<tr><th scope="row">Every other Monday<small>Up to 3 slots per fortnight</small></th><td></td></tr>
+<tr><th scope="row">Peterborough<small>Peterborough Test Centre only</small></th><td></td></tr>
+<tr><th scope="row">YouTube subscribers<small>Watching</small></th><td>41K+</td></tr>
+</tbody></table></div></section>
+<section class="w" id="deal"><div class="sign"><h2>What you give and what you get</h2>
+<p class="lead">This is a genuine exchange, not a gimmick. You get real value, we get authentic content for our channel. Here's exactly what's involved.</p>
+<ul class="ticks">
+<li><strong>You give:</strong> Consent to be filmed and for the video to be published on YouTube and social media</li>
+<li><strong>You get:</strong> A full mock driving test at no cost — normally worth the price of a lesson</li>
+<li><strong>You get:</strong> A genuine debrief from an experienced DVSA Approved instructor</li>
+<li><strong>You get:</strong> Your session potentially seen by 41,000+ subscribers — helping other learners learn from your drive</li>
+<li><strong>No obligation</strong> to book lessons after — though many students do!</li>
+</ul></div></section>
+<section class="w" id="videos"><h2>See what a mock test looks like</h2>
+<p class="lead">These are real mock test sessions filmed with previous students on our channel. Your session would look just like this.</p>
+<div class="vids">
+<iframe src="https://www.youtube-nocookie.com/embed/e4VY09FfbAg"
+title="D4Driving Mock Test Video 1"
+allowfullscreen loading="lazy"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+</iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/i404vDomeWw"
+title="D4Driving Mock Test Video 2"
+allowfullscreen loading="lazy"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+</iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/Sd4eUE5rS_E"
+title="D4Driving Mock Test Video 3"
+allowfullscreen loading="lazy"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+</iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/KMEUD5GiniY"
+title="D4Driving Mock Test Video 4"
+allowfullscreen loading="lazy"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+</iframe></div>
+<p class="acts"><a class="btn alt" href="https://www.youtube.com/@d4drivingSOM" target="_blank" rel="noopener">See all videos on YouTube</a></p></section>
+<section class="w beside" id="apply"><div class="text"><h2>Ready for your free mock test?</h2>
+<p>Fill in the form and Robert will get back to you via WhatsApp to confirm your Monday slot. Slots fill fast, so apply early.</p>
+<p><strong>Before submitting</strong>, please read and download the <a href="mock-test-consent.html" target="_blank">Filming Consent &amp; Terms document</a>. By ticking the consent box in the form you are agreeing to those terms.</p>
+<p class="note"><strong>Availability:</strong> Slots are available on <strong>alternating Mondays</strong>, up to 3 students per session. Peterborough test centre area only. Robert will confirm your specific date by WhatsApp after reviewing your application.</p>
+<p class="acts"><a class="btn alt" href="mock-test-consent.html" target="_blank">Download Filming Consent &amp; Terms (PDF-ready)</a></p></div>
+<form class="form" action="https://formspree.io/f/mwvzyrzz"
+method="POST">
+<!-- Hidden subject line for Formspree -->
+<input type="hidden" name="_subject" value="New Free Mock Test Application — D4Driving">
+<input type="hidden" name="consent_version" value="v1.1 December 2026">
+<div class="f-field">
+<label for="mt-name">Full name *</label>
+<input id="mt-name" autocomplete="name" type="text" name="name" placeholder="e.g. Sarah Johnson" required>
+</div>
+<div class="f-field">
+<label for="mt-phone">Mobile number *</label>
+<input id="mt-phone" autocomplete="tel" type="tel" name="phone" placeholder="e.g. 07700 900000" required>
+</div>
+<div class="f-field">
+<label for="mt-email">Email address *</label>
+<input id="mt-email" autocomplete="email" type="email" name="email" placeholder="your@email.com" required>
+</div>
+<fieldset class="f-field">
+<legend>Transmission preference *</legend>
+<div class="choice-row">
+<label class="choice" for="manual"><input type="radio" name="transmission" id="manual" value="Manual" required><span>Manual</span></label>
+<label class="choice" for="auto"><input type="radio" name="transmission" id="auto" value="Automatic"><span>Automatic</span></label>
+</div>
+</fieldset>
+<div class="f-field">
+<label for="mt-exp">Your experience level *</label>
+<select id="mt-exp" name="experience" required>
+<option value="">Select…</option>
+<option>Beginner — just starting out</option>
+<option>Intermediate — some lessons done</option>
+<option>Nearly test-ready — approaching test standard</option>
+<option>Test-ready — ready to book my test</option>
+</select>
+</div>
+<div class="f-field">
+<label for="mt-msg">Anything else to tell us? <span class="opt">(optional)</span></label>
+<textarea id="mt-msg" name="message" placeholder="e.g. areas you're less confident in, any previous test attempts, preferred time of day…"></textarea>
+</div>
+<!-- Consent -->
+<div class="consent-block">
+<div class="consent-row">
+<input type="checkbox" id="consent" name="consent" value="agreed" required>
+<label for="consent">
+I have read the <a href="mock-test-consent.html" target="_blank">Filming Consent &amp; Terms</a> and I agree to be filmed during my mock test session. I consent to D4Driving publishing the recording on its website, YouTube, Facebook, Instagram and TikTok. I can withdraw my consent at any time by emailing info@d4driving.co.uk. I understand there is no cash alternative.
+</label>
+</div>
+</div>
+<button type="submit" class="btn">
+Submit my application
+</button>
+<div id="form-ok" class="note" role="status" style="display:none">Application received! Robert will be in touch via WhatsApp soon.</div>
+</form></section>
+</main>
 <!-- chrome:footer -->
 <footer class="site-c site-foot"><div class="site-w site-cols">
 <div><p class="site-name">D4Driving School of Motoring</p>
@@ -868,5 +270,42 @@ if (frm) {
 <button type="button" data-menu="site-more"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button>
 </nav>
 <!-- /chrome:footer -->
+<script>
+// ── Form success state ──
+const frm = document.querySelector('form[action*="formspree"]');
+if (frm) {
+  frm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(frm);
+    const btn = frm.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    // Keep a copy of the filming consent in the admin page's Consents tab. The application
+    // itself goes by email, so that is what decides whether it worked.
+    let saved = false;
+    try {
+      const r = await fetch('https://zzgmwdbvboalehafyict.supabase.co/functions/v1/consent-submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kind: 'mock_test', version: data.get('consent_version'), agreed: data.get('consent') === 'agreed',
+          name: data.get('name'), email: data.get('email'), phone: data.get('phone') })
+      });
+      saved = r.ok;
+    } catch { /* the email still records it */ }
+    data.append('admin_record', saved ? 'Saved in the Consents tab' : 'NOT SAVED - please add it to the Consents tab by hand');
+    const resp = await fetch(frm.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } }).catch(() => ({ ok: false }));
+    if (!resp.ok) {
+      btn.disabled = false;
+      alert('Something went wrong. Please try again, or message Robert on 07872 347686.');
+    }
+    if (resp.ok) {
+      frm.reset();
+      document.getElementById('form-ok').style.display = 'block';
+      frm.querySelector('button[type="submit"]').disabled = true;
+    }
+  });
+}
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));}</script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5fde75a7a3e54255b4dd181e5d51e692"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -19,8 +19,6 @@
 <meta name="twitter:image" content="https://d4driving.co.uk/chr-plus-roof-sign.webp">
 <meta name="theme-color" content="#2C3E50">
 <link rel="manifest" href="/manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,91 +35,68 @@
   "provider": { "@type": "DrivingSchool", "name": "D4Driving School of Motoring", "url": "https://d4driving.co.uk/" }
 }
 </script>
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--red:#BD2026;--red-d:#9c1a1f;--slate:#2C3E50;--ink-mid:#475569;--line:#dfe5ea;--bg:#fbfdff;--ok:#1d7a46;--ok-bg:#e8f5ee;--bad:#b3261e;--bad-bg:#fdecea}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--slate);line-height:1.5;min-height:100vh}
-a{color:var(--red)}
-.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.brand{font-weight:800;font-size:22px;color:var(--red);text-decoration:none}
-.brand span{color:var(--ink-mid);font-weight:600;font-size:13px;margin-left:6px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 24px rgba(44,62,80,.08);padding:28px;margin-bottom:18px}
-h1{font-size:28px;line-height:1.2;font-weight:800;margin-bottom:8px}
-h2{font-size:20px;font-weight:800;margin-bottom:10px}
-p.lead{color:var(--ink-mid);margin-bottom:18px}
-.modes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.mode{border:2px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
-.mode h3{font-size:17px}
-.mode p{color:var(--ink-mid);font-size:14px;flex:1}
-.mode.soon{background:#f5f7f9;border-style:dashed}
-.tag{display:inline-block;font-size:12px;font-weight:700;background:#eef2f5;color:var(--slate);border-radius:99px;padding:2px 10px}
-button,select{font:inherit}
-.btn{background:var(--red);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;min-height:44px}
-.btn:hover{background:var(--red-d)}
-.btn.sec{background:#fff;color:var(--slate);border:2px solid var(--line)}
-.btn.sec:hover{border-color:var(--slate)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-:focus-visible{outline:3px solid #1a5fb4;outline-offset:2px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-select{border:2px solid var(--line);border-radius:10px;padding:10px;min-height:44px;background:#fff;color:var(--slate);max-width:100%}
-label{font-weight:700;font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
-.stat{background:#f5f7f9;border-radius:12px;padding:12px}
-.stat b{display:block;font-size:22px}
-.stat small{color:var(--ink-mid)}
-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
-td,th{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}
-.bar{height:8px;background:#eef2f5;border-radius:99px;overflow:hidden;min-width:60px}
-.bar i{display:block;height:100%;background:var(--slate)}
-/* test screen */
-.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
-.timer{font-weight:800;font-variant-numeric:tabular-nums;background:var(--slate);color:#fff;border-radius:10px;padding:6px 12px}
-.timer.low{background:var(--red)}
-.progress{height:6px;background:#eef2f5;border-radius:99px;margin-bottom:16px}
-.progress i{display:block;height:100%;width:100%;background:var(--red);border-radius:99px;transform-origin:left;transition:transform .2s}
-.qtext{font-size:19px;font-weight:700;margin:8px 0 16px}
-.sign{display:block;max-width:180px;max-height:150px;width:auto;height:auto;margin:4px 0 14px}
-.ritem .sign{max-width:90px;max-height:75px;margin:6px 0}
-.sign[src*="marking-"]{max-width:min(100%,300px);max-height:180px}
-.ritem .sign[src*="marking-"]{max-width:150px;max-height:80px}
-.opts{display:grid;gap:10px}
-.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;color:var(--slate);min-height:48px;width:100%}
-.opt:hover{border-color:var(--slate)}
-.opt .l{font-weight:800;min-width:22px}
-.opt[aria-pressed="true"]{border-color:var(--slate);background:#eef2f5}
-.opt.right{border-color:var(--ok);background:var(--ok-bg)}
-.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
-.feedback{margin-top:14px;border-radius:12px;padding:14px}
-.feedback.ok{background:var(--ok-bg)}
-.feedback.no{background:var(--bad-bg)}
-.navq{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:16px}
-.grid button{min-height:38px;border-radius:8px;border:2px solid var(--line);background:#fff;font-weight:700;cursor:pointer;color:var(--slate);position:relative}
-.grid button.ans{background:var(--slate);color:#fff;border-color:var(--slate)}
-.grid button.cur{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
-.grid button.flag::after{content:"";position:absolute;top:2px;right:2px;width:8px;height:8px;border-radius:50%;background:var(--red)}
-.legend{font-size:13px;color:var(--ink-mid);margin-top:8px}
-.result{text-align:center}
-.score{font-size:54px;font-weight:800}
-.pass{color:var(--ok)}.fail{color:var(--bad)}
-.review{margin-top:16px}
-.ritem{border:1px solid var(--line);padding:10px 12px;margin-bottom:10px;background:#f9fafb;border-radius:10px}
-.ritem.ok{background:var(--ok-bg)}.ritem.no{background:var(--bad-bg)}
-.ritem p{font-size:14px;margin-top:4px}
-.note{font-size:13px;color:var(--ink-mid)}
-.cta{background:var(--slate);color:#fff;border-radius:16px;padding:22px}
-.cta a.btn{display:inline-block;text-decoration:none;margin-top:10px}
-.cta p{color:rgba(255,255,255,.85)}
-footer{font-size:13px;color:var(--ink-mid);margin-top:8px}
-[hidden]{display:none!important}
-@media (max-width:520px){.card{padding:20px}h1{font-size:24px}.qtext{font-size:17px}}
-</style>
 <!-- chrome:head -->
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/chrome.css">
 <script src="/assets/js/chrome.js" defer></script>
 <!-- /chrome:head -->
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+.tq section{margin-top:72px}
+#top+#home>section:first-child,#test,#results{margin-top:40px}
+#home>section:last-child{margin:48px auto 80px}
+.muted{color:var(--mid);max-width:46em}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.modes>div{display:flex;flex-direction:column;align-items:flex-start;height:100%;padding:36px 38px;outline:0}
+.modes h2{font-size:30px;margin:0}
+.modes p{margin:12px 0 18px}
+.modes label{font-weight:700}
+.modes select{width:100%;min-height:52px;margin:4px 0 16px;padding:8px 12px;border:2px solid var(--slate);border-radius:6px;background:#fff}
+.modes .btn{width:auto;margin-top:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:20px 0}
+.stat b{display:block;font-size:36px;font-weight:800;line-height:1.1}
+table :is(th,td){padding:9px 12px 9px 0;border-bottom:1px solid var(--line);text-align:left}
+#topic-table td:last-child{width:28%}
+.bar{height:10px;border-radius:5px;background:var(--mist);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--slate)}
+#test,#results{max-width:860px;margin-inline:auto;margin-bottom:96px}
+#test h2:focus,#results h2:focus{outline:0}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.timer{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--red)}
+.progress{height:8px;margin:10px 0;border-radius:4px;background:var(--mist);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--slate);transform-origin:left;transform:scaleX(0)}
+.qtext{margin:14px 0 18px;font-size:26px;line-height:1.3}
+.road{max-width:200px;max-height:200px;margin:14px 0}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:baseline;min-height:54px;padding:13px 18px;border:2px solid var(--slate);border-radius:6px;background:#fff;text-align:left;font-weight:500}
+.opt .l{font-weight:800}
+.opt:hover:enabled{background:var(--mist)}
+.opt[aria-pressed=true]{background:var(--slate);color:#fff}
+.opt:disabled{opacity:1}
+.opt.right{border-color:#2e7d4f;background:#e7f4ec;color:var(--slate);box-shadow:inset 0 0 0 1px #2e7d4f}
+.opt.wrong{border-color:var(--red);background:#fbeced;color:var(--slate)}
+.feedback{margin-top:16px;padding-left:16px;border-left:6px solid #2e7d4f}
+.feedback.no{border-color:var(--red)}
+.navq{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:24px}
+.tq .row{display:flex;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin-top:32px}
+.grid button{position:relative;min-height:46px;padding:0;border:2px solid var(--slate);border-radius:6px;background:#fff;font-weight:700}
+.grid .ans{background:var(--slate);color:#fff}
+.grid .cur{outline:3px solid var(--red);outline-offset:1px}
+.grid .flag::after{content:"";position:absolute;right:-5px;top:-5px;width:14px;height:14px;border:2px solid #fff;border-radius:50%;background:var(--red)}
+.legend{margin-top:14px;color:var(--mid)}
+.score{font-size:72px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.fail{color:var(--red)}
+.pass{color:#256b43}
+#results table,#results .row{margin-top:24px}
+#r-topics td:last-child,#r-topics th:last-child{padding-right:0;text-align:right}
+.ritem{margin-top:24px;padding-left:16px;border-left:6px solid #2e7d4f}
+.ritem.no{border-color:var(--red)}
+.ritem p{margin-top:6px}
+@media(max-width:860px){.modes{grid-template-columns:1fr;gap:20px}.modes>div{padding:28px 26px}.modes .btn{width:100%}.stats{grid-template-columns:1fr 1fr}.navq,.navq .row{width:100%}.navq .btn{flex:1;padding:10px}#results .row{flex-wrap:wrap}.qtext{font-size:22px}
+#topic-table :is(th,td):last-child{display:none}#topic-table{font-size:17px}}
+</style>
 </head>
 <body>
 <!-- chrome:header -->
@@ -172,322 +147,78 @@ footer{font-size:13px;color:var(--ink-mid);margin-top:8px}
 </header>
 <div id="site-content" tabindex="-1"></div>
 <!-- /chrome:header -->
-<div class="wrap">
-  <div class="topbar">
-    <a class="brand" href="/">D4Driving<span>School of Motoring</span></a>
-    <a href="/" class="note">← Back to the website</a>
-  </div>
-
-  <!-- HOME -->
-  <main id="home">
-    <div class="card">
-      <h1>Free mock theory test</h1>
-      <p class="lead">Practise for the car theory test with <b id="bank-count">700+</b> questions across all 14 DVSA topics. It's free, with no sign-up. Your progress saves on this device only.</p>
-      <div class="modes">
-        <div class="mode">
-          <span class="tag">Official format</span>
-          <h3>Mock test</h3>
-          <p>50 questions in 57 minutes. You need 43 to pass. You can flag questions, go back and change answers, and review everything at the end.</p>
-          <button class="btn" id="start-mock">Start mock test</button>
-        </div>
-        <div class="mode">
-          <span class="tag">Learn as you go</span>
-          <h3>Practise by topic</h3>
-          <p>See the right answer and an explanation after each question.</p>
-          <label for="topic-select">Topic</label>
-          <select id="topic-select"></select>
-          <label for="count-select">Questions</label>
-          <select id="count-select"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option><option value="0">All in topic</option></select>
-          <button class="btn sec" id="start-topic">Start practice</button>
-        </div>
-        <div class="mode">
-          <span class="tag">Your mistakes</span>
-          <h3>Weak spots</h3>
-          <p id="weak-desc">Questions you've got wrong before come back here until you get them right.</p>
-          <button class="btn sec" id="start-weak">Practise my mistakes</button>
-        </div>
-        <div class="mode">
-          <span class="tag">3 months free</span>
-          <h3>Hazard perception</h3>
-          <p>In the real test you watch 14 video clips and score up to 5 points per hazard. You need 44 out of 75 to pass. Practise with real-style clips on Driving Test Success Anytime: send Robert your name and email, and he'll send you a link for 3 months' free access.</p>
-          <a class="btn sec" style="text-align:center;text-decoration:none" href="https://wa.me/447872347686?text=Hi%20Robert%2C%20please%20send%20me%20the%20link%20for%20free%20hazard%20perception%20practice%20on%20DTS%20Anytime.%0AName%3A%20%0AEmail%3A%20" target="_blank" rel="noopener">Ask Robert on WhatsApp</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card" id="progress-card">
-      <h2>Your progress</h2>
-      <div class="stats" id="stats"></div>
-      <table id="topic-table" aria-label="Score by topic"></table>
-      <div class="row" style="margin-top:14px"><button class="btn sec" id="reset">Reset my progress</button></div>
-    </div>
-
-    <div class="card">
-      <h2>About the real theory test</h2>
-      <p class="note" style="font-size:15px">The car theory test has two parts, and you must pass both on the same day. The multiple-choice part has 50 questions in 57 minutes, with a pass mark of 43. Three of the real questions are based on a short video, which this practice test does not include. The hazard perception part has 14 clips, with a pass mark of 44 out of 75. Your pass certificate is valid for 2 years. Full details are on <a href="https://www.gov.uk/theory-test" rel="noopener" target="_blank">GOV.UK</a>.</p>
-    </div>
-
-    <div class="cta">
-      <h2>Theory done? Time for the road.</h2>
-      <p>Learn to drive with Robert at D4Driving in Peterborough, in manual or automatic.</p>
-      <a class="btn" href="/book.html">See lessons and availability →</a>
-    </div>
-    <footer><p style="margin-top:14px">These are D4Driving's own practice questions, written to the topics of the DVSA theory test. They are not the official DVSA revision questions, and they will not appear word for word in your test. Road sign and road marking images are Crown copyright, from the <a href="https://www.gov.uk/guidance/traffic-sign-images" rel="noopener" target="_blank">Department for Transport</a> and the <a href="https://www.gov.uk/guidance/the-highway-code/road-markings" rel="noopener" target="_blank">Highway Code</a>, reused under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener" target="_blank">Open Government Licence v3.0</a>.</p></footer>
-  </main>
-
-  <!-- TEST -->
-  <section id="test" class="card" hidden aria-labelledby="qtext">
-    <div class="qhead">
-      <span class="tag" id="topic-tag"></span>
-      <span class="timer" id="timer" role="timer" aria-live="off"></span>
-    </div>
-    <div class="progress"><i id="progress-fill"></i></div>
-    <p class="note" id="qcount" aria-live="polite"></p>
-    <div id="qimg-box"></div>
-    <h2 class="qtext" id="qtext" tabindex="-1"></h2>
-    <div class="opts" id="opts" role="group" aria-labelledby="qtext"></div>
-    <div id="feedback" class="feedback" hidden aria-live="polite"></div>
-    <div class="navq">
-      <div class="row">
-        <button class="btn sec" id="prev">← Previous</button>
-        <button class="btn sec" id="flag" aria-pressed="false">Flag</button>
-      </div>
-      <div class="row">
-        <button class="btn sec" id="quit">Quit</button>
-        <button class="btn" id="next">Next →</button>
-      </div>
-    </div>
-    <div id="grid-wrap">
-      <div class="grid" id="grid" aria-label="Jump to question"></div>
-      <p class="legend">Dark = answered · red dot = flagged · red outline = current question</p>
-    </div>
-  </section>
-
-  <!-- RESULTS -->
-  <section id="results" class="card" hidden>
-    <div class="result">
-      <h2 id="r-title" tabindex="-1"></h2>
-      <div class="score" id="r-score"></div>
-      <p class="note" id="r-sub"></p>
-    </div>
-    <table id="r-topics" aria-label="Result by topic"></table>
-    <div class="row" style="margin:16px 0">
-      <button class="btn" id="r-home">Back to start</button>
-      <button class="btn sec" id="r-wrong-only" aria-pressed="false">Show wrong answers only</button>
-    </div>
-    <div class="review" id="review"></div>
-  </section>
+<main class="tq">
+<div class="w ph1" id="top"><h1>Free mock theory test</h1>
+<p id="lead">Practise for the car theory test with <b id="bank-count">700+</b> questions across all 14 DVSA topics. It's free, with no sign-up. Your progress saves on this device only.</p></div>
+<div id="home">
+<section class="w modes">
+<div class="sign"><h2>Mock test<small>Official format</small></h2>
+<p>50 questions in 57 minutes. You need 43 to pass. You can flag questions, go back and change answers, and review everything at the end.</p>
+<button class="btn" id="start-mock">Start mock test</button></div>
+<div class="board"><h2>Practise by topic<small>Learn as you go</small></h2>
+<p>See the right answer and an explanation after each question.</p>
+<label for="topic-select">Topic</label>
+<select id="topic-select"></select>
+<label for="count-select">Questions</label>
+<select id="count-select"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option><option value="0">All in topic</option></select>
+<button class="btn alt" id="start-topic">Start practice</button></div>
+<div class="board"><h2>Weak spots<small>Your mistakes</small></h2>
+<p id="weak-desc">Questions you've got wrong before come back here until you get them right.</p>
+<button class="btn alt" id="start-weak">Practise my mistakes</button></div>
+<div class="board"><h2>Hazard perception<small>3 months free</small></h2>
+<p>In the real test you watch 14 video clips and score up to 5 points per hazard. You need 44 out of 75 to pass. Practise with real-style clips on Driving Test Success Anytime: send Robert your name and email, and he'll send you a link for 3 months' free access.</p>
+<a class="btn alt" href="https://wa.me/447872347686?text=Hi%20Robert%2C%20please%20send%20me%20the%20link%20for%20free%20hazard%20perception%20practice%20on%20DTS%20Anytime.%0AName%3A%20%0AEmail%3A%20" target="_blank" rel="noopener">Ask Robert on WhatsApp</a></div></section>
+<section class="w" id="progress-card"><h2>Your progress</h2>
+<div class="stats" id="stats"></div>
+<table id="topic-table" aria-label="Score by topic"></table>
+<p class="acts"><button class="btn alt" id="reset">Reset my progress</button></p></section>
+<section class="w text"><h2>About the real theory test</h2>
+<p>The car theory test has two parts, and you must pass both on the same day. The multiple-choice part has 50 questions in 57 minutes, with a pass mark of 43. Three of the real questions are based on a short video, which this practice test does not include. The hazard perception part has 14 clips, with a pass mark of 44 out of 75. Your pass certificate is valid for 2 years. Full details are on <a href="https://www.gov.uk/theory-test" rel="noopener" target="_blank">GOV.UK</a>.</p></section>
+<section class="tint"><div class="w two mid"><div><h2>Theory done? Time for the road.</h2>
+<p>Learn to drive with Robert at D4Driving in Peterborough, in manual or automatic.</p></div>
+<p class="acts"><a class="btn" href="/book.html">See lessons and availability</a></p></div></section>
+<section class="w"><p class="muted">These are D4Driving's own practice questions, written to the topics of the DVSA theory test. They are not the official DVSA revision questions, and they will not appear word for word in your test. Road sign and road marking images are Crown copyright, from the <a href="https://www.gov.uk/guidance/traffic-sign-images" rel="noopener" target="_blank">Department for Transport</a> and the <a href="https://www.gov.uk/guidance/the-highway-code/road-markings" rel="noopener" target="_blank">Highway Code</a>, reused under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener" target="_blank">Open Government Licence v3.0</a>.</p></section></div>
+<section id="test" class="w" hidden aria-labelledby="qtext">
+<div class="qhead">
+<span class="tag" id="topic-tag"></span>
+<span class="timer" id="timer" role="timer" aria-live="off"></span>
 </div>
-
-<script>
-(() => {
-  const TOPICS = ['Alertness','Attitude','Safety and your vehicle','Safety margins','Hazard awareness','Vulnerable road users','Other types of vehicle','Vehicle handling','Motorway rules','Rules of the road','Road and traffic signs','Documents','Incidents, accidents and emergencies','Vehicle loading'];
-  const STORE = 'd4-theory-v1';
-  const $ = id => document.getElementById(id);
-  let bank = [], byId = {};
-  let S = null;          // current session
-  let timerId = null;
-
-  // ---- storage: { q: {id: [right, wrong, lastRight]}, mocks: [{d, score}] }
-  const load = () => { try { return JSON.parse(localStorage.getItem(STORE)) || { q: {}, mocks: [] }; } catch { return { q: {}, mocks: [] }; } };
-  const save = d => { try { localStorage.setItem(STORE, JSON.stringify(d)); } catch {} };
-  function record(id, ok) {
-    const d = load(); const r = d.q[id] || [0, 0, 0];
-    r[ok ? 0 : 1]++; r[2] = ok ? 1 : 0; d.q[id] = r; save(d);
-  }
-
-  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-
-  // 50 questions spread across topics in proportion to the bank
-  function pickMock() {
-    const groups = TOPICS.map(t => shuffle(bank.filter(q => q.topic === t)));
-    const quota = groups.map(g => Math.floor(g.length / bank.length * 50));
-    let left = 50 - quota.reduce((a, b) => a + b, 0);
-    shuffle(groups.map((_, i) => i)).forEach(i => { if (left > 0 && quota[i] < groups[i].length) { quota[i]++; left--; } });
-    return shuffle(groups.flatMap((g, i) => g.slice(0, quota[i])));
-  }
-
-  function show(id) {
-    ['home', 'test', 'results'].forEach(s => $(s).hidden = s !== id);
-    window.scrollTo(0, 0);
-  }
-
-  function start(mode, questions, title) {
-    if (!questions.length) { alert('There are no questions to practise here yet.'); return; }
-    S = { mode, title, qs: questions, i: 0, ans: {}, flags: new Set(), locked: {}, end: mode === 'mock' ? Date.now() + 57 * 60 * 1000 : 0 };
-    $('timer').hidden = mode !== 'mock';
-    $('flag').hidden = mode !== 'mock';
-    $('grid-wrap').hidden = mode !== 'mock';
-    clearInterval(timerId);
-    if (mode === 'mock') { tick(); timerId = setInterval(tick, 1000); }
-    show('test'); render(); $('qtext').focus();
-  }
-
-  function tick() {
-    const s = Math.max(0, Math.round((S.end - Date.now()) / 1000));
-    $('timer').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-    $('timer').classList.toggle('low', s < 300);
-    $('timer').setAttribute('aria-label', Math.ceil(s / 60) + ' minutes left');
-    if (s === 0) { clearInterval(timerId); finish(true); }
-  }
-
-  function render() {
-    const q = S.qs[S.i], n = S.qs.length, mock = S.mode === 'mock';
-    $('topic-tag').textContent = mock ? 'Mock test' : q.topic;
-    $('qcount').textContent = `Question ${S.i + 1} of ${n}` + (mock ? ` · ${Object.keys(S.ans).length} answered · ${S.flags.size} flagged` : '');
-    $('progress-fill').style.transform = 'scaleX(' + ((S.i + 1) / n) + ')';
-    $('qtext').textContent = q.question;
-    const box0 = $('qimg-box'); box0.innerHTML = '';
-    if (q.image) { const im = new Image(); im.className = 'sign'; im.alt = 'Road sign for this question'; im.hidden = true; im.onload = () => { im.hidden = false; }; im.src = q.image; box0.appendChild(im); }
-    const box = $('opts'); box.innerHTML = '';
-    const locked = !mock && S.locked[S.i];
-    q.options.forEach((o, k) => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'opt';
-      b.innerHTML = `<span class="l">${'ABCD'[k]}</span><span></span>`;
-      b.lastChild.textContent = o;
-      b.setAttribute('aria-pressed', S.ans[S.i] === k ? 'true' : 'false');
-      if (locked) {
-        b.disabled = true;
-        if (k === q.correct) b.classList.add('right');
-        else if (k === S.ans[S.i]) b.classList.add('wrong');
-      }
-      b.onclick = () => choose(k);
-      box.appendChild(b);
-    });
-    const fb = $('feedback');
-    if (locked) {
-      const ok = S.ans[S.i] === q.correct;
-      fb.hidden = false; fb.className = 'feedback ' + (ok ? 'ok' : 'no');
-      fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite. The answer is ' + 'ABCD'[q.correct] + '.'}</b> <span></span>`;
-      fb.lastChild.textContent = q.explanation;
-    } else fb.hidden = true;
-    $('prev').disabled = S.i === 0;
-    const last = S.i === n - 1;
-    $('next').textContent = last ? (mock ? 'Finish test' : 'See results') : 'Next →';
-    $('next').disabled = !mock && !locked;
-    $('flag').setAttribute('aria-pressed', S.flags.has(S.i)); $('flag').textContent = S.flags.has(S.i) ? 'Unflag' : 'Flag';
-    if (mock) {
-      const g = $('grid'); g.innerHTML = '';
-      S.qs.forEach((_, k) => {
-        const b = document.createElement('button');
-        b.type = 'button'; b.textContent = k + 1;
-        b.className = (S.ans[k] !== undefined ? 'ans ' : '') + (k === S.i ? 'cur ' : '') + (S.flags.has(k) ? 'flag' : '');
-        b.setAttribute('aria-label', `Question ${k + 1}${S.ans[k] !== undefined ? ', answered' : ''}${S.flags.has(k) ? ', flagged' : ''}`);
-        if (k === S.i) b.setAttribute('aria-current', 'true');
-        b.onclick = () => { S.i = k; render(); $('qtext').focus(); };
-        g.appendChild(b);
-      });
-    }
-  }
-
-  function choose(k) {
-    if (S.mode !== 'mock' && S.locked[S.i]) return;
-    S.ans[S.i] = k;
-    if (S.mode !== 'mock') { S.locked[S.i] = true; record(S.qs[S.i].id, k === S.qs[S.i].correct); }
-    render();
-  }
-
-  $('prev').onclick = () => { if (S.i > 0) { S.i--; render(); $('qtext').focus(); } };
-  $('next').onclick = () => {
-    if (S.i < S.qs.length - 1) { S.i++; render(); $('qtext').focus(); return; }
-    if (S.mode === 'mock') {
-      const un = S.qs.length - Object.keys(S.ans).length, fl = S.flags.size;
-      const msg = (un ? `You have ${un} unanswered question${un > 1 ? 's' : ''}. ` : '') + (fl ? `You have ${fl} flagged question${fl > 1 ? 's' : ''}. ` : '') + 'Finish the test now?';
-      if ((un || fl) && !confirm(msg)) return;
-    }
-    finish(false);
-  };
-  $('flag').onclick = () => { S.flags.has(S.i) ? S.flags.delete(S.i) : S.flags.add(S.i); render(); };
-  $('quit').onclick = () => { if (confirm('Quit? Answers from this session that are already marked stay in your progress.')) { clearInterval(timerId); home(); } };
-
-  function finish(timedOut) {
-    clearInterval(timerId);
-    const qs = S.qs, mock = S.mode === 'mock';
-    if (mock) qs.forEach((q, k) => { if (S.ans[k] !== undefined) record(q.id, S.ans[k] === q.correct); });
-    const score = qs.filter((q, k) => S.ans[k] === q.correct).length;
-    const passMark = Math.ceil(qs.length * 43 / 50);
-    const pass = mock ? score >= 43 : score >= passMark;
-    if (mock) { const d = load(); d.mocks.push({ d: new Date().toISOString().slice(0, 10), s: score }); d.mocks = d.mocks.slice(-50); save(d); }
-    $('r-title').textContent = mock ? (pass ? 'Pass: well done!' : 'Not a pass this time') : S.title + ': finished';
-    $('r-title').className = pass ? 'pass' : 'fail';
-    $('r-score').textContent = `${score} / ${qs.length}`;
-    $('r-sub').textContent = (timedOut ? 'Time ran out. ' : '') + (mock ? 'The pass mark is 43 out of 50.' : `That's ${Math.round(score / qs.length * 100)}%. The real test needs 86% (43 out of 50).`);
-    // per topic
-    const t = {};
-    qs.forEach((q, k) => { const r = t[q.topic] || (t[q.topic] = [0, 0]); r[1]++; if (S.ans[k] === q.correct) r[0]++; });
-    $('r-topics').innerHTML = '<tr><th>Topic</th><th>Score</th></tr>' + Object.keys(t).sort((a, b) => t[a][0] / t[a][1] - t[b][0] / t[b][1]).map(k => `<tr><td>${k}</td><td>${t[k][0]} / ${t[k][1]}</td></tr>`).join('');
-    const rv = $('review'); rv.innerHTML = '';
-    qs.forEach((q, k) => {
-      const ok = S.ans[k] === q.correct, d = document.createElement('div');
-      d.className = 'ritem ' + (ok ? 'ok' : 'no'); d.dataset.ok = ok;
-      const yours = S.ans[k] === undefined ? 'Not answered' : 'ABCD'[S.ans[k]] + '. ' + q.options[S.ans[k]];
-      d.innerHTML = `<b></b><p></p><p></p><p class="note"></p>`;
-      if (q.image) { const im = new Image(); im.className = 'sign'; im.src = q.image; im.alt = 'Road sign'; im.loading = 'lazy'; d.insertBefore(im, d.children[1]); }
-      d.children[0].textContent = `${k + 1}. ${q.question}`;
-      const c = d.querySelectorAll('p'); c[0].textContent = (ok ? '✓ ' : '✗ Your answer: ') + (ok ? '' : yours);
-      c[1].textContent = 'Correct answer: ' + 'ABCD'[q.correct] + '. ' + q.options[q.correct];
-      c[2].textContent = q.explanation;
-      if (ok) c[0].textContent = '✓ Correct';
-      rv.appendChild(d);
-    });
-    $('r-wrong-only').setAttribute('aria-pressed', 'false');
-    show('results'); $('r-title').focus();
-  }
-
-  $('r-wrong-only').onclick = e => {
-    const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
-    e.currentTarget.setAttribute('aria-pressed', on);
-    e.currentTarget.textContent = on ? 'Show all answers' : 'Show wrong answers only';
-    document.querySelectorAll('.ritem').forEach(d => d.hidden = on && d.dataset.ok === 'true');
-  };
-  $('r-home').onclick = () => home();
-
-  function weakList() { const d = load(); return bank.filter(q => d.q[q.id] && d.q[q.id][2] === 0); }
-
-  function home() {
-    const d = load();
-    const seen = bank.filter(q => d.q[q.id]);
-    const right = seen.reduce((a, q) => a + d.q[q.id][0], 0), tot = seen.reduce((a, q) => a + d.q[q.id][0] + d.q[q.id][1], 0);
-    const best = d.mocks.length ? Math.max(...d.mocks.map(m => m.s)) : null;
-    const passes = d.mocks.filter(m => m.s >= 43).length;
-    $('stats').innerHTML = [
-      [`${seen.length} / ${bank.length}`, 'questions seen'],
-      [tot ? Math.round(right / tot * 100) + '%' : '–', 'answers correct'],
-      [d.mocks.length, 'mock tests taken'],
-      [best === null ? '–' : best + ' / 50', `best mock (${passes} pass${passes === 1 ? '' : 'es'})`],
-    ].map(([b, s]) => `<div class="stat"><b>${b}</b><small>${s}</small></div>`).join('');
-    $('topic-table').innerHTML = '<tr><th>Topic</th><th>Seen</th><th>Correct</th><th></th></tr>' + TOPICS.map(t => {
-      const qs = bank.filter(q => q.topic === t), s = qs.filter(q => d.q[q.id]);
-      const r = s.reduce((a, q) => a + d.q[q.id][0], 0), n = s.reduce((a, q) => a + d.q[q.id][0] + d.q[q.id][1], 0);
-      const p = n ? Math.round(r / n * 100) : 0;
-      return `<tr><td>${t}</td><td>${s.length}/${qs.length}</td><td>${n ? p + '%' : '–'}</td><td><div class="bar"><i style="width:${p}%"></i></div></td></tr>`;
-    }).join('');
-    const w = weakList().length;
-    $('weak-desc').textContent = w ? `You have ${w} question${w > 1 ? 's' : ''} to go over again.` : "Nothing here yet. Questions you get wrong will come back here until you get them right.";
-    $('start-weak').disabled = !w;
-    clearInterval(timerId); show('home');
-  }
-
-  $('start-mock').onclick = () => start('mock', pickMock(), 'Mock test');
-  $('start-topic').onclick = () => {
-    const t = $('topic-select').value, n = +$('count-select').value;
-    const pool = shuffle(t === 'all' ? bank : bank.filter(q => q.topic === t));
-    start('practice', n ? pool.slice(0, n) : pool, t === 'all' ? 'Mixed practice' : t);
-  };
-  $('start-weak').onclick = () => start('practice', shuffle(weakList()).slice(0, 20), 'Your mistakes');
-  $('reset').onclick = () => { if (confirm('Delete all your saved progress on this device?')) { localStorage.removeItem(STORE); home(); } };
-
-  window.addEventListener('beforeunload', e => { if (S && S.mode === 'mock' && !$('test').hidden) { e.preventDefault(); e.returnValue = ''; } });
-
-  fetch('/questions.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(data => {
-    bank = data; byId = Object.fromEntries(bank.map(q => [q.id, q]));
-    $('bank-count').textContent = bank.length;
-    $('topic-select').innerHTML = '<option value="all">All topics (mixed)</option>' + TOPICS.map(t => `<option>${t}</option>`).join('');
-    home();
-  }).catch(() => { document.querySelector('#home .lead').textContent = "Sorry, the questions couldn't load. Please check your connection and refresh the page."; ['start-mock', 'start-topic', 'start-weak'].forEach(i => $(i).disabled = true); });
-})();
-</script>
+<div class="progress"><i id="progress-fill"></i></div>
+<p class="muted" id="qcount" aria-live="polite"></p>
+<div id="qimg-box"></div>
+<h2 class="qtext" id="qtext" tabindex="-1"></h2>
+<div class="opts" id="opts" role="group" aria-labelledby="qtext"></div>
+<div id="feedback" class="feedback" hidden aria-live="polite"></div>
+<div class="navq">
+<div class="row">
+<button class="btn alt" id="prev">Previous</button>
+<button class="btn alt" id="flag" aria-pressed="false">Flag</button>
+</div>
+<div class="row">
+<button class="btn alt" id="quit">Quit</button>
+<button class="btn" id="next">Next</button>
+</div>
+</div>
+<div id="grid-wrap">
+<div class="grid" id="grid" aria-label="Jump to question"></div>
+<p class="legend">Dark = answered · red dot = flagged · red outline = current question</p>
+</div>
+</section>
+<!-- RESULTS -->
+<section id="results" class="w" hidden>
+<div class="result">
+<h2 id="r-title" tabindex="-1"></h2>
+<div class="score" id="r-score"></div>
+<p class="muted" id="r-sub"></p>
+</div>
+<table id="r-topics" aria-label="Result by topic"></table>
+<div class="row">
+<button class="btn" id="r-home">Back to start</button>
+<button class="btn alt" id="r-wrong-only" aria-pressed="false">Show wrong answers only</button>
+</div>
+<div class="review" id="review"></div>
+</section>
+</main>
 <!-- chrome:footer -->
 <footer class="site-c site-foot"><div class="site-w site-cols">
 <div><p class="site-name">D4Driving School of Motoring</p>
@@ -573,5 +304,215 @@ footer{font-size:13px;color:var(--ink-mid);margin-top:8px}
 <button type="button" data-menu="site-more"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button>
 </nav>
 <!-- /chrome:footer -->
+<script>
+(() => {
+  const TOPICS = ['Alertness','Attitude','Safety and your vehicle','Safety margins','Hazard awareness','Vulnerable road users','Other types of vehicle','Vehicle handling','Motorway rules','Rules of the road','Road and traffic signs','Documents','Incidents, accidents and emergencies','Vehicle loading'];
+  const STORE = 'd4-theory-v1';
+  const $ = id => document.getElementById(id);
+  let bank = [], byId = {};
+  let S = null;          // current session
+  let timerId = null;
+
+  // ---- storage: { q: {id: [right, wrong, lastRight]}, mocks: [{d, score}] }
+  const load = () => { try { return JSON.parse(localStorage.getItem(STORE)) || { q: {}, mocks: [] }; } catch { return { q: {}, mocks: [] }; } };
+  const save = d => { try { localStorage.setItem(STORE, JSON.stringify(d)); } catch {} };
+  function record(id, ok) {
+    const d = load(); const r = d.q[id] || [0, 0, 0];
+    r[ok ? 0 : 1]++; r[2] = ok ? 1 : 0; d.q[id] = r; save(d);
+  }
+
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  // 50 questions spread across topics in proportion to the bank
+  function pickMock() {
+    const groups = TOPICS.map(t => shuffle(bank.filter(q => q.topic === t)));
+    const quota = groups.map(g => Math.floor(g.length / bank.length * 50));
+    let left = 50 - quota.reduce((a, b) => a + b, 0);
+    shuffle(groups.map((_, i) => i)).forEach(i => { if (left > 0 && quota[i] < groups[i].length) { quota[i]++; left--; } });
+    return shuffle(groups.flatMap((g, i) => g.slice(0, quota[i])));
+  }
+
+  function show(id) {
+    ['home', 'test', 'results'].forEach(s => $(s).hidden = s !== id);
+    $('top').hidden = id !== 'home';
+    window.scrollTo(0, 0);
+  }
+
+  function start(mode, questions, title) {
+    if (!questions.length) { alert('There are no questions to practise here yet.'); return; }
+    S = { mode, title, qs: questions, i: 0, ans: {}, flags: new Set(), locked: {}, end: mode === 'mock' ? Date.now() + 57 * 60 * 1000 : 0 };
+    $('timer').hidden = mode !== 'mock';
+    $('flag').hidden = mode !== 'mock';
+    $('grid-wrap').hidden = mode !== 'mock';
+    clearInterval(timerId);
+    if (mode === 'mock') { tick(); timerId = setInterval(tick, 1000); }
+    show('test'); render(); $('qtext').focus();
+  }
+
+  function tick() {
+    const s = Math.max(0, Math.round((S.end - Date.now()) / 1000));
+    $('timer').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    $('timer').classList.toggle('low', s < 300);
+    $('timer').setAttribute('aria-label', Math.ceil(s / 60) + ' minutes left');
+    if (s === 0) { clearInterval(timerId); finish(true); }
+  }
+
+  function render() {
+    const q = S.qs[S.i], n = S.qs.length, mock = S.mode === 'mock';
+    $('topic-tag').textContent = mock ? 'Mock test' : q.topic;
+    $('qcount').textContent = `Question ${S.i + 1} of ${n}` + (mock ? ` · ${Object.keys(S.ans).length} answered · ${S.flags.size} flagged` : '');
+    $('progress-fill').style.transform = 'scaleX(' + ((S.i + 1) / n) + ')';
+    $('qtext').textContent = q.question;
+    const box0 = $('qimg-box'); box0.innerHTML = '';
+    if (q.image) { const im = new Image(); im.className = 'road'; im.alt = 'Road sign for this question'; im.hidden = true; im.onload = () => { im.hidden = false; }; im.src = q.image; box0.appendChild(im); }
+    const box = $('opts'); box.innerHTML = '';
+    const locked = !mock && S.locked[S.i];
+    q.options.forEach((o, k) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt';
+      b.innerHTML = `<span class="l">${'ABCD'[k]}</span><span></span>`;
+      b.lastChild.textContent = o;
+      b.setAttribute('aria-pressed', S.ans[S.i] === k ? 'true' : 'false');
+      if (locked) {
+        b.disabled = true;
+        if (k === q.correct) b.classList.add('right');
+        else if (k === S.ans[S.i]) b.classList.add('wrong');
+      }
+      b.onclick = () => choose(k);
+      box.appendChild(b);
+    });
+    const fb = $('feedback');
+    if (locked) {
+      const ok = S.ans[S.i] === q.correct;
+      fb.hidden = false; fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite. The answer is ' + 'ABCD'[q.correct] + '.'}</b> <span></span>`;
+      fb.lastChild.textContent = q.explanation;
+    } else fb.hidden = true;
+    $('prev').disabled = S.i === 0;
+    const last = S.i === n - 1;
+    $('next').textContent = last ? (mock ? 'Finish test' : 'See results') : 'Next';
+    $('next').disabled = !mock && !locked;
+    $('flag').setAttribute('aria-pressed', S.flags.has(S.i)); $('flag').textContent = S.flags.has(S.i) ? 'Unflag' : 'Flag';
+    if (mock) {
+      const g = $('grid'); g.innerHTML = '';
+      S.qs.forEach((_, k) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = k + 1;
+        b.className = (S.ans[k] !== undefined ? 'ans ' : '') + (k === S.i ? 'cur ' : '') + (S.flags.has(k) ? 'flag' : '');
+        b.setAttribute('aria-label', `Question ${k + 1}${S.ans[k] !== undefined ? ', answered' : ''}${S.flags.has(k) ? ', flagged' : ''}`);
+        if (k === S.i) b.setAttribute('aria-current', 'true');
+        b.onclick = () => { S.i = k; render(); $('qtext').focus(); };
+        g.appendChild(b);
+      });
+    }
+  }
+
+  function choose(k) {
+    if (S.mode !== 'mock' && S.locked[S.i]) return;
+    S.ans[S.i] = k;
+    if (S.mode !== 'mock') { S.locked[S.i] = true; record(S.qs[S.i].id, k === S.qs[S.i].correct); }
+    render();
+  }
+
+  $('prev').onclick = () => { if (S.i > 0) { S.i--; render(); $('qtext').focus(); } };
+  $('next').onclick = () => {
+    if (S.i < S.qs.length - 1) { S.i++; render(); $('qtext').focus(); return; }
+    if (S.mode === 'mock') {
+      const un = S.qs.length - Object.keys(S.ans).length, fl = S.flags.size;
+      const msg = (un ? `You have ${un} unanswered question${un > 1 ? 's' : ''}. ` : '') + (fl ? `You have ${fl} flagged question${fl > 1 ? 's' : ''}. ` : '') + 'Finish the test now?';
+      if ((un || fl) && !confirm(msg)) return;
+    }
+    finish(false);
+  };
+  $('flag').onclick = () => { S.flags.has(S.i) ? S.flags.delete(S.i) : S.flags.add(S.i); render(); };
+  $('quit').onclick = () => { if (confirm('Quit? Answers from this session that are already marked stay in your progress.')) { clearInterval(timerId); home(); } };
+
+  function finish(timedOut) {
+    clearInterval(timerId);
+    const qs = S.qs, mock = S.mode === 'mock';
+    if (mock) qs.forEach((q, k) => { if (S.ans[k] !== undefined) record(q.id, S.ans[k] === q.correct); });
+    const score = qs.filter((q, k) => S.ans[k] === q.correct).length;
+    const passMark = Math.ceil(qs.length * 43 / 50);
+    const pass = mock ? score >= 43 : score >= passMark;
+    if (mock) { const d = load(); d.mocks.push({ d: new Date().toISOString().slice(0, 10), s: score }); d.mocks = d.mocks.slice(-50); save(d); }
+    $('r-title').textContent = mock ? (pass ? 'Pass: well done!' : 'Not a pass this time') : S.title + ': finished';
+    $('r-title').className = pass ? 'pass' : 'fail';
+    $('r-score').textContent = `${score} / ${qs.length}`;
+    $('r-sub').textContent = (timedOut ? 'Time ran out. ' : '') + (mock ? 'The pass mark is 43 out of 50.' : `That's ${Math.round(score / qs.length * 100)}%. The real test needs 86% (43 out of 50).`);
+    // per topic
+    const t = {};
+    qs.forEach((q, k) => { const r = t[q.topic] || (t[q.topic] = [0, 0]); r[1]++; if (S.ans[k] === q.correct) r[0]++; });
+    $('r-topics').innerHTML = '<tr><th>Topic</th><th>Score</th></tr>' + Object.keys(t).sort((a, b) => t[a][0] / t[a][1] - t[b][0] / t[b][1]).map(k => `<tr><td>${k}</td><td>${t[k][0]} / ${t[k][1]}</td></tr>`).join('');
+    const rv = $('review'); rv.innerHTML = '';
+    qs.forEach((q, k) => {
+      const ok = S.ans[k] === q.correct, d = document.createElement('div');
+      d.className = 'ritem ' + (ok ? 'ok' : 'no'); d.dataset.ok = ok;
+      const yours = S.ans[k] === undefined ? 'Not answered' : 'ABCD'[S.ans[k]] + '. ' + q.options[S.ans[k]];
+      d.innerHTML = `<b></b><p></p><p></p><p class="muted"></p>`;
+      if (q.image) { const im = new Image(); im.className = 'road'; im.src = q.image; im.alt = 'Road sign'; im.loading = 'lazy'; d.insertBefore(im, d.children[1]); }
+      d.children[0].textContent = `${k + 1}. ${q.question}`;
+      const c = d.querySelectorAll('p'); c[0].textContent = (ok ? '' : 'Your answer: ') + (ok ? '' : yours);
+      c[1].textContent = 'Correct answer: ' + 'ABCD'[q.correct] + '. ' + q.options[q.correct];
+      c[2].textContent = q.explanation;
+      if (ok) c[0].textContent = 'Correct';
+      rv.appendChild(d);
+    });
+    $('r-wrong-only').setAttribute('aria-pressed', 'false');
+    show('results'); $('r-title').focus();
+  }
+
+  $('r-wrong-only').onclick = e => {
+    const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    e.currentTarget.setAttribute('aria-pressed', on);
+    e.currentTarget.textContent = on ? 'Show all answers' : 'Show wrong answers only';
+    document.querySelectorAll('.ritem').forEach(d => d.hidden = on && d.dataset.ok === 'true');
+  };
+  $('r-home').onclick = () => home();
+
+  function weakList() { const d = load(); return bank.filter(q => d.q[q.id] && d.q[q.id][2] === 0); }
+
+  function home() {
+    const d = load();
+    const seen = bank.filter(q => d.q[q.id]);
+    const right = seen.reduce((a, q) => a + d.q[q.id][0], 0), tot = seen.reduce((a, q) => a + d.q[q.id][0] + d.q[q.id][1], 0);
+    const best = d.mocks.length ? Math.max(...d.mocks.map(m => m.s)) : null;
+    const passes = d.mocks.filter(m => m.s >= 43).length;
+    $('stats').innerHTML = [
+      [`${seen.length} / ${bank.length}`, 'questions seen'],
+      [tot ? Math.round(right / tot * 100) + '%' : '–', 'answers correct'],
+      [d.mocks.length, 'mock tests taken'],
+      [best === null ? '–' : best + ' / 50', `best mock (${passes} pass${passes === 1 ? '' : 'es'})`],
+    ].map(([b, s]) => `<div class="stat"><b>${b}</b><small>${s}</small></div>`).join('');
+    $('topic-table').innerHTML = '<tr><th>Topic</th><th>Seen</th><th>Correct</th><th></th></tr>' + TOPICS.map(t => {
+      const qs = bank.filter(q => q.topic === t), s = qs.filter(q => d.q[q.id]);
+      const r = s.reduce((a, q) => a + d.q[q.id][0], 0), n = s.reduce((a, q) => a + d.q[q.id][0] + d.q[q.id][1], 0);
+      const p = n ? Math.round(r / n * 100) : 0;
+      return `<tr><td>${t}</td><td>${s.length}/${qs.length}</td><td>${n ? p + '%' : '–'}</td><td><div class="bar"><i style="width:${p}%"></i></div></td></tr>`;
+    }).join('');
+    const w = weakList().length;
+    $('weak-desc').textContent = w ? `You have ${w} question${w > 1 ? 's' : ''} to go over again.` : "Nothing here yet. Questions you get wrong will come back here until you get them right.";
+    $('start-weak').disabled = !w;
+    clearInterval(timerId); show('home');
+  }
+
+  $('start-mock').onclick = () => start('mock', pickMock(), 'Mock test');
+  $('start-topic').onclick = () => {
+    const t = $('topic-select').value, n = +$('count-select').value;
+    const pool = shuffle(t === 'all' ? bank : bank.filter(q => q.topic === t));
+    start('practice', n ? pool.slice(0, n) : pool, t === 'all' ? 'Mixed practice' : t);
+  };
+  $('start-weak').onclick = () => start('practice', shuffle(weakList()).slice(0, 20), 'Your mistakes');
+  $('reset').onclick = () => { if (confirm('Delete all your saved progress on this device?')) { localStorage.removeItem(STORE); home(); } };
+
+  window.addEventListener('beforeunload', e => { if (S && S.mode === 'mock' && !$('test').hidden) { e.preventDefault(); e.returnValue = ''; } });
+
+  fetch('/questions.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(data => {
+    bank = data; byId = Object.fromEntries(bank.map(q => [q.id, q]));
+    $('bank-count').textContent = bank.length;
+    $('topic-select').innerHTML = '<option value="all">All topics (mixed)</option>' + TOPICS.map(t => `<option>${t}</option>`).join('');
+    home();
+  }).catch(() => { $('lead').textContent = "Sorry, the questions couldn't load. Please check your connection and refresh the page."; ['start-mock', 'start-topic', 'start-weak'].forEach(i => $(i).disabled = true); });
+})();
+</script>
 </body>
 </html>

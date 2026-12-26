@@ -25,7 +25,7 @@ Detail belongs in the private ops repo, not here.
 |---|---|---|
 | `lesson-credit-ledger` | Supabase lesson-credit ledger — migrations, instructors table | Database is on the live project (7 Nov 2026); student pages and opening balances are not. Do not ship the rest without asking Robert |
 | `new-learner-booking` | Online assessment booking: **live since 7 Nov 2026** (Integration Plan §43). The Edge Functions and migrations are on this branch, not `main`. Keep Cal.com's assessment event until at least 21 Nov 2026 | Live; branch not merged |
-| `claude/stoic-pasteur-sd54kc` | **Website redesign** (Integration Plan §57). Stage 1 live 26 Dec 2026: homepage, prices, lessons, routes, instructors, reviews, questions, ready check, menu everywhere. Stage 2 (booking, waiting list, Stuart, quizzes, offers, Polish page) and stage 3 (blog and articles) not started; each needs a preview and Robert's yes | In progress |
+| `claude/stoic-pasteur-sd54kc` | **Website redesign** (Integration Plan §57, §58). Stages 1 and 2 live 26 Dec 2026: every page except the blog and articles. Stage 3 (blog and articles, texts unchanged) not started; it needs a preview and Robert's yes | In progress |
 | — (ops repo) | **Local SEO:** executing since 25 Sep 2026, at Robert's pace. Will rewrite the article bodies of the 23 location pages with his sourced local detail, fixing the 27 broken links inside them — **don't edit those bodies in other work**. Resume from `LOCAL-SEO-STATE.md` in the ops repo | In progress |
 
 `main` is live. Anything merged to `main` is on the public site within ~2 minutes.
@@ -62,8 +62,8 @@ Detail belongs in the private ops repo, not here.
   put the phone menu inside an element with `backdrop-filter`: it traps `position: fixed`.
 - **Before pushing page changes**, run `node tools/check-site.js --bodies` (links, SEO,
   prices, payment links, article texts unchanged) and the browser tests `test-home`,
-  `test-pages`, `test-chrome` and `test-routes-page` in `tools/`. Page styles are in
-  `assets/css/site.css`; pages not yet redesigned keep their own inline styles.
+  `test-pages`, `test-chrome`, `test-routes-page`, `test-booking` and `test-tools` in `tools/`. Page styles are in
+  `assets/css/site.css`, forms in `forms.css`, terms and privacy in `legal.css`; the blog and articles keep their own inline styles.
 - **GitHub Pages is case-sensitive.** `Robert.webp` ≠ `robert.webp`.
 - **The electric car claim is deliberately narrow.** Robert's automatic car is
   a Toyota C-HR+ (from 20 Sep 2026). Say "one of very few electric tuition cars
@@ -89,7 +89,8 @@ Detail belongs in the private ops repo, not here.
     `tools/chrome/menus.json` (then rebuild), `index.html`, `instructors.html`, twice in
     each remaining article (author bio and YouTube box) and `article-template.html`. The
     mock test page also writes `41K+`, and the Polish page `41<span>tys.</span>`.
-  - **Local passes:** **440+**. **First-time pass rate:** **84%**, on the homepage also
+  - **Local passes:** **450+** (26 Dec 2026; was 440+), split by area on `index.html` and
+    `driving-lessons.html` (Hamptons, Werrington, The Ortons, Stanground). **First-time pass rate:** **84%**, on the homepage also
     "84 in 100". Both are in `index.html` (text, bars and its og/twitter descriptions),
     `reviews.html`, `questions.html`, `driving-lessons.html` and the Polish page (badge,
     proof row, meta description).
@@ -97,6 +98,10 @@ Detail belongs in the private ops repo, not here.
     the 27 also in `routes.html`, whose area counts must match its lists (tested).
   - Never replace a bare "430": image file names contain it. Match "430+" and
     "430<span>" only.
+- **Where Robert teaches (his rule, 26 Dec 2026):** regular lessons only in Peterborough and
+  surrounding areas. Peterborough, Grantham, Kettering and Boston are for 4-hour test
+  preparation and test days; King's Lynn says "coming soon" until he adds a Cal.com event.
+  Never offer regular lessons in the other towns (`test-pages.js` checks the main pages).
 - **Article pages are static and hand-maintained.** Nothing regenerates them
   since Soro was cancelled. Re-run `tools/gen-articles.js` if articles change.
 - **Availability comes from Cal.com via a Cloudflare Worker, not the GitHub
@@ -146,7 +151,7 @@ Detail belongs in the private ops repo, not here.
   (`#8fa3a0`) as text, white below 70% on slate, and red on slate all fail WCAG
   AA. Use Ink Mid, `--sage-hi` (`#b4c4c1`) and white at 70–85% (Integration
   Plan §30). Over a dark header the menu must be light until `.stuck`. The
-  pages of redesign stages 2 and 3 still have the old colours.
+  blog and article pages (redesign stage 3) still have the old colours.
 - **Prices live in several places; change them together.** `prices.html`,
   `lesson-calc.js` (drives the block picker; run `node tools/test-lesson-calc.js`),
   `driving-lessons.html`, `questions.html`, the board and answers on `index.html`, and

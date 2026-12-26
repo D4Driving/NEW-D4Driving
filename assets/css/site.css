@@ -23,12 +23,14 @@ small{display:block;font-size:16px;font-weight:400;color:var(--mid)}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .sign :focus-visible{outline-color:#fff}
+.nb{white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* Layout */
 .w{width:min(1200px,100% - 64px);margin-inline:auto}
 main>section{margin-top:104px}
 main>section:last-child{margin-bottom:112px}
+main>.tint:last-child{margin-bottom:0}
 .ph1{padding-top:64px}
 .ph1 p,.lead{font-size:21px;margin-top:16px;max-width:36em}
 main>.ph1{margin-top:0}
@@ -57,6 +59,7 @@ main>.ph1+section{margin-top:48px}
 .board tr:last-child{border:0}
 .board th{padding:14px 0;font-size:22px;font-weight:700;text-align:left}
 .board td{padding:0 0 0 16px;font-size:32px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.board td.soon-td{font-size:18px;color:var(--mid)}
 .board td.go{font-size:18px;font-weight:700;width:1%}
 .board td.go a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .note{border-left:6px solid var(--red);padding-left:16px}
@@ -85,6 +88,14 @@ main>.ph1+section{margin-top:48px}
 .res .btn{margin-top:22px}
 .blocks{margin-top:48px}
 .blocks .board{margin-top:20px;outline:0}
+
+.gifts{display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:start;margin-top:32px}
+.gifts.one{grid-template-columns:minmax(0,820px)}
+.gifts p{margin-top:14px}
+.gifts .acts{margin-top:22px}
+.under{margin-top:24px;max-width:42em}
+.lead+.note{margin-top:24px}
+.bf-closed .go{display:none}
 
 /* Questions that open */
 .qa details{border-bottom:1px solid var(--line);padding:6px 0}
@@ -123,6 +134,12 @@ main>.ph1+section{margin-top:48px}
 .ticks li{position:relative;padding-left:30px;margin-top:8px}
 .ticks li::before{content:"";position:absolute;left:4px;top:.35em;width:8px;height:14px;border:solid var(--red);border-width:0 3px 3px 0;transform:rotate(42deg)}
 .ticks{margin-top:18px}
+.nots{margin-top:18px}
+.nots li{position:relative;padding-left:30px;margin-top:8px}
+.nots li::before{content:"";position:absolute;left:3px;top:.68em;width:14px;height:3px;background:var(--mid)}
+.sign .ticks li::before{border-color:#fff}
+.ticks.row{display:flex;flex-wrap:wrap;gap:0 28px}
+.ph1>.note{margin:0 0 28px}
 .cars{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:32px}
 .cars img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
 .cars figcaption{margin-top:12px}
@@ -138,6 +155,7 @@ main>.ph1+section{margin-top:48px}
 .steps li:last-child{padding-bottom:0}
 .steps li::before{content:counter(s);position:absolute;left:-23px;top:-4px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--slate);color:#fff;font-weight:800;box-shadow:0 0 0 5px var(--paper)}
 .steps h3{font-size:22px}
+.steps+.text{margin-top:28px}
 .dist dl{margin-top:12px}
 .dist dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;font-size:33px;font-weight:700;line-height:1.2}
 .dist dd{font-variant-numeric:tabular-nums}
@@ -145,6 +163,34 @@ main>.ph1+section{margin-top:48px}
 .links a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-weight:700;text-decoration:none}
 .links a:hover{text-decoration:underline}
 .links small{text-align:right}
+.links li>span{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-weight:700}
+#areas h3{margin-top:36px}
+.links.stack a{display:block}
+.links.stack small{margin-top:4px;text-align:left}
+
+.defs{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 64px;margin-top:28px}
+.defs h3{font-size:22px}
+.defs p{margin-top:6px}
+.cover{width:min(100%,340px);margin-inline:auto;border:1px solid var(--line)}
+.packs{gap:40px;margin-top:36px}
+.person blockquote{margin-top:20px;font-size:21px;font-weight:700;max-width:34em}
+.covers{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.covers img{width:100%;border:1px solid var(--line);border-radius:6px}
+.was{font-weight:400;color:var(--mid);font-size:.7em}
+.board .btn{width:100%}
+.board>:is(h2,h3,p){margin-top:14px}
+.board>p:last-child{margin-bottom:12px}
+.board .price{font-size:44px;font-weight:800;line-height:1.1}
+.facts dl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 36px}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;max-width:190px}
+.facts dd{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.facts dd span{font-size:.6em}
+.steps .note{margin-top:14px}
+.two .pic{margin-top:24px}
+.two.mid .pic{margin-top:0}
+
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.vids iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:6px;background:var(--slate)}
 
 /* Quizzes */
 .quiz{margin-top:24px;padding:32px;border:5px solid var(--slate);border-radius:18px;background:#fff}
@@ -175,11 +221,12 @@ main>.ph1+section{margin-top:48px}
 .w{width:calc(100% - 40px)}
 main>section{margin-top:72px}
 main>section:last-child{margin-bottom:80px}
+main>.tint:last-child{margin-bottom:0}
 .ph1{padding-top:32px}
 .ph1 p,.lead{font-size:19px}
 main>.ph1+section{margin-top:32px}
 .tint{padding:56px 0}
-.two,.calc,.links,.person{grid-template-columns:1fr;gap:28px}
+.two,.calc,.links,.person,.gifts{grid-template-columns:1fr;gap:28px}
 .links{gap:0}
 .person img{max-width:260px}
 .acts .btn,.res .btn{width:100%}
@@ -187,12 +234,15 @@ main>.ph1+section{margin-top:32px}
 .board{padding:14px 18px;outline-width:6px}
 .board th{font-size:19px}
 .board td{font-size:27px;padding-left:10px}
-.board td.go{font-size:17px}
+.board td:is(.go,.soon-td){font-size:17px}
 .cars{grid-template-columns:1fr;gap:24px}
 .quotes{columns:1}
 .photos{grid-template-columns:1fr 1fr;gap:12px}
 .photos figure:first-child{grid-column:1/-1}
 .dist dl div{font-size:26px}
+.facts dl{display:grid;grid-template-columns:1fr 1fr}
+.defs,.vids{grid-template-columns:1fr;gap:22px}
+.was{display:block}
 .quiz{padding:22px 18px}
 .quiz-q{font-size:21px}
 .mem-grid{gap:8px}

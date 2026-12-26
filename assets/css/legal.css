@@ -1,0 +1,20 @@
+/* Terms and privacy: long numbered clauses */
+.doc{max-width:860px}
+.doc>p:first-child{font-size:21px}
+.tc-section{margin-top:56px}
+.tc-section h2{font-size:28px}
+.tc-clause{display:grid;grid-template-columns:56px minmax(0,1fr);margin-top:16px}
+.tc-num{font-weight:700;font-variant-numeric:tabular-nums}
+.tc-sub,.rights-list{margin-top:10px}
+.tc-sub-item,.rights-item{display:grid;grid-template-columns:40px minmax(0,1fr);margin-top:8px}
+.tc-def,.tp-card{padding:12px 0;border-bottom:1px solid var(--line)}
+.tc-def-term,.tp-name{font-weight:700}
+.contact-box{margin-top:14px;padding-left:16px;border-left:6px solid var(--slate)}
+.contact-box strong{display:block}
+.doc a{overflow-wrap:anywhere}
+.retention-table{margin-top:14px}
+.retention-table :is(th,td){padding:10px 16px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.retention-table td:first-child{width:40%;font-weight:500}
+@media(max-width:860px){.tc-section{margin-top:44px}.tc-clause{grid-template-columns:46px minmax(0,1fr)}.tc-sub-item,.rights-item{grid-template-columns:32px minmax(0,1fr)}
+.retention-table,.retention-table :is(tbody,tr,td){display:block;width:auto!important}.retention-table thead{position:absolute;clip-path:inset(50%)}.retention-table td{padding-right:0}.retention-table td:first-child{padding-bottom:0;border:0;font-weight:700}}
+@media print{main .acts,#acceptance{display:none}}
