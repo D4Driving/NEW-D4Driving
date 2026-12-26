@@ -29,8 +29,12 @@ require('./browser')('menu', ({ test, open }) => PAGES.flatMap((url) => [
       assert.strictEqual((await state(p)).hidden, true, 'Close does not close it');
     })),
     test(`${url}: the phone bar never hides the end of the footer`, () => open(url, 390, async (p) => {
-      // twice, because some pages are still growing while they load
-      for (let i = 0; i < 2; i++) { await p.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })); await p.waitForTimeout(150); }
+      // Some pages still grow while they load: scroll until the height has stayed the same for half a second.
+      for (let last = 0, same = 0, i = 0; same < 5 && i < 60; i++) {
+        const h = await p.evaluate(() => { window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }); return document.body.scrollHeight; });
+        same = h === last ? same + 1 : 0; last = h;
+        await p.waitForTimeout(100);
+      }
       const gap = await p.evaluate(() => { const a = [...document.querySelectorAll('.site-foot a')].pop(); return document.querySelector('.site-tabs').getBoundingClientRect().top - a.getBoundingClientRect().bottom; });
       assert(gap >= 0, `last footer link is ${-gap}px under the bar`);
     })),
