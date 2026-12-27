@@ -1484,6 +1484,18 @@ Robert tried a private preview and said yes. The redesign is complete.
 
 ---
 
+## 60. Article Corrections: 2026 Booking Rules, Independent Driving, Hempsted (27 December 2026)
+
+Robert asked for three factual corrections to the driving tips articles. Each was checked against GOV.UK on the same day.
+
+- **`dvsa-driving-test-changes-2026-explained.html`:** the speculative opening section is replaced with the confirmed booking rules (only the learner can book, two changes, three nearest centres, no cancellation finder services), linked to GOV.UK. The description is updated on the page, `blog.html` and `articles.json`.
+- **Independent driving is now "20 to 35 minutes"** (was about 20) in `how-to-prepare-for-independent-driving.html`, `peterborough-driving-test-prep-that-works.html` and `peterborough-driving-test-centre.html`.
+- **"Hampstead" is now "Hempsted"** in `review-test-preparation-sessions-peterborough.html`, matching `routes.html`.
+- **For the Local SEO work:** some of these are location pages. If their text is rebuilt from the ops repo, carry the corrections over.
+- **Files:** `dateModified` updated on all five pages; service worker `d4driving-v66`.
+
+---
+
 ## Pending Tasks
 
 | Item | Owner | Notes |
