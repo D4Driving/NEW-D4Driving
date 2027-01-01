@@ -2,6 +2,12 @@
 
 This file is auto-maintained by a daily routine as a backstop to the main plan doc (`D4Driving_Franchise_Integration_Plan.md`). It exists so no day's real work goes undocumented if it's ever missed during a working session — not a replacement for the plan doc.
 
+## 2027-01-01
+- Added an animated graphic to the homepage: a learner's car drives along a road through five milestones from first lesson to pass as the visitor scrolls down. Visitors who have reduced-motion turned on see the finished road straight away, and visitors without JavaScript see a plain list instead, so nobody is left with a broken or half-drawn graphic. The site's offline cache version was bumped so returning visitors get the update.
+- _Commits: 963a8dc_
+- _Plan doc status: already documented — Integration Plan §61 was added in the same commit._
+- _CLAUDE.md status: accurate — no evidence today that the `lesson-credit-ledger` or `new-learner-booking` branches reached `main`, and nothing in today's work touches the Local SEO location-page bodies or any other gotcha, workflow or doc location listed there._
+
 ## 2026-12-27
 - Fixed three factual errors in the driving-tips articles, each checked against GOV.UK the same day. The "DVSA Driving Test Changes 2026" article's opening, which previously only speculated about possible changes, now states the confirmed 2026 booking rules: only the learner can book or change their own test, only two changes are allowed (down from six), a test can only be moved to one of the three nearest centres, and unofficial cancellation-finder services are against the rules — with a link to the GOV.UK page and an updated page description everywhere it appears (the article itself, the blog list and the articles feed). Independent driving's length is now described as "20 to 35 minutes" rather than "around 20 minutes" on three pages. A misspelled area name, "Hampstead", is corrected to "Hempsted" on the test-preparation reviews page, matching the routes page.
 - _Commits: 5191e01_
