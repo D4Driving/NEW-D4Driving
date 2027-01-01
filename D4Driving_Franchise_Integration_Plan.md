@@ -1496,6 +1496,18 @@ Robert asked for three factual corrections to the driving tips articles. Each wa
 
 ---
 
+## 61. The Learner's Road on the Homepage — ✅ 1 January 2027
+
+Robert liked a path on another website that draws itself as you scroll. Ours is a road: a grey C-HR+ with L-plates drives through five signs, from First lesson to Pass, after "Where are you starting from?".
+
+- **How it works:** `assets/js/road.js` measures where the signs sit, draws the road past them and moves the car with the visitor's scrolling. It redraws when the page changes size. No library.
+- **Details:** the car keeps left and backs up on scrolling up. Signs light as it arrives, and the L-plates go at the end, beside a "Check free times" button.
+- **Calm by design:** nothing moves without scrolling. With reduced motion the finished road shows at once; without JavaScript the signs are a plain list. Screen readers get an ordered list, not the drawing.
+- **Wording:** the five steps match `driving-lessons.html#steps`. Change one, change both.
+- **Files:** `index.html`, `assets/css/home.css`, `assets/js/road.js`, tests in `tools/test-home.js`; service worker `d4driving-v67`.
+
+---
+
 ## Pending Tasks
 
 | Item | Owner | Notes |

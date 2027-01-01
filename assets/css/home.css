@@ -86,3 +86,36 @@ main>.hero{margin-top:0}
 .p2 img{width:112px}
 .near .dist{margin:0 -12px}
 }
+
+/* The learner's road. road.js draws it through the signs; without it they are a plain list. */
+.road{position:relative;margin-top:40px}
+.rd{display:none;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.road.on .rd{display:block}
+.rd>path{fill:none}
+.rd .rd-base{stroke:#d3dee8}
+.rd .rd-done{stroke:var(--slate)}
+.rd .rd-mid{stroke:#fff;stroke-width:4;stroke-dasharray:20 16}
+.rd-l{transition:opacity .6s}
+.road.passed .rd-l{opacity:0}
+.stops{position:relative;display:grid;gap:36px}
+.stop{display:grid;grid-template-columns:40% 1fr 25%;align-items:center;min-height:250px}
+.stop .sign{grid-area:1/1;padding:32px 36px 34px;transition:background-color .4s,color .4s}
+.stop .mile{grid-area:1/3}
+.stop:nth-child(even){grid-template-columns:25% 1fr 40%}
+.stop:nth-child(even) .sign{grid-area:1/3}
+.stop:nth-child(even) .mile{grid-area:1/1;text-align:right}
+.stop h3{display:flex;align-items:center;gap:14px}
+.stop .n{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:8px;background:#fff;color:var(--slate);font-size:24px}
+.stop .sign p{margin-top:12px}
+.stop .btn{margin-top:20px}
+.mile{font-size:21px;font-weight:700;line-height:1.3}
+.road.on .stop:not(.lit) .sign{background:var(--mist);color:var(--slate)}
+.road.on .stop:not(.lit) .mile{color:var(--mid)}
+@media(max-width:860px){
+.stops{gap:28px}
+.stop,.stop:nth-child(even){display:block;min-height:0}
+.road.on .stops{padding-left:80px}
+.stop .sign{padding:28px 26px 30px}
+.stop .mile,.stop:nth-child(even) .mile{margin:16px 0 0 8px;font-size:19px;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.stop .sign,.rd-l{transition:none}}

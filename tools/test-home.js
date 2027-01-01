@@ -92,6 +92,41 @@ require('./browser')('homepage', ({ test, open, base }) => [
       assert.strictEqual(await p.locator('[data-answer]:visible').getAttribute('data-answer'), await ex.nth(i).getAttribute('data-exit'));
     }
   })),
+  ...[1280, 820, 390].map((w) => test(`road at ${w}: signs light in order, the car backs up, the L-plates come off`, () => open('', w, async (p) => {
+    const lit = () => p.locator('.stop.lit').count();
+    const to = async (i, n) => {
+      await p.evaluate((k) => { const r = document.querySelectorAll('.stop .sign')[k].getBoundingClientRect(); scrollTo({ top: scrollY + r.top + r.height / 2 - innerHeight * .5, behavior: 'instant' }); }, i);
+      await p.waitForFunction((k) => document.querySelectorAll('.stop.lit').length === k, n);
+    };
+    assert.strictEqual(await lit(), 0);
+    for (let i = 0; i < 5; i++) await to(i, i + 1);
+    await p.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+    await p.locator('.road.passed').waitFor();
+    await to(1, 2);
+    assert.strictEqual(await p.locator('.road.passed').count(), 0);
+    const hit = await p.evaluate(() => {
+      const path = document.querySelector('.rd-base'), box = document.querySelector('.road').getBoundingClientRect(), half = parseFloat(path.style.strokeWidth) / 2, n = path.getTotalLength();
+      const signs = [...document.querySelectorAll('.stop .sign, .mile')].map((s) => s.getBoundingClientRect());
+      for (let l = 0; l <= n; l += 5) { const q = path.getPointAtLength(l), x = q.x + box.left, y = q.y + box.top; if (signs.some((r) => x + half > r.left && x - half < r.right && y > r.top && y < r.bottom)) return Math.round(l); }
+      return null;
+    });
+    assert.strictEqual(hit, null, 'the road runs under a sign');
+    assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'the page scrolls sideways');
+  }))),
+  test('road: the car keeps left', () => open('', 1280, async (p) => {
+    const [x, mid] = await p.evaluate(() => [new DOMMatrix(getComputedStyle(document.querySelector('.rd-car')).transform).e || document.querySelector('.rd-car').transform.baseVal.consolidate().matrix.e, document.querySelector('.rd-base').getPointAtLength(36).x]);
+    assert(x > mid, 'heading down the page, the left of the road is on the right of the screen');
+  })),
+  test('road with reduced motion: finished at once', () => open('', 390, async (p) => {
+    await p.locator('.road.passed').waitFor(); assert.strictEqual(await p.locator('.stop.lit').count(), 5);
+  }, { before: (p) => p.emulateMedia({ reducedMotion: 'reduce' }) })),
+  test('road after turning the phone: redrawn to fit', () => open('', 390, async (p) => {
+    await p.setViewportSize({ width: 1000, height: 600 });
+    await p.waitForFunction(() => { const b = document.querySelector('.rd').viewBox.baseVal, r = document.querySelector('.road').getBoundingClientRect(); return Math.abs(b.width - r.width) < 1 && Math.abs(b.height - r.height) < 1; });
+  })),
+  test('road without JavaScript: five signs, no drawing', () => open('', 390, async (p) => {
+    assert.strictEqual(await p.locator('.stop .sign:visible').count(), 5); assert(!await p.locator('.rd').isVisible());
+  }, { js: false })),
   test('films play on the page', () => open('', 390, async (p) => {
     await p.locator('.film').first().click(); await p.locator('.films iframe').waitFor();
   }, { routes: { 'youtube-nocookie': (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '' }) } })),

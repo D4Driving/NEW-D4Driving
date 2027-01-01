@@ -5,7 +5,7 @@
    so long-standing visitors carry hundreds of them. The activate handler
    deletes every cache whose name is not this one, so the bump is what clears it.
    (v4 purged cached Supabase API responses for a similar cache-first fault.) */
-const CACHE = 'd4driving-v66';
+const CACHE = 'd4driving-v67';
 
 /* Assets to cache on install */
 const PRECACHE = [
@@ -21,6 +21,7 @@ const PRECACHE = [
   '/assets/js/chrome.js',
   '/assets/js/start-box.js',
   '/assets/js/video-play.js',
+  '/assets/js/road.js',
   '/assets/fonts/hanken-grotesk-latin.woff2',
   '/assets/img/robert-car-760.webp'
 ];
